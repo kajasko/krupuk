@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#16122b">
 <title>Ukaž a hádej</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#16122b;--bg2:#221c40;--surf:#2c2552;--surf2:#3a3169;--line:rgba(255,255,255,.09);--tx:#f6f3ff;--mut:#a59fc4;--acc:#ff8a5c;--ok:#3ddc97;--no:#ff5c7a;--draw:#ffc94d;--mime:#ff6fb5;--expl:#4fd8d0}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
@@ -124,6 +125,54 @@ details summary::-webkit-details-marker{display:none}
 .btn.darkbtn{background:#1b1535;color:#fff;box-shadow:0 10px 24px rgba(27,21,53,.25)}.btn .op{opacity:.5;font-weight:700}
 .state{font-size:28px;font-weight:950}
 .ringwrap{width:min(56vw,250px)}
+
+/* ===== světlé ilustrované téma ===== */
+:root{--bg:#f6efe4;--bg2:#ece3d3;--surf:#fffaf2;--surf2:#efe5d4;--line:rgba(29,35,64,.08);--tx:#1d2340;--mut:#6d7088;--acc:#1d2340;--navy:#1d2340;--ok:#3ccf8e;--no:#ff6b57;--draw:#ffd04d;--mime:#63dcd2;--expl:#ff8a6b;--yel:#ffd04d}
+html,body{font-family:Nunito,ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif}
+body{background:var(--bg)}
+h1{font-weight:900;color:var(--navy)}
+.btn{font-weight:900;background:var(--surf);color:var(--navy);box-shadow:0 2px 0 rgba(29,35,64,.06)}
+.btn.p{background:var(--navy);color:#fff;box-shadow:0 6px 0 rgba(29,35,64,.18)}
+.btn.y{background:var(--yel);color:var(--navy);box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.btn.out{background:transparent;border:2.5px solid var(--navy);box-shadow:none}
+.btn.ok{color:#08301f}.btn.no{color:#3a0b05}
+.btn.ghost{background:transparent;box-shadow:none;color:var(--mut)}
+.card{background:var(--surf);border:0;box-shadow:0 2px 0 rgba(29,35,64,.05)}
+.iconbtn{background:var(--surf);border:0;box-shadow:0 2px 0 rgba(29,35,64,.06);color:var(--navy)}
+.seg{background:var(--bg2)}.seg button.on{background:var(--navy);color:#fff}
+.chip{background:var(--surf)}.chip.on{background:var(--navy);color:#fff}
+input[type=text]{background:var(--surf);color:var(--navy);box-shadow:0 2px 0 rgba(29,35,64,.05)}
+input[type=text]:focus{border-color:var(--navy)}input::placeholder{color:#a8a6b6}
+.name{background:var(--surf);color:var(--navy);box-shadow:0 2px 0 rgba(29,35,64,.06)}
+.name i{background:var(--bg2)}
+.name.sel{background:var(--navy);color:#fff}
+.team{box-shadow:0 4px 0 rgba(29,35,64,.1)}.team.target{border-color:var(--navy)}
+.team .name{background:rgba(255,255,255,.75)}
+.pill{background:rgba(255,255,255,.85);color:var(--navy);box-shadow:0 2px 0 rgba(29,35,64,.08)}
+.pill.cur{border-color:var(--navy)}
+.note{background:#fff1c9;color:#7a5600}
+.dots i{background:var(--bg2)}.dots i.on{background:var(--navy)}
+.slider .track{background:var(--bg2)}.slider .fill{background:var(--navy)}
+.slider input::-webkit-slider-thumb{background:var(--yel);border:3px solid var(--navy);box-shadow:none}
+.slider input::-moz-range-thumb{background:var(--yel);border:3px solid var(--navy)}
+.sheet{background:rgba(29,35,64,.45)}.sheet>div{background:var(--bg)}
+.list .it{border-color:var(--line)}
+.full.dark{background:var(--navy);color:#fff}.full.dark h1{color:#fff}.full.dark .mut{color:#b9b7d6}
+.full.teal{background:var(--mime)}.full.yel{background:var(--yel)}
+.banner{box-shadow:0 4px 0 rgba(29,35,64,.12)}
+.diffs button{box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.homeart{width:min(82vw,360px);height:auto}
+.title{font-size:clamp(54px,15vw,76px);font-weight:900;line-height:.95;letter-spacing:-2px;color:var(--navy);position:relative}
+.title svg{display:block;margin:6px auto 0}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:8px;width:100%;max-width:360px;margin-top:10px}
+.podium div{flex:1;border-radius:16px 16px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10px;font-weight:900;font-size:26px;color:#fff}
+.podium .e{font-size:30px;margin-bottom:4px}
+.dhead .dic{background:rgba(255,255,255,.7)}
+.termcard{box-shadow:0 6px 0 rgba(29,35,64,.12)}
+.team .hd input{background:transparent!important;box-shadow:none!important}
+.discicon{filter:none;background:rgba(255,255,255,.55);border-radius:44px;padding:18px;line-height:0}
+.btn{white-space:nowrap;padding:0 16px}
+.in>.pills,.sheet .pills{flex:none;justify-content:center;margin-top:12px}
 </style>
 </head>
 <body>
@@ -376,7 +425,7 @@ const byId=id=>DB.find(e=>e.id===id);
 
 // ======================= Úložiště =======================
 const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
-const TEAMS=[{n:'Lišky',e:'🦊',c:'#ff8a4c'},{n:'Sovy',e:'🦉',c:'#6aa8ff'},{n:'Žáby',e:'🐸',c:'#4fd77f'},{n:'Chobotnice',e:'🐙',c:'#c38bff'},{n:'Včely',e:'🐝',c:'#ffd24d'},{n:'Jednorožci',e:'🦄',c:'#ff7ab8'}];
+const TEAMS=[{n:'Lišky',e:'🦊',c:'#ffd04d'},{n:'Sovy',e:'🦉',c:'#63dcd2'},{n:'Žáby',e:'🐸',c:'#ff8a6b'},{n:'Chobotnice',e:'🐙',c:'#b3a6ff'},{n:'Včely',e:'🐝',c:'#9fdc72'},{n:'Jednorožci',e:'🦄',c:'#ffa8d2'}];
 const FUNNY=[['Párky','🌭'],['Okurky','🥒'],['Preclíky','🥨'],['Brambory','🥔'],['Knedlíci','🥟'],['Kapři','🐟'],['Tvarůžky','🧀'],['Rohlíci','🥐'],['Hříbci','🍄'],['Mrkve','🥕'],['Citróny','🍋'],['Ponožky','🧦'],['Lívance','🥞'],['Kaktusy','🌵'],['Ananasy','🍍'],['Pingpongáči','🏓']];
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -473,13 +522,13 @@ function tileXY(i){const r=Math.floor(i/COLS);let c=i%COLS;if(r%2)c=COLS-1-c;ret
 function pawnXY(ti,i,stackIdx,stackN){const [x,y]=tileXY(Math.min(i,G.track));const off=[[0,0],[-11,0,11,0],[-12,-6,12,-6,0,10],[-11,-9,11,-9,-11,9,11,9]];
  if(stackN<=1)return [x,y-6];const k=Math.min(stackN,4)-1,a=stackN>4?[ (stackIdx%3-1)*14,(Math.floor(stackIdx/3)-.5)*16]:[off[k][stackIdx*2]||0,off[k][stackIdx*2+1]||0];return [x+a[0],y-4+a[1]]}
 function boardSVG(override){
- const n=G.track+1,rows=Math.ceil(n/COLS),cols=['#ffc94d','#ff6fb5','#4fd8d0'];
+ const n=G.track+1,rows=Math.ceil(n/COLS),cols=['#ffd04d','#63dcd2','#ff8a6b'];
  let s=`<svg viewBox="-6 0 ${COLS*CW+12} ${rows*CH+40}"><defs><filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-opacity=".35"/></filter></defs>`;
  let d='';for(let i=0;i<n;i++){const [x,y]=tileXY(i);d+=(i?'L':'M')+x+' '+y}
- s+=`<path d="${d}" fill="none" stroke="#2c2552" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>`;
- for(let i=0;i<n;i++){const [x,y]=tileXY(i),st=i===0,end=i===n-1,f=st?'#3ddc97':end?'#ffc94d':cols[i%3];
-  s+=`<g><rect x="${x-26}" y="${y-26}" width="52" height="52" rx="16" fill="${st||end?f:'#2c2552'}" stroke="${f}" stroke-opacity="${st||end?1:.55}" stroke-width="3"/>
-  <text x="${x}" y="${y+(st||end?8:6)}" font-size="${st||end?22:17}" font-weight="900" text-anchor="middle" fill="${st||end?'#1b1535':f}" fill-opacity="${st||end?1:.8}" font-family="system-ui">${st?'🚩':end?'🏆':i}</text></g>`}
+ s+=`<path d="${d}" fill="none" stroke="#e7dcc8" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="rgba(29,35,64,.15)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>`;
+ for(let i=0;i<n;i++){const [x,y]=tileXY(i),st=i===0,end=i===n-1,f=st?'#3ccf8e':end?'#ffd04d':cols[i%3];
+  s+=`<g><rect x="${x-26}" y="${y-26}" width="52" height="52" rx="16" fill="${st||end?f:'#fffaf2'}" stroke="${st||end?'#1d2340':f}" stroke-opacity="1" stroke-width="3"/>
+  <text x="${x}" y="${y+(st||end?8:6)}" font-size="${st||end?22:17}" font-weight="900" text-anchor="middle" fill="#1d2340" fill-opacity="${st||end?1:.55}" font-family="Nunito,system-ui">${st?'🚩':end?'🏆':i}</text></g>`}
  // figurky
  const posOf=ti=>override&&override.ti===ti?override.at:pos(ti);
  const at={};G.teams.forEach((_,ti)=>{const p=Math.min(posOf(ti),G.track);(at[p]=at[p]||[]).push(ti)});
@@ -502,15 +551,26 @@ function render(){stopTick();if(view==='game'&&!G)view='home';
  const inp=document.getElementById('nm');if(inp&&step===0)inp.focus({preventScroll:true});
 }
 function homeHTML(){const can=G&&G.phase!=='over';
- return `<div class="hero"><div class="pop" style="font-size:72px">✏️🎭💬</div><h1 style="font-size:46px">Ukaž a hádej</h1><p class="mut" style="font-size:18px;max-width:320px">Kreslete, předvádějte, vysvětlujte. Jeden telefon, celá parta.</p></div>
- <div class="bar stack">${can?`<button class="btn p" onclick="view='game';render()">▶ Pokračovat</button><button class="btn" onclick="newSetup()">Nová hra</button>`:`<button class="btn p" onclick="newSetup()">Hrát</button>`}</div>`}
+ return `<div class="hero" style="gap:6px"><svg class="homeart pop" viewBox="0 0 360 240" fill="none" stroke="#1d2340" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-8 150 110)"><rect x="95" y="40" width="130" height="150" rx="6" fill="#fffaf2"/><path d="M112 32v18M134 32v18M156 32v18M178 32v18M200 32v18"/>
+<path d="M175 80l-30 30 10 10 30-30 4-16z" fill="#fffaf2"/><path d="M148 107l-10-2-6 8 12 2M158 117l2 10-8 6-2-12M138 135l-10 10M146 140l-8 9M132 128l-9 8"/></g>
+<g transform="rotate(-38 88 150)"><rect x="70" y="70" width="34" height="120" rx="6" fill="#ffd04d"/><path d="M70 70h34M87 70v120"/><path d="M70 190l17 34 17-34z" fill="#f7e2b8"/><path d="M82 213l5 11 5-11" fill="#1d2340"/><rect x="70" y="56" width="34" height="16" rx="6" fill="#fffaf2"/></g>
+<path d="M215 60l90-10q20-2 22 18l4 60q2 18-18 20l-40 4-24 26 4-24-24 2q-18 2-20-16l-4-60q-2-18 10-20z" fill="#ff6b57" stroke="none"/>
+<circle cx="250" cy="108" r="6" fill="#1d2340" stroke="none"/><circle cx="272" cy="106" r="6" fill="#1d2340" stroke="none"/><circle cx="294" cy="104" r="6" fill="#1d2340" stroke="none"/>
+<path d="M168 95q55-12 90 8l-8 60q-12 50-45 48t-42-56z" fill="#3f5fd8" stroke="none"/>
+<path d="M188 128q8-10 16 0M222 126q8-10 16 0M196 160q18 22 40-4" stroke-width="5"/>
+<path d="M300 20l-8 22M330 38l-20 16M340 70l-24 4" stroke="#ffc21a" stroke-width="6"/>
+<path d="M40 150l18 10M34 178l22 0M50 128l10 16" stroke="#ff6b57" stroke-width="5"/></svg>
+ <div class="title">Ukaž a<br>hádej<svg width="170" height="14" viewBox="0 0 170 14"><path d="M4 9q80-10 162-2" stroke="#ff6b57" stroke-width="6" fill="none" stroke-linecap="round"/></svg></div>
+ <p style="font-size:19px;font-weight:700;max-width:330px;margin-top:10px;color:#3a3f5c">Kreslete, předvádějte, vysvětlujte.<br>Jeden telefon, celá parta.</p></div>
+ <div class="bar">${can?`<div class="row"><button class="btn p" onclick="view='game';render()">Pokračovat →</button><button class="btn out" onclick="newSetup()">Nová hra</button></div>`:`<button class="btn p" style="width:100%" onclick="newSetup()">▶ Hrát</button>`}</div>`}
 function newSetup(){step=0;sel=null;view='setup';render()}
 
 function setupHTML(){
  const back=`<button class="iconbtn" onclick="${step?'step--':"view='home'"};sel=null;render()">‹</button>`;
  if(step===0){const n=S.players.length,ok=n>=4;
   return `<div class="top">${back}<h1 class="grow">Kdo hraje?</h1></div>
-  <form onsubmit="event.preventDefault();addP()" class="row"><input id="nm" type="text" placeholder="Napiš jméno a Enter" autocomplete="off" enterkeyhint="done"><button class="iconbtn" style="width:58px;height:58px;background:var(--acc);color:#2a1206;font-size:28px;font-weight:900">+</button></form>
+  <form onsubmit="event.preventDefault();addP()" class="row"><input id="nm" type="text" placeholder="Napiš jméno a Enter" autocomplete="off" enterkeyhint="done"><button class="iconbtn" style="width:58px;height:58px;background:var(--navy);color:#fff;font-size:28px;font-weight:900">+</button></form>
   <div class="names" style="margin-top:16px">${S.players.map((p,i)=>`<span class="name">${esc(p)}<i onclick="S.players.splice(${i},1);saveS();render()">✕</i></span>`).join('')}</div>
   ${n?`<p class="mut small" style="margin-top:12px">${n} ${n<5&&n>1?'hráči':'hráčů'}${n<4?' · potřeba aspoň 4':''}</p>`:'<p class="mut" style="margin-top:12px">Jména zadávej jedno po druhém. Na týmy je rozdělíme sami.</p>'}
   <div class="bar"><button class="btn p" style="width:100%" ${ok?'':'disabled'} onclick="S.nTeams=Math.min(S.nTeams,maxTeams());autoTeams();step=1;render()">Rozdělit do týmů</button></div>`}
@@ -560,7 +620,7 @@ function gameHTML(){
  if(G.phase==='announce'){
   const av=[1,2,3].map(d=>cands(c.disc,d).length);
   return `<div class="full ${bg} on-col"><div class="in">${header}
-  <div class="hero" style="gap:6px"><div class="discicon pop">${ICON[c.disc]}</div><div class="discname">${DISC[c.disc]}</div>
+  <div class="hero" style="gap:6px"><div class="discicon pop">${dsvg(c.disc,150)}</div><div class="discname">${DISC[c.disc]}</div>
    <div style="margin-top:18px;font-size:18px;font-weight:800;opacity:.7">telefon dostává</div>
    <div class="row" style="justify-content:center"><span class="emo" style="background:${t.color}">${t.emoji}</span><span style="font-size:34px;font-weight:950">${esc(p.name)}</span></div>
    <div style="font-weight:700;opacity:.6">${esc(t.name)}</div></div>
@@ -587,25 +647,31 @@ function gameHTML(){
   <div class="bar row">${btns}</div></div></div>`;
  }
  if(G.phase==='move'){const last=G.turns[G.turns.length-1];
-  return `<div class="full" style="background:var(--bg)"><div class="in">
-  <div class="banner rise" style="background:${last.ok?'var(--ok)':'var(--surf)'};color:${last.ok?'#06281a':'var(--tx)'}"><span style="font-size:40px">${last.ok?'🎉':'😅'}</span><div class="grow"><div style="font-weight:950;font-size:22px">${last.ok?`${esc(t.name)} jdou o ${last.diff}!`:'Tentokrát ne'}</div><div style="font-weight:700;opacity:.75">${esc(byId(last.id).term)}</div></div><span class="emo" style="background:${t.color}">${t.emoji}</span></div>
+  return `<div class="full dark"><div class="in">
+  <div class="banner rise" style="background:${last.ok?'var(--mime)':'#fffaf2'};color:#1d2340"><span style="font-size:40px">${last.ok?'🎉':'😅'}</span><div class="grow"><div style="font-weight:950;font-size:22px">${last.ok?`${esc(t.name)} jdou o ${last.diff}!`:'Tentokrát ne'}</div><div style="font-weight:700;opacity:.75">${esc(byId(last.id).term)}</div></div><span class="emo" style="background:${t.color}">${t.emoji}</span></div>
   <div class="board" id="boardsvg">${boardSVG(G.move.animate?{ti:G.move.ti,at:G.move.from}:null)}</div>
   ${pills()}
-  <div class="bar stack"><button class="btn p" onclick="nextTurn()">Další tah ▶</button><button class="btn ghost" onclick="correct(${G.turns.length-1})">Spletli jsme se – opravit</button></div></div></div>`}
+  <div class="bar stack"><button class="btn y" onclick="nextTurn()">Další tah →</button><button class="btn ghost" onclick="correct(${G.turns.length-1})">Spletli jsme se – opravit</button></div></div></div>`}
  if(G.phase==='exhausted')return `<div class="full"><div class="in"><div class="hero"><div style="font-size:80px">📭</div><h1>Došly pojmy</h1><p class="mut">Pro ${DISC[c.disc].toLowerCase()} v tomhle nastavení už nic nového není.</p></div>
   <div class="bar stack"><button class="btn p" onclick="G.st.themes=Object.keys(THEMES).filter(k=>k!=='dosp');startTurn()">Přidat všechna témata</button><button class="btn" onclick="if(confirm('Povolit opakování už použitých pojmů?')){G.allowRepeat=true;startTurn()}">Povolit opakování</button></div></div></div>`;
  if(G.phase==='over'){const st=G.teams.map((t,i)=>({t,p:pos(i)})).sort((a,b)=>b.p-a.p),win=st.filter(x=>x.p===st[0].p);
-  return `<div class="full"><div class="in"><div class="hero"><div class="pop" style="font-size:96px">🏆</div><div class="mut" style="font-weight:800">${win.length>1?'Remíza – vítězí':'Vítězí'}</div><h1 style="font-size:44px">${win.map(w=>w.t.emoji+' '+esc(w.t.name)).join(' & ')}</h1>
-  <div class="card list" style="width:100%;text-align:left">${st.map((x,k)=>`<div class="it"><b style="width:24px">${k+1}.</b><span class="emo" style="background:${x.t.color};width:36px;height:36px;font-size:19px">${x.t.emoji}</span><b class="grow">${esc(x.t.name)}</b><b>${x.p}</b></div>`).join('')}</div>
-  <p class="mut small">Všechny týmy odehrály stejný počet tahů.</p></div>
-  <div class="bar stack"><button class="btn p" onclick="newGame();render()">Hrát znovu se stejnými týmy</button><button class="btn ghost" onclick="newSetup()">Nová hra</button></div></div></div>`}
+  const ord=[st[1],st[0],st[2]],H=[110,150,80],C=['#6c5ce7','#ffd04d','#ff6b57'];
+  return `<div class="full teal on-col"><div class="in"><div class="hero" style="gap:8px"><h1 style="font-size:34px">Výsledek hry</h1><div style="font-weight:800;opacity:.7">${win.length>1?'Remíza! Vítězí':'Vítězí'} ${win.map(w=>esc(w.t.name)).join(' & ')}</div>
+  <div class="podium">${ord.map((x,k)=>x?`<div style="height:${H[k]}px;background:${C[k]};color:${k===1?'#1d2340':'#fff'}"><span class="e">${x.t.emoji}</span>${st.indexOf(x)+1}.</div>`:'<div style="background:transparent"></div>').join('')}</div>
+  <div class="card list" style="width:100%;text-align:left;margin-top:-4px">${st.map((x,k)=>`<div class="it"><span style="width:24px">${['👑','🥈','🥉'][k]||''}</span><b class="grow">${esc(x.t.name)}</b><b>${x.p} ${x.p===1?'políčko':x.p>1&&x.p<5?'políčka':'políček'}</b></div>`).join('')}</div>
+  <p class="small" style="opacity:.6;font-weight:700">Všechny týmy odehrály stejný počet tahů.</p></div>
+  <div class="bar row"><button class="btn p" onclick="newGame();render()">↻ Hrát znovu</button><button class="btn" onclick="newSetup()">Nové týmy</button></div></div></div>`}
 }
 const STOP=new Set(['na','do','ve','ze','se','pro','po','od','ani','pod','nad','bez','při','za']);
 function taboo(e){const all=[];[e.term,...e.alt].forEach(x=>x.split(/[\s,]+/).forEach(t=>{const l=t.toLowerCase();if(l.length>2&&!STOP.has(l))all.push(l)}));const w=[];all.forEach(l=>{const st=l.slice(0,Math.max(4,l.length-2));const k=w.findIndex(x=>x.startsWith(st)||l.startsWith(x.slice(0,Math.max(4,x.length-2))));if(k<0)w.push(l);else if(l.length<w[k].length)w[k]=l});return w.slice(0,6)}
 function forbid(c,e,compact){
  if(compact)return '';return `<div class="rulebox">${RULES[c.disc]}</div>`;
  return `<div class="forbid ${compact?'compact':''}"><div class="lbl">Nesmíš říct</div><div class="fw">${taboo(e).map(w=>`<span>${esc(w)}</span>`).join('')}</div><div class="hint">ani slova od nich odvozená, části slov a hláskování</div></div>`}
-function discHead(c,big,right){return `<div class="dhead ${big?'big':''}"><div class="dic">${ICON[c.disc]}</div><div class="grow"><div class="dn">${DISC[c.disc]}</div><div class="dd">${DIFF[c.diff]} <span class="dots3">${[1,2,3].map(k=>`<i class="${k<=c.diff?'on':''}"></i>`).join('')}</span> +${c.diff} ${c.diff===1?'políčko':'políčka'}</div></div>${right||''}</div>`}
+function discHead(c,big,right){return `<div class="dhead ${big?'big':''}"><div class="dic">${dsvg(c.disc,big?64:36)}</div><div class="grow"><div class="dn">${DISC[c.disc]}</div><div class="dd">${DIFF[c.diff]} <span class="dots3">${[1,2,3].map(k=>`<i class="${k<=c.diff?'on':''}"></i>`).join('')}</span> +${c.diff} ${c.diff===1?'políčko':'políčka'}</div></div>${right||''}</div>`}
+function dsvg(d,sz){const a=`width="${sz}" height="${sz}" viewBox="0 0 100 100" fill="none" stroke="#1d2340" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"`;
+ if(d==='draw')return `<svg ${a}><g transform="rotate(40 50 50)"><rect x="38" y="8" width="24" height="62" rx="5" fill="#ffd04d"/><path d="M50 8v62"/><path d="M38 70l12 24 12-24z" fill="#f7e2b8"/><path d="M46 86l4 8 4-8" fill="#1d2340"/><rect x="38" y="2" width="24" height="12" rx="5" fill="#fffaf2"/></g></svg>`;
+ if(d==='mime')return `<svg ${a}><path d="M18 22q32-12 64 0l-4 38q-6 32-28 32t-28-32z" fill="#3f5fd8" stroke="none"/><path d="M33 46q6-7 12 0M55 46q6-7 12 0M38 66q12 14 24 0" stroke="#1d2340" stroke-width="5.5"/></svg>`;
+ return `<svg ${a}><path d="M14 22q0-8 8-8h56q8 0 8 8v38q0 8-8 8H44l-18 16 3-16h-7q-8 0-8-8z" fill="#ff6b57" stroke="none"/><circle cx="34" cy="41" r="5" fill="#1d2340" stroke="none"/><circle cx="50" cy="41" r="5" fill="#1d2340" stroke="none"/><circle cx="66" cy="41" r="5" fill="#1d2340" stroke="none"/></svg>`}
 function peek(on){const el=document.getElementById('peek');if(el)el.style.display=on?'flex':'none'}
 function sheetHTML(){let c='';
  if(sheet==='board')c=`<div class="board">${boardSVG()}</div>${pills()}`;
