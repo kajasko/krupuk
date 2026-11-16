@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#16122b">
+<title>Ukaž a hádej</title>
+<style>
+:root{--bg:#16122b;--bg2:#221c40;--surf:#2c2552;--surf2:#3a3169;--line:rgba(255,255,255,.09);--tx:#f6f3ff;--mut:#a59fc4;--acc:#ff8a5c;--ok:#3ddc97;--no:#ff5c7a;--draw:#ffc94d;--mime:#ff6fb5;--expl:#4fd8d0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
+html,body{min-height:100%;background:var(--bg);color:var(--tx);font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+body{background:radial-gradient(1100px 700px at 85% -10%,#3b2b7a 0%,transparent 60%),radial-gradient(900px 600px at -10% 110%,#5a2350 0%,transparent 55%),var(--bg);background-attachment:fixed}
+#app{max-width:720px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 18px)}
+button{font:inherit;border:0;cursor:pointer;color:inherit;background:none;touch-action:manipulation}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:62px;padding:0 22px;border-radius:20px;font-size:20px;font-weight:850;background:var(--surf2);transition:transform .08s}
+.btn:active{transform:scale(.96)}
+.btn.p{background:linear-gradient(180deg,#ffa077,#ff6f4a);color:#2a1206;box-shadow:0 8px 28px rgba(255,120,80,.35)}
+.btn.ok{background:var(--ok);color:#06281a}.btn.no{background:var(--no);color:#2b0610}
+.btn.dark{background:rgba(0,0,0,.28);color:#fff}
+.btn.ghost{background:transparent;color:var(--mut);font-weight:700;min-height:46px;font-size:16px}
+.btn:disabled{opacity:.3}
+.stack{display:flex;flex-direction:column;gap:10px}.row{display:flex;gap:10px;align-items:center}.row>.btn{flex:1}.grow{flex:1}
+.mut{color:var(--mut)}.small{font-size:14px}
+h1{font-size:32px;font-weight:950;letter-spacing:-.5px;line-height:1.1}
+h3{font-size:13px;text-transform:uppercase;letter-spacing:1.3px;color:var(--mut);margin:26px 0 10px;font-weight:800}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:24px;padding:16px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.iconbtn{width:48px;height:48px;flex:none;border-radius:16px;background:var(--surf);display:grid;place-items:center;font-size:21px;border:1px solid var(--line)}
+.bar{margin-top:auto;padding-top:18px}
+.seg{display:flex;background:var(--bg2);border-radius:18px;padding:4px;gap:4px}
+.seg button{flex:1;padding:13px 4px;border-radius:14px;font-weight:800;font-size:17px}
+.seg button.on{background:#fff;color:#1b1535}
+input[type=text]{font:inherit;font-size:19px;font-weight:700;color:var(--tx);background:var(--bg2);border:2px solid transparent;border-radius:16px;padding:15px 16px;width:100%;outline:none}
+input[type=text]:focus{border-color:var(--acc)}input::placeholder{color:#6f6894}
+.names{display:flex;flex-wrap:wrap;gap:8px}
+.name{display:flex;align-items:center;gap:8px;padding:10px 10px 10px 16px;border-radius:14px;background:var(--surf2);font-weight:800;font-size:17px;animation:pop .2s}
+.name i{font-style:normal;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:13px}
+.name.sel{background:#fff;color:#1b1535;transform:scale(1.06)}
+.team{border-radius:24px;padding:14px;margin-bottom:12px;border:2px solid transparent;transition:border-color .15s}
+.team.target{border-color:#fff;border-style:dashed}
+.team .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.team .hd input{background:transparent;padding:4px 0;font-size:21px;font-weight:900;border:0;color:#1b1535}
+.emo{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-size:24px;background:rgba(255,255,255,.35);flex:none}
+.team .name{background:rgba(255,255,255,.4);color:#1b1535}
+.team .name.sel{background:#1b1535;color:#fff}
+.pills{display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none}.pills::-webkit-scrollbar{display:none}
+.pill{display:flex;align-items:center;gap:6px;padding:5px 12px 5px 5px;border-radius:999px;background:rgba(0,0,0,.25);font-weight:900;white-space:nowrap;border:2px solid transparent}
+.pill.cur{border-color:#fff}
+.pill .e{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:17px}
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:12px}
+.term{font-size:clamp(38px,10vw,68px);font-weight:950;line-height:1.05;letter-spacing:-1px;word-break:break-word}
+.full{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 14px) 18px calc(env(safe-area-inset-bottom) + 18px);overflow:auto}
+.full>.in{max-width:720px;width:100%;margin:0 auto;flex:1;display:flex;flex-direction:column}
+.draw-bg{background:var(--draw)}.mime-bg{background:var(--mime)}.expl-bg{background:var(--expl)}
+.on-col{color:#1b1535}
+.discicon{font-size:clamp(110px,30vw,170px);line-height:1;filter:drop-shadow(0 10px 0 rgba(0,0,0,.12))}
+.discname{font-size:clamp(44px,12vw,72px);font-weight:950;letter-spacing:-1.5px;text-transform:uppercase;line-height:1}
+.diffs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.diffs button{background:#1b1535;color:#fff;border-radius:22px;padding:16px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:900;font-size:18px}
+.diffs button b{font-size:34px;line-height:1}
+.diffs button span{font-size:13px;opacity:.7;font-weight:700}
+.diffs button:disabled{opacity:.3}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+.pop{animation:pop .35s ease-out}.rise{animation:rise .3s ease-out}
+.ringwrap{position:relative;width:min(64vw,290px);aspect-ratio:1}
+.ringwrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ringwrap .num{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(70px,20vw,110px);font-weight:950;font-variant-numeric:tabular-nums}
+.low .num,.tnum.low{color:var(--no)}
+.drawwrap{position:fixed;inset:0;background:#fbfaff;z-index:8;display:flex;flex-direction:column;color:#1b1535;touch-action:none}
+.drawwrap .tb{display:flex;gap:8px;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 12px 10px}
+.tool{width:52px;height:52px;border-radius:16px;background:#ece9f8;font-size:22px;display:grid;place-items:center}
+.tool.on{background:#1b1535;color:#fff}
+.drawwrap .cvbox{flex:1;min-height:0;padding:0 12px;position:relative}
+#cv{touch-action:none;width:100%;height:100%;display:block;background:#fff;border-radius:22px;box-shadow:inset 0 0 0 2px #e6e2f5}
+.drawwrap .ft{display:flex;gap:10px;padding:10px 12px calc(env(safe-area-inset-bottom) + 12px)}
+.tnum{font-size:36px;font-weight:950;font-variant-numeric:tabular-nums;min-width:64px}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-weight:900;color:#1b1535;font-size:16px}
+.board{width:100%;flex:1;display:flex;align-items:center;justify-content:center}
+.board svg{width:100%;max-height:68vh;overflow:visible}
+.pawn{transition:transform .32s cubic-bezier(.3,1.4,.5,1)}
+.pawn .bob{animation:none}
+.pawn.hop .bob{animation:hop .32s ease-out}
+@keyframes hop{40%{transform:translateY(-16px) scale(1.12)}}
+.banner{border-radius:24px;padding:14px 18px;display:flex;align-items:center;gap:14px}
+.list .it{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.slider{position:relative;height:44px;margin:4px 6px}
+.slider input{position:absolute;inset:0;width:100%;-webkit-appearance:none;appearance:none;background:none;pointer-events:none;margin:0}
+.slider input::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:34px;height:34px;border-radius:50%;background:#fff;border:0;box-shadow:0 3px 10px rgba(0,0,0,.4)}
+.slider input::-moz-range-thumb{pointer-events:auto;width:34px;height:34px;border-radius:50%;background:#fff;border:0}
+.slider .track{position:absolute;left:0;right:0;top:19px;height:6px;border-radius:3px;background:var(--surf2)}
+.slider .fill{position:absolute;top:19px;height:6px;border-radius:3px;background:var(--acc)}
+.agebig{font-size:46px;font-weight:950;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:11px 14px;border-radius:14px;background:var(--surf2);font-weight:700;font-size:15px}
+.chip.on{background:#fff;color:#1b1535}
+details{margin-top:14px}details summary{list-style:none;cursor:pointer;color:var(--mut);font-weight:800;padding:12px 0;text-align:center}
+details summary::-webkit-details-marker{display:none}
+.note{background:rgba(255,201,77,.12);border-radius:14px;padding:12px 14px;font-size:14px;color:#ffe2a0}
+.sheet{position:fixed;inset:0;background:rgba(10,8,25,.7);backdrop-filter:blur(6px);z-index:20;display:flex;align-items:flex-end}
+.sheet>div{background:var(--bg2);width:100%;max-width:720px;margin:0 auto;border-radius:28px 28px 0 0;padding:20px 16px calc(env(safe-area-inset-bottom) + 20px);animation:rise .2s}
+
+.dhead{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.dhead .dic{width:56px;height:56px;border-radius:18px;background:rgba(255,255,255,.55);display:grid;place-items:center;font-size:30px;flex:none}
+.dhead .dn{font-size:26px;font-weight:950;letter-spacing:-.5px;line-height:1}
+.dhead .dd{font-size:14px;font-weight:800;opacity:.6;margin-top:5px;display:flex;align-items:center;gap:6px}
+.dhead.big{flex-direction:column;text-align:center;gap:10px;margin:14px 0 4px}
+.dhead.big .dic{width:96px;height:96px;border-radius:30px;font-size:54px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.dhead.big .dn{font-size:clamp(40px,11vw,60px);letter-spacing:-1.5px;text-transform:uppercase}
+.dhead.big .dd{justify-content:center;font-size:15px}
+.dots3{display:inline-flex;gap:3px}.dots3 i{width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.25}.dots3 i.on{opacity:1}
+.termcard{background:#fff;border-radius:24px;padding:18px 20px 22px;width:100%;max-width:520px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 32px rgba(27,21,53,.12)}
+.termcard .lbl,.forbid .lbl{font-size:12px;font-weight:850;letter-spacing:1.4px;text-transform:uppercase;opacity:.45;margin-bottom:6px}
+.termcard .tt{font-size:clamp(26px,7vw,36px);font-weight:900;letter-spacing:-.5px;line-height:1.15;word-break:break-word}
+.termcard.sm{padding:14px 18px;box-shadow:none;background:rgba(255,255,255,.7)}
+.forbid{width:100%;max-width:520px;background:rgba(27,21,53,.08);border-radius:20px;padding:14px 16px;text-align:left}
+.forbid .fw{display:flex;flex-wrap:wrap;gap:6px}
+.forbid .fw span{background:#1b1535;color:#fff;font-weight:800;font-size:16px;padding:7px 12px;border-radius:10px;text-decoration:line-through;text-decoration-color:var(--no);text-decoration-thickness:2px}
+.forbid .hint{font-size:13px;font-weight:700;opacity:.55;margin-top:8px}
+.forbid.compact{background:transparent;padding:0;text-align:center}.forbid.compact .fw{justify-content:center}.forbid.compact .lbl,.forbid.compact .hint{display:none}
+.rulebox{font-weight:750;opacity:.7;max-width:420px;font-size:16px}
+.btn.darkbtn{background:#1b1535;color:#fff;box-shadow:0 10px 24px rgba(27,21,53,.25)}.btn .op{opacity:.5;font-weight:700}
+.state{font-size:28px;font-weight:950}
+.ringwrap{width:min(56vw,250px)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+// ======================= OBSAH (ověřovací vzorek) =======================
+// pojem | alternativy | témata | věk (d děti, t dospívající, a dospělí, m vhodné pro smíšené) | obtížnost kreslení pantomima vysvětlování (0 = nevhodné) | skupina variant
+const REVIZE='2026-11-16';
+const THEMES={den:'Každodenní život',vzt:'Vztahy',pra:'Práce a škola',jid:'Jídlo a domácnost',pri:'Příroda a zvířata',spo:'Sport a záliby',fil:'Filmy a seriály',hud:'Hudba',net:'Internet a dnešek',cz:'Česko',abs:'Absurdní spojení',dosp:'Pro dospělé 18+'};
+const RAW=`
+žárlivost||vzt|tam|3 2 1
+kocovina|opice|den,jid|a|2 1 1
+pracovní pohovor|přijímací pohovor|pra|tam|3 2 1
+první rande|první schůzka|vzt|tam|2 2 1|rande
+tichá domácnost||vzt|a|3 2 1
+filtr na fotky|filtr|net|tam|2 3 1
+influencer|influencerka|net|tam|2 2 1
+dopravní zácpa|zácpa,kolona|den|tam|1 2 1
+zaspat|zaspání,zaspal|den|tam|2 1 1
+fronta u pokladny|fronta|den|tam|1 1 1
+samoobslužná pokladna|samoobsluha|den|tam|2 2 1
+reklamace|reklamovat|den|a|3 2 1
+stěhování|stěhovat se|den|tam|2 1 1
+úklid|uklízení,uklízet|den,jid|dtam|1 1 1
+budík||den|dtam|1 1 1
+vyhoření|vyhořet|pra|a|3 3 2
+home office|práce z domova|pra,net|tam|2 2 1
+porada|meeting,schůze|pra|tam|2 2 1
+přesčas|přesčasy|pra|a|3 2 1
+výplata|plat|pra|tam|2 2 1
+dovolená|dovča|den|dtam|1 1 1
+písemka|test,písemná práce|pra|dtm|1 2 1
+tahák||pra|dtm|1 1 1
+třídní schůzky||pra|tam|2 2 1
+chodit za školu|záškoláctví|pra|tam|3 2 2
+maturita|maturitní zkouška|pra,cz|tam|2 2 1
+šéf|vedoucí,nadřízený|pra|tam|2 2 1
+dát výpověď|výpověď|pra|a|2 2 1
+svíčková|svíčková na smetaně|jid,cz|tam|2 3 1
+knedlíky|knedlík|jid,cz|dtam|1 2 1
+grilování|gril|jid|dtam|1 1 1
+pečení cukroví|cukroví|jid,cz|dtam|2 2 1
+dieta|hubnutí|jid|tam|2 2 1
+rozvoz jídla|donáška jídla,dovážka|jid,net|tam|2 2 1
+mikrovlnka|mikrovlnná trouba|jid|dtam|1 1 1
+myčka|myčka nádobí|jid|dtam|2 1 1
+připálené jídlo|připálit|jid|tam|2 2 1
+nákupní seznam||jid,den|tam|2 3 1
+bramboráky|bramborák|jid,cz|tam|2 3 1
+palačinky|palačinka|jid|dtam|1 1 1
+svatba||vzt|dtam|1 1 1|svatba
+rozchod|rozejít se|vzt|tam|2 2 1
+tchyně||vzt,cz|a|3 3 1
+žádost o ruku|zásnuby|vzt|tam|2 1 1|svatba
+hádka se sousedem|sousedská hádka|vzt|tam|3 2 1
+pomluva|pomlouvat|vzt|tam|3 2 1
+kompliment|lichotka|vzt|tam|3 2 1
+trapné ticho||vzt|tam|3 2 2
+objetí|obejmout|vzt|dtam|1 1 1
+výčitky svědomí|svědomí|vzt|a|3 3 2
+narozeninová oslava|narozeniny,oslava|vzt|dtam|1 1 1
+překvapení|překvapit|vzt|dtam|2 2 1
+rande naslepo||vzt|ta|3 2 1|rande
+seznamka|seznamovací aplikace|vzt,net|ta|2 2 1|rande
+bouřka||pri|dtam|1 1 1
+sopka||pri|dtam|1 2 1
+klíště||pri|tam|2 2 1
+houbaření|sbírat houby|pri,cz|tam|2 1 1
+chameleon||pri|tam|2 2 1
+zimní spánek|hibernace|pri|tam|2 2 1
+povodeň|záplavy|pri|tam|2 2 1
+západ slunce||pri|dtam|1 2 1
+kůrovec||pri,cz|a|2 3 1
+penalta|pokutový kop|spo|tam|1 1 1
+maraton||spo|tam|2 1 1
+jóga||spo|tam|2 1 1
+lyžování|lyže|spo|dtam|1 1 1
+bowling|kuželky|spo|tam|1 1 1
+rybaření|rybařit,rybář|spo|dtam|1 1 1
+posilovna|fitko,fitness|spo|tam|1 1 1
+vlastní gól|vlastenec|spo|tam|2 2 1
+krasobruslení||spo|tam|2 1 1
+chalupaření|chalupa,chata|spo,cz|tam|2 2 1
+sběratelství|sbírat,sběratel|spo|a|3 3 2
+deskové hry|desková hra|spo|tam|2 2 1
+horor|hororový film|fil|tam|2 2 1
+upír|vampýr|fil|dtam|1 1 1
+superhrdina||fil|dtam|1 1 1
+zombie|zombík|fil|tam|1 1 1
+titulky||fil|tam|2 3 1
+spoiler|spoilerovat|fil,net|ta|3 3 1
+maraton seriálů|binge watching|fil,net|ta|3 2 2
+reality show||fil|tam|3 2 1
+večerníček|pohádka|fil,cz|dtam|2 2 1
+karaoke||hud|tam|1 1 1
+koncert||hud|dtam|1 1 1
+dirigent||hud|tam|1 1 1
+playlist|seznam skladeb|hud,net|ta|2 3 1
+vzduchová kytara|air guitar|hud|tam|2 1 2
+hudební festival|festival|hud|tam|2 2 1
+ploužák|slow|hud|a|2 1 1
+selfie||net|dtam|1 1 1
+lajk|like,palec nahoru|net|tam|1 1 1
+zapomenuté heslo|heslo|net|tam|2 2 1
+vybitý telefon|vybitá baterka|net,den|tam|1 2 1
+videohovor|videocall|net|tam|1 2 1
+podcast||net,hud|ta|2 3 1
+nabíječka||net|dtam|1 2 1
+skupinový chat||net|ta|2 3 1
+zapnutý mikrofon na poradě|nevypnutý mikrofon|net,pra|ta|3 2 2
+umělá inteligence|AI|net|ta|3 3 1
+smajlík|emodži,emoji|net|tam|2 3 1
+krteček|krtek|cz,fil|dtam|1 2 1
+Karlův most||cz|tam|1 3 1
+točené pivo|pivo|cz,jid|a|1 1 1
+vánoční kapr|kapr|cz,jid|dtam|1 2 1
+pomlázka|velikonoce|cz|dtam|1 1 1
+Sněžka||cz,pri|tam|2 3 1
+trabant||cz|a|2 3 2
+striptýz||dosp|a|2 1 1
+schovávaná|na schovávanou|den|d|1 1 1
+žirafa||pri|dm|1 1 1
+slon||pri|dm|1 1 1
+zubní víla||fil|dm|2 2 1
+houpačka||den|dm|1 1 1
+dinosaurus||pri,fil|dm|1 1 1
+pirát||fil|dm|1 1 1
+sněhulák||pri|dm|1 1 1
+zmrzlina||jid|dm|1 1 1
+tančící lednice||abs|tam|2 2 2
+upír u zubaře||abs|tam|2 2 2
+dinosaurus v kanceláři||abs|tam|2 2 2
+žirafa ve výtahu||abs|tam|2 2 2
+kočka na bruslích|kočka na kolečkových bruslích|abs|dtam|2 2 2
+nostalgie|vzpomínání|vzt|tam|3 3 2
+prokrastinace|odkládání,odkládat|pra|ta|3 3 2
+tréma|nervozita|pra|tam|3 2 1
+pasivní agresivita||vzt|a|3 3 2
+krize středního věku||vzt|a|3 3 2
+digitální detox|detox od mobilu|net|ta|3 2 2
+hypotéka||pra,den|a|3 3 2
+daňové přiznání|daně|pra|a|3 3 2
+pozdní příchod|zpoždění,přijít pozdě|pra|tam|2 2 1
+novoroční předsevzetí|předsevzetí|den|tam|3 3 1
+Silvestr|silvestrovská oslava|cz,vzt|tam|2 2 1
+mejdan|párty,večírek|vzt|ta|2 1 1
+ztracené klíče|ztratit klíče|den|tam|2 2 1
+ztracená ponožka|ponožka v pračce|jid,den|tam|3 3 2
+plná tramvaj|tlačenice v tramvaji|den,cz|tam|2 1 2
+déšť na dovolené||den|tam|2 2 2
+ranní ptáče|skřivan|den|tam|3 3 2
+noční sova||den|tam|2 2 2
+zubař||den|dtam|1 1 1
+přebalování|přebalovat|vzt|a|2 1 1
+selfie tyč||net|tam|2 2 1
+přistání letadla||den|dtam|1 1 1
+seskok padákem|parašutista|spo|tam|1 1 1
+paintball||spo|ta|2 1 1
+vodní pistole||spo|dm|1 1 1
+falešná zpráva|fake news,hoax|net|ta|3 3 1
+tajný Ježíšek|tajný kamarád|vzt|tam|3 3 2
+sněhová koule|koulovačka|pri|dtam|1 1 1
+čarodějnice|pálení čarodějnic|cz|dtam|1 2 1
+skákací hrad||spo|dm|1 2 1
+ironie||vzt|ta|3 3 3
+diplomacie||pra|a|3 3 3
+byrokracie|úřednická šikana|pra|a|3 3 3
+inflace|zdražování|den|a|3 3 3
+paradox||den|ta|3 3 3
+kompromis||vzt|tam|3 3 3
+intuice|šestý smysl|vzt|ta|3 3 3
+důvěra||vzt|tam|3 3 3
+závist||vzt|tam|3 2 3
+odpuštění|odpustit|vzt|tam|3 3 3
+svoboda||den|tam|3 3 3
+tradice||cz|tam|3 3 3
+zodpovědnost||pra|tam|3 3 3
+trpělivost||vzt|tam|3 3 3
+sebevědomí||vzt|ta|3 3 3
+zvědavost||vzt|tam|3 3 3
+algoritmus||net|ta|3 3 3
+soukromí||net|ta|3 3 3
+demokracie|volby|cz|a|3 3 3
+korupce|úplatek|pra|a|3 3 3
+konkurence||pra|a|3 3 3
+motivace||pra|ta|3 3 3
+stereotyp||vzt|a|3 3 3
+etiketa|společenské chování|vzt|a|3 3 3
+nadsázka|přehánění|vzt|a|3 3 3
+déjà vu||den|ta|3 3 3
+recyklace|třídění odpadu|pri,den|tam|2 2 2
+duch|strašidlo|fil|dtam|2 2 1|duch
+strašidlo na hradě|duch na hradě|fil|dtam|3 3 2|duch
+kouzelník|čaroděj|fil|dtam|2 1 1
+kouzelná hůlka||fil|dtam|2 2 2
+drak||fil|dtam|2 2 1
+robot||fil|dtam|1 1 1
+astronaut|kosmonaut|pra|dtam|2 1 1
+hasič||pra|dtam|2 1 1
+policista|policajt|pra|dtam|2 1 2
+lékař|doktor|pra|dtam|2 2 1
+kuchař||pra|dtam|2 1 1
+kominík||pra,cz|dtam|2 2 2
+učitel|učitelka|pra|dtam|2 2 1
+tučňák||pri|dtam|2 1 1
+želva||pri|dtam|1 2 1
+chobotnice||pri|dtam|2 2 1
+motýl||pri|dtam|1 2 2
+ježek||pri|dtam|2 2 1
+veverka||pri|dtam|2 2 2
+mořská panna||fil|dtam|2 2 2
+princezna||fil|dtam|2 2 2
+Mikuláš||cz|dtam|2 2 1
+čert||cz,fil|dtam|2 2 2
+vodník||cz,fil|dtam|2 3 2
+ozvěna||pri|dtam|3 3 2
+stín||pri|dtam|3 3 2
+vítr||pri|dtam|3 2 2
+sen|zdát se|den|dtam|3 3 2
+strach|bát se|vzt|dtam|3 2 2
+smutek|smutný|vzt|dtam|3 2 2
+radost|radovat se|vzt|dtam|3 2 2
+kamarádství|přátelství|vzt|dtam|3 3 3
+narozeninový dort|dort|jid|dtam|1 2 1
+lízátko||jid|dtam|1 2 1
+cirkus||spo|dtam|2 2 2
+kolotoč||spo|dtam|2 1 2
+trampolína||spo|dtam|2 1 2
+fotbal||spo|dtam|1 1 1
+výtah||den|dtam|2 1 2
+semafor|světla|den|dtam|1 2 2
+hledání pokladu|poklad|fil|dtam|2 2 2
+ztratit se|bloudit|den|dtam|3 2 2
+škytavka|škytat|den|dtam|3 1 2
+kýchnutí|kýchat|den|dtam|3 1 2
+lechtání|lechtat|vzt|dtam|3 2 2
+čas|hodiny|den|dtam|3 3 3
+tajemství||vzt|dtam|3 3 3
+nápad||den|dtam|3 3 3
+počasí||pri|dtam|3 3 3
+`;
+const DKEYS=['draw','mime','expl'];
+const DISC={draw:'Kreslení',mime:'Pantomima',expl:'Vysvětlování'};
+const ICON={draw:'✏️',mime:'🎭',expl:'💬'};
+const RULES={draw:'Kresli. Nemluv, nepiš písmena ani čísla.',mime:'Předváděj. Bez slov, bez zvuků, na předměty neukazuj.',expl:'Vysvětluj. Neříkej to slovo ani jeho části.'};
+const DIFF={1:'Lehká',2:'Střední',3:'Těžká'};
+const DB=RAW.trim().split('\n').map((l,i)=>{const [t,alt,th,ag,df,grp]=l.split('|');const d=df.split(' ').map(Number),diff={};DKEYS.forEach((k,j)=>{if(d[j])diff[k]=d[j]});
+ return {id:'u'+String(i+1).padStart(4,'0'),term:t,alt:alt?alt.split(','):[],themes:th.split(','),ages:ag,diff,group:grp||null,rev:REVIZE,status:'redakčně odhadnuto'}});
+const byId=id=>DB.find(e=>e.id===id);
+
+// ======================= Úložiště =======================
+const LS={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>localStorage.setItem(k,JSON.stringify(v))};
+const TEAMS=[{n:'Lišky',e:'🦊',c:'#ff8a4c'},{n:'Sovy',e:'🦉',c:'#6aa8ff'},{n:'Žáby',e:'🐸',c:'#4fd77f'},{n:'Chobotnice',e:'🐙',c:'#c38bff'},{n:'Včely',e:'🐝',c:'#ffd24d'},{n:'Jednorožci',e:'🦄',c:'#ff7ab8'}];
+const FUNNY=[['Párky','🌭'],['Okurky','🥒'],['Preclíky','🥨'],['Brambory','🥔'],['Knedlíci','🥟'],['Kapři','🐟'],['Tvarůžky','🧀'],['Rohlíci','🥐'],['Hříbci','🍄'],['Mrkve','🥕'],['Citróny','🍋'],['Ponožky','🧦'],['Lívance','🥞'],['Kaktusy','🌵'],['Ananasy','🍍'],['Pingpongáči','🏓']];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S=LS.get('ukaz2_settings',null)||{players:[],nTeams:2,teams:[],ageMin:20,ageMax:45,length:'stredni',themes:null,discs:[...DKEYS],sound:true};
+let G=LS.get('ukaz2_game',null);
+let view='home',step=0,sel=null,sheet=null;
+const save=()=>LS.set('ukaz2_game',G);
+const saveS=()=>LS.set('ukaz2_settings',S);
+
+// ======================= Věk → obsah =======================
+function ageNeed(min,max){ // které věkové značky musí pojem mít
+ if(max<=11)return ['d'];
+ if(min>=18)return ['a'];
+ if(min>=12&&max<=17)return ['t'];
+ return min<12?['m','d']:['m'];
+}
+function ageLabel(min,max){const n=ageNeed(min,max).join('');return {d:'Dětská skupina',a:'Dospělí',t:'Teenageři',md:'Rodina s dětmi',m:'Smíšené generace'}[n]}
+function autoThemes(min){const t=Object.keys(THEMES).filter(k=>k!=='abs'&&k!=='dosp');return t}
+function themesOf(st){return st.themes||autoThemes(st.ageMin)}
+function fits(e,st,disc,diff){
+ if(!e.diff[disc])return false;if(diff&&e.diff[disc]!==diff)return false;
+ if(!ageNeed(st.ageMin,st.ageMax).every(a=>e.ages.includes(a)))return false;
+ const th=themesOf(st);if(!e.themes.some(t=>th.includes(t)))return false;
+ if(e.themes.includes('dosp')&&(!th.includes('dosp')||st.ageMin<18))return false;
+ return true;
+}
+function cands(disc,diff,ex){
+ const used=new Set(G.used),gr=new Set(G.usedGroups),hist=new Set(G.allowRepeat?[]:LS.get('ukaz_hist',[]));
+ return DB.filter(e=>e.id!==ex&&fits(e,G.st,disc,diff)&&(G.allowRepeat||(!used.has(e.id)&&!(e.group&&gr.has(e.group))&&!hist.has(e.id))));
+}
+const pick=a=>a.length?a[Math.random()*a.length|0].id:null;
+
+// ======================= Střídání disciplín (osobní sada) =======================
+function nextDisc(p,discs){
+ if(!p.bag||!p.bag.length){let b=shuffle(discs);if(discs.length>1&&b[0]===p.last){const j=1+(Math.random()*(b.length-1)|0);[b[0],b[j]]=[b[j],b[0]]}p.bag=b}
+ const d=p.bag.shift();p.last=d;return d;
+}
+
+// ======================= Týmy =======================
+function autoTeams(){
+ const ps=shuffle(S.players),n=S.nTeams;
+ const nm=shuffle(FUNNY);S.teams=Array.from({length:n},(_,i)=>({name:nm[i][0],emoji:nm[i][1],players:[]}));
+ ps.forEach((p,i)=>S.teams[i%n].players.push(p));saveS();
+}
+const maxTeams=()=>Math.max(2,Math.min(6,Math.floor(S.players.length/2)));
+
+// ======================= Hra =======================
+const TRACK={kratka:20,stredni:30,dlouha:42};
+function newGame(){
+ const teams=S.teams.map((t,i)=>({name:t.name||TEAMS[i].n,emoji:t.emoji||TEAMS[i].e,color:TEAMS[i].c,pi:0,players:t.players.map(n=>({name:n,bag:[],last:null}))}));
+ G={st:JSON.parse(JSON.stringify({ageMin:S.ageMin,ageMax:S.ageMax,themes:S.themes,discs:S.discs,sound:S.sound,time:60})),teams,track:TRACK[S.length],ti:0,turns:[],used:[],usedGroups:[],allowRepeat:false,cur:null,phase:'announce'};
+ saveS();startTurn();
+}
+function pos(ti){return G.turns.reduce((a,t)=>a+(t.team===ti&&t.ok?t.diff:0),0)}
+function startTurn(){const t=G.teams[G.ti];G.cur={disc:nextDisc(t.players[t.pi],G.st.discs),player:t.pi,diff:null,id:null,swapped:false};G.phase='announce';
+ if(![1,2,3].some(d=>cands(G.cur.disc,d).length))G.phase='exhausted';save();render()}
+function chooseDiff(d){const id=pick(cands(G.cur.disc,d));if(!id)return;G.cur.diff=d;G.cur.id=id;G.phase='reveal';save();render()}
+function useTask(id){const e=byId(id);G.used.push(id);if(e.group)G.usedGroups.push(e.group);const h=LS.get('ukaz_hist',[]);if(!h.includes(id)){h.push(id);LS.set('ukaz_hist',h)}}
+function swap(){const c=G.cur;if(c.swapped){finish(false);return}const id=pick(cands(c.disc,c.diff,c.id));if(!id){alert('Jiný pojem téhle obtížnosti už není.');return}useTask(c.id);c.id=id;c.swapped=true;save();render()}
+function go(){const c=G.cur;c.endAt=Date.now()+G.st.time*1000;c.expired=false;c.paused=null;c.covered=c.disc==='mime';G.phase='play';strokes=[];tool='pen';save();render()}
+function finish(ok){const c=G.cur,from=pos(G.ti);useTask(c.id);G.turns.push({team:G.ti,player:c.player,disc:c.disc,diff:c.diff,id:c.id,ok});
+ G.move={ti:G.ti,from,to:pos(G.ti),animate:true};G.phase='move';stopTick();save();render()}
+function nextTurn(){const t=G.teams[G.ti];t.pi=(t.pi+1)%t.players.length;
+ if(G.ti===G.teams.length-1&&G.teams.some((_,i)=>pos(i)>=G.track)){G.phase='over';save();render();return}
+ G.ti=(G.ti+1)%G.teams.length;startTurn()}
+function correct(i){const t=G.turns[i];if(!confirm(`„${byId(t.id).term}“ – změnit na ${t.ok?'NEUHODNUTO':'UHODNUTO'}?`))return;t.ok=!t.ok;t.corrected=true;
+ if(G.phase==='move'&&i===G.turns.length-1){G.move.to=pos(G.ti);G.move.animate=true}
+ if(G.phase==='over'&&!G.teams.some((_,k)=>pos(k)>=G.track))G.phase='move';save();render()}
+
+// ======================= Časomíra =======================
+let tick=null,actx=null;const R=88,CIRC=2*Math.PI*R;
+function beep(){if(!G.st.sound)return;try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.value=.25;o.start(actx.currentTime+d);o.stop(actx.currentTime+d+.18)})}catch(e){}}
+function left(){const c=G.cur;return c.paused!=null?c.paused:Math.max(0,(c.endAt-Date.now())/1000)}
+function startTick(){stopTick();tick=setInterval(()=>{const l=left();
+ document.querySelectorAll('[data-t]').forEach(el=>el.textContent=Math.ceil(l));
+ document.querySelectorAll('[data-ring]').forEach(el=>el.setAttribute('stroke-dashoffset',CIRC*(1-l/G.st.time)));
+ document.querySelectorAll('[data-low]').forEach(el=>el.classList.toggle('low',l<=10));
+ if(l<=0&&!G.cur.expired){G.cur.expired=true;save();beep();if(navigator.vibrate)navigator.vibrate([200,100,200]);render()}},200)}
+function stopTick(){clearInterval(tick);tick=null}
+function togglePause(){const c=G.cur;if(c.paused!=null){c.endAt=Date.now()+c.paused*1000;c.paused=null}else c.paused=left();save();render()}
+
+// ======================= Kreslení =======================
+let strokes=[],cur=null,tool='pen';
+function setupCanvas(){const cv=document.getElementById('cv');if(!cv)return;const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+ const redraw=()=>{ctx.clearRect(0,0,r.width,r.height);strokes.forEach(s=>{ctx.lineCap=ctx.lineJoin='round';ctx.strokeStyle=s.er?'#fff':'#1b1535';ctx.lineWidth=s.er?30:s.w;ctx.beginPath();s.pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));if(s.pts.length===1)ctx.lineTo(s.pts[0][0]+.1,s.pts[0][1]);ctx.stroke()})};
+ window._redraw=redraw;redraw();const pt=e=>[e.clientX-r.left,e.clientY-r.top];
+ cv.onpointerdown=e=>{e.preventDefault();cv.setPointerCapture(e.pointerId);cur={er:tool==='er',w:e.pointerType==='pen'?2+5*(e.pressure||.5):5,pts:[pt(e)]};strokes.push(cur);redraw()};
+ cv.onpointermove=e=>{if(!cur)return;e.preventDefault();cur.pts.push(pt(e));redraw()};
+ cv.onpointerup=cv.onpointercancel=()=>{cur=null}}
+
+// ======================= Deska =======================
+const COLS=5,CW=72,CH=78;
+function tileXY(i){const r=Math.floor(i/COLS);let c=i%COLS;if(r%2)c=COLS-1-c;return [c*CW+CW/2,r*CH+CH/2+20]}
+function pawnXY(ti,i,stackIdx,stackN){const [x,y]=tileXY(Math.min(i,G.track));const off=[[0,0],[-11,0,11,0],[-12,-6,12,-6,0,10],[-11,-9,11,-9,-11,9,11,9]];
+ if(stackN<=1)return [x,y-6];const k=Math.min(stackN,4)-1,a=stackN>4?[ (stackIdx%3-1)*14,(Math.floor(stackIdx/3)-.5)*16]:[off[k][stackIdx*2]||0,off[k][stackIdx*2+1]||0];return [x+a[0],y-4+a[1]]}
+function boardSVG(override){
+ const n=G.track+1,rows=Math.ceil(n/COLS),cols=['#ffc94d','#ff6fb5','#4fd8d0'];
+ let s=`<svg viewBox="-6 0 ${COLS*CW+12} ${rows*CH+40}"><defs><filter id="sh"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-opacity=".35"/></filter></defs>`;
+ let d='';for(let i=0;i<n;i++){const [x,y]=tileXY(i);d+=(i?'L':'M')+x+' '+y}
+ s+=`<path d="${d}" fill="none" stroke="#2c2552" stroke-width="34" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>`;
+ for(let i=0;i<n;i++){const [x,y]=tileXY(i),st=i===0,end=i===n-1,f=st?'#3ddc97':end?'#ffc94d':cols[i%3];
+  s+=`<g><rect x="${x-26}" y="${y-26}" width="52" height="52" rx="16" fill="${st||end?f:'#2c2552'}" stroke="${f}" stroke-opacity="${st||end?1:.55}" stroke-width="3"/>
+  <text x="${x}" y="${y+(st||end?8:6)}" font-size="${st||end?22:17}" font-weight="900" text-anchor="middle" fill="${st||end?'#1b1535':f}" fill-opacity="${st||end?1:.8}" font-family="system-ui">${st?'🚩':end?'🏆':i}</text></g>`}
+ // figurky
+ const posOf=ti=>override&&override.ti===ti?override.at:pos(ti);
+ const at={};G.teams.forEach((_,ti)=>{const p=Math.min(posOf(ti),G.track);(at[p]=at[p]||[]).push(ti)});
+ G.teams.forEach((t,ti)=>{const p=Math.min(posOf(ti),G.track),grp=at[p],[x,y]=pawnXY(ti,p,grp.indexOf(ti),grp.length);
+  s+=`<g class="pawn" id="pw${ti}" style="transform:translate(${x}px,${y}px)"><g class="bob"><circle r="17" fill="${t.color}" stroke="#fff" stroke-width="3" filter="url(#sh)"/><text y="6.5" font-size="18" text-anchor="middle">${t.emoji}</text></g></g>`});
+ return s+'</svg>';
+}
+function animateMove(){const m=G.move;if(!m||!m.animate||m.from===m.to){if(m)m.animate=false;return}
+ const el=document.getElementById('pw'+m.ti);if(!el)return;const dir=m.to>m.from?1:-1;let i=m.from;
+ const stepF=()=>{if(i===m.to){m.animate=false;save();setTimeout(()=>{const b=document.getElementById('boardsvg');if(b)b.innerHTML=boardSVG()},250);return}
+  i+=dir;const [x,y]=pawnXY(m.ti,Math.min(i,G.track),0,1);el.style.transform=`translate(${x}px,${y}px)`;el.classList.remove('hop');void el.getBBox();el.classList.add('hop');setTimeout(stepF,340)};
+ setTimeout(stepF,450)}
+
+// ======================= Obrazovky =======================
+const $=s=>document.querySelector(s);
+function render(){stopTick();if(view==='game'&&!G)view='home';
+ let h=view==='home'?homeHTML():view==='setup'?setupHTML():view==='history'?historyHTML():gameHTML();
+ if(sheet)h+=sheetHTML();$('#app').innerHTML=h;
+ if(view==='game'){if(G.phase==='play'){startTick();if(G.cur.disc==='draw')setupCanvas()}if(G.phase==='move')animateMove()}
+ const inp=document.getElementById('nm');if(inp&&step===0)inp.focus({preventScroll:true});
+}
+function homeHTML(){const can=G&&G.phase!=='over';
+ return `<div class="hero"><div class="pop" style="font-size:72px">✏️🎭💬</div><h1 style="font-size:46px">Ukaž a hádej</h1><p class="mut" style="font-size:18px;max-width:320px">Kreslete, předvádějte, vysvětlujte. Jeden telefon, celá parta.</p></div>
+ <div class="bar stack">${can?`<button class="btn p" onclick="view='game';render()">▶ Pokračovat</button><button class="btn" onclick="newSetup()">Nová hra</button>`:`<button class="btn p" onclick="newSetup()">Hrát</button>`}</div>`}
+function newSetup(){step=0;sel=null;view='setup';render()}
+
+function setupHTML(){
+ const back=`<button class="iconbtn" onclick="${step?'step--':"view='home'"};sel=null;render()">‹</button>`;
+ if(step===0){const n=S.players.length,ok=n>=4;
+  return `<div class="top">${back}<h1 class="grow">Kdo hraje?</h1></div>
+  <form onsubmit="event.preventDefault();addP()" class="row"><input id="nm" type="text" placeholder="Napiš jméno a Enter" autocomplete="off" enterkeyhint="done"><button class="iconbtn" style="width:58px;height:58px;background:var(--acc);color:#2a1206;font-size:28px;font-weight:900">+</button></form>
+  <div class="names" style="margin-top:16px">${S.players.map((p,i)=>`<span class="name">${esc(p)}<i onclick="S.players.splice(${i},1);saveS();render()">✕</i></span>`).join('')}</div>
+  ${n?`<p class="mut small" style="margin-top:12px">${n} ${n<5&&n>1?'hráči':'hráčů'}${n<4?' · potřeba aspoň 4':''}</p>`:'<p class="mut" style="margin-top:12px">Jména zadávej jedno po druhém. Na týmy je rozdělíme sami.</p>'}
+  <div class="bar"><button class="btn p" style="width:100%" ${ok?'':'disabled'} onclick="S.nTeams=Math.min(S.nTeams,maxTeams());autoTeams();step=1;render()">Rozdělit do týmů</button></div>`}
+ if(step===1){const mt=maxTeams(),bad=S.teams.some(t=>t.players.length<2);
+  return `<div class="top">${back}<h1 class="grow">Týmy</h1><button class="iconbtn" title="Zamíchat" onclick="autoTeams();sel=null;render()">🔀</button></div>
+  ${mt>2?`<div class="seg" style="margin-bottom:14px">${Array.from({length:mt-1},(_,i)=>i+2).map(k=>`<button class="${S.nTeams===k?'on':''}" onclick="S.nTeams=${k};autoTeams();sel=null;render()">${k} týmy</button>`).join('')}</div>`:''}
+  ${S.teams.map((t,i)=>`<div class="team ${sel&&sel[0]!==i?'target':''}" style="background:${TEAMS[i].c}" onclick="dropTo(${i})"><div class="hd"><span class="emo">${t.emoji||TEAMS[i].e}</span><input type="text" value="${esc(t.name)}" onclick="event.stopPropagation()" oninput="S.teams[${i}].name=this.value;saveS()"></div>
+   <div class="names">${t.players.map((p,j)=>`<span class="name ${sel&&sel[0]===i&&sel[1]===j?'sel':''}" onclick="event.stopPropagation();pickP(${i},${j})">${esc(p)}</span>`).join('')}</div></div>`).join('')}
+  <p class="mut small" style="text-align:center">${sel?'Klepni na tým, kam ho přesunout.':'Klepnutím na jméno hráče ho můžeš přesunout.'}</p>
+  ${bad?'<div class="note" style="margin-top:10px">Každý tým potřebuje aspoň 2 hráče.</div>':''}
+  <div class="bar"><button class="btn p" style="width:100%" ${bad?'disabled':''} onclick="step=2;sel=null;render()">Pokračovat</button></div>`}
+ // step 2 – skupina
+ const lo=S.ageMin,hi=S.ageMax,L=v=>((v-5)/(80-5))*100,th=themesOf(S);
+ const counts=S.discs.map(d=>DB.filter(e=>fits(e,S,d)).length),low=Math.min(...counts)<20;
+ return `<div class="top">${back}<h1 class="grow">Kolik vám je?</h1></div>
+ <div class="card" style="padding:22px 16px"><div class="agebig" id="ageb">${lo} – ${hi}${hi>=80?'+':''} let</div><div id="agel" class="mut" style="text-align:center;margin-bottom:14px;font-weight:800">${ageLabel(lo,hi)}</div>
+ <div class="slider"><div class="track"></div><div class="fill" id="agef" style="left:${L(lo)}%;right:${100-L(hi)}%"></div>
+ <input type="range" min="5" max="80" value="${lo}" oninput="S.ageMin=Math.min(+this.value,S.ageMax);updAge()" onchange="upd()"><input type="range" min="5" max="80" value="${hi}" oninput="S.ageMax=Math.max(+this.value,S.ageMin);updAge()" onchange="upd()"></div>
+ <div class="row mut small" style="justify-content:space-between;margin-top:4px"><span>nejmladší</span><span>nejstarší</span></div></div>
+ <h3>Jak dlouho?</h3><div class="seg">${Object.entries({kratka:'⚡ Krátce',stredni:'Normálně',dlouha:'Dlouho'}).map(([k,v])=>`<button class="${S.length===k?'on':''}" onclick="S.length='${k}';saveS();render()">${v}</button>`).join('')}</div>
+ <p class="mut small" style="text-align:center;margin-top:8px">${{kratka:'cca 20 min',stredni:'cca 35 min',dlouha:'cca 50 min'}[S.length]} · odhad</p>
+ ${low?'<div class="note" style="margin-top:12px">Pro tuhle skupinu je zatím méně pojmů, můžou dojít dřív.</div>':''}
+ <details ${S.themes||S.discs.length<3?'open':''}><summary>⚙️ Upravit témata a disciplíny</summary>
+  <h3 style="margin-top:4px">Disciplíny</h3><div class="chips">${DKEYS.map(k=>`<button class="chip ${S.discs.includes(k)?'on':''}" onclick="togDisc('${k}')">${ICON[k]} ${DISC[k]}</button>`).join('')}</div>
+  <h3>Témata ${S.themes?`<button class="chip" style="padding:4px 10px;margin-left:6px" onclick="S.themes=null;saveS();render()">automaticky</button>`:'<span style="text-transform:none;letter-spacing:0">(vybráno automaticky)</span>'}</h3>
+  <div class="chips">${Object.entries(THEMES).filter(([k])=>k!=='dosp'||lo>=18).map(([k,v])=>`<button class="chip ${th.includes(k)?'on':''}" onclick="togTheme('${k}')">${v}</button>`).join('')}</div>
+  <h3>Zvuk</h3><div class="seg"><button class="${S.sound?'on':''}" onclick="S.sound=true;saveS();render()">🔊 Zapnutý</button><button class="${S.sound?'':'on'}" onclick="S.sound=false;saveS();render()">🔇 Vypnutý</button></div>
+  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="if(confirm('Vymazat historii použitých pojmů?')){LS.set('ukaz_hist',[]);render()}">Vymazat historii pojmů (${LS.get('ukaz_hist',[]).length})</button>
+ </details>
+ <div class="bar"><button class="btn p" style="width:100%" onclick="newGame();view='game';render()">🎲 Hrajeme!</button></div>`;
+}
+function updAge(){const L=v=>((v-5)/75)*100;document.getElementById('ageb').textContent=S.ageMin+' – '+S.ageMax+(S.ageMax>=80?'+':'')+' let';document.getElementById('agel').textContent=ageLabel(S.ageMin,S.ageMax);const f=document.getElementById('agef');f.style.left=L(S.ageMin)+'%';f.style.right=(100-L(S.ageMax))+'%'}
+function upd(){saveS();const y=scrollY;render();scrollTo(0,y)}
+function addP(){const i=document.getElementById('nm'),v=i.value.trim();if(v&&!S.players.includes(v)){S.players.push(v);saveS()}render()}
+function pickP(i,j){if(sel&&sel[0]===i&&sel[1]===j)sel=null;else if(sel)dropTo(i);else sel=[i,j];render()}
+function dropTo(i){if(!sel||sel[0]===i){sel=null;render();return}const p=S.teams[sel[0]].players.splice(sel[1],1)[0];S.teams[i].players.push(p);sel=null;saveS();render()}
+function togTheme(k){const t=[...themesOf(S)],i=t.indexOf(k);if(i>=0){if(t.length>1)t.splice(i,1)}else t.push(k);S.themes=t;saveS();render()}
+function togDisc(k){const i=S.discs.indexOf(k);if(i>=0){if(S.discs.length>1)S.discs.splice(i,1)}else S.discs.push(k);saveS();render()}
+
+function pills(){return `<div class="pills">${G.teams.map((t,i)=>`<div class="pill ${i===G.ti?'cur':''}"><span class="e" style="background:${t.color}">${t.emoji}</span>${pos(i)}</div>`).join('')}</div>`}
+function topIcons(dark){const st=dark?'style="background:rgba(0,0,0,.22);border:0"':'';return `<button class="iconbtn" ${st} onclick="sheet='board';render()">🗺</button><button class="iconbtn" ${st} onclick="sheet='menu';render()">☰</button>`}
+function ring(col){return `<div class="ringwrap" data-low><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="${R}" fill="none" stroke="rgba(0,0,0,.15)" stroke-width="16"/><circle data-ring cx="100" cy="100" r="${R}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${CIRC}" stroke-dashoffset="${CIRC*(1-left()/G.st.time)}"/></svg><div class="num" data-t>${Math.ceil(left())}</div></div>`}
+
+function gameHTML(){
+ const t=G.teams[G.ti],c=G.cur,p=t.players[c.player],e=c.id&&byId(c.id),bg=c.disc+'-bg';
+ const header=`<div class="top on-col">${pills()}${topIcons(1)}</div>`;
+ if(G.phase==='announce'){
+  const av=[1,2,3].map(d=>cands(c.disc,d).length);
+  return `<div class="full ${bg} on-col"><div class="in">${header}
+  <div class="hero" style="gap:6px"><div class="discicon pop">${ICON[c.disc]}</div><div class="discname">${DISC[c.disc]}</div>
+   <div style="margin-top:18px;font-size:18px;font-weight:800;opacity:.7">telefon dostává</div>
+   <div class="row" style="justify-content:center"><span class="emo" style="background:${t.color}">${t.emoji}</span><span style="font-size:34px;font-weight:950">${esc(p.name)}</span></div>
+   <div style="font-weight:700;opacity:.6">${esc(t.name)}</div></div>
+  <div class="bar"><div style="text-align:center;font-weight:900;margin-bottom:10px">Vyber si obtížnost</div><div class="diffs">${[1,2,3].map(d=>`<button ${av[d-1]?'':'disabled'} onclick="chooseDiff(${d})"><b>+${d}</b>${DIFF[d]}<span>${'●'.repeat(d)}${'○'.repeat(3-d)}</span></button>`).join('')}</div></div></div></div>`}
+ if(G.phase==='reveal')return `<div class="full ${bg} on-col"><div class="in">
+  ${discHead(c,true)}
+  <div class="hero" style="gap:14px">
+   <div class="termcard pop"><div class="lbl">Tvůj pojem</div><div class="tt">${esc(e.term)}</div></div>
+   ${forbid(c,e)}
+  </div>
+  <div class="bar stack"><button class="btn darkbtn" onclick="go()">Start <span class="op">· 60 s</span></button>
+  <button class="btn ghost" style="color:#1b1535;opacity:.65" onclick="swap()">${c.swapped?'Ani tohle neznám – vzdát tah':'Neznám ho – vyměnit (1×)'}</button></div></div></div>`;
+ if(G.phase==='play'){
+  const btns=`<button class="btn no" onclick="finish(false)">✗ ${c.expired?'Nevyšlo':'Vzdát'}</button><button class="btn ok" onclick="finish(true)">✓ Uhodnuto</button>`;
+  if(c.disc==='draw')return `<div class="drawwrap"><div class="tb"><span class="tag draw-bg">✏️</span><div class="tnum" data-t data-low>${Math.ceil(left())}</div><span class="grow"></span>
+   <button class="tool ${tool==='pen'?'on':''}" onclick="tool='pen';render()">✏️</button><button class="tool ${tool==='er'?'on':''}" onclick="tool='er';render()">🧽</button><button class="tool" onclick="strokes.pop();_redraw()">↶</button><button class="tool" onclick="strokes=[];_redraw()">🗑</button>
+   <button class="tool" onpointerdown="peek(1)" onpointerup="peek(0)" onpointerleave="peek(0)">👁</button><button class="tool" onclick="togglePause()">${c.paused!=null?'▶':'⏸'}</button></div>
+   <div class="cvbox"><canvas id="cv"></canvas><div id="peek" style="display:none;position:absolute;inset:0 12px;border-radius:22px;background:#1b1535;color:#fff;align-items:center;justify-content:center;font-size:44px;font-weight:950;pointer-events:none;text-align:center;padding:20px">${esc(e.term)}</div>
+   ${c.expired||c.paused!=null?`<div style="position:absolute;top:14px;left:0;right:0;text-align:center;pointer-events:none"><span class="tag" style="background:${c.expired?'var(--no)':'#1b1535'};color:#fff">${c.expired?'⏰ Čas vypršel':'⏸ Pauza'}</span></div>`:''}</div>
+   <div class="ft">${btns}</div></div>`;
+  return `<div class="full ${bg} on-col"><div class="in">${discHead(c,false,`<button class="iconbtn" style="background:rgba(0,0,0,.12);border:0" onclick="togglePause()">${c.paused!=null?'▶':'⏸'}</button>`)}
+  <div class="hero">${ring(c.expired?'var(--no)':'#1b1535')}${c.expired?'<div class="state pop">Čas vypršel</div>':c.paused!=null?'<div class="state">Pauza</div>':''}
+  ${c.covered?`<button class="btn ghost" style="color:#1b1535" onclick="G.cur.covered=false;save();render()">Ukázat pojem</button>`:`<div class="termcard sm"><div class="tt">${esc(e.term)}</div></div>${c.disc==='expl'?forbid(c,e,1):''}<button class="btn ghost" style="color:#1b1535;opacity:.65" onclick="G.cur.covered=true;save();render()">Schovat pojem</button>`}</div>
+  <div class="bar row">${btns}</div></div></div>`;
+ }
+ if(G.phase==='move'){const last=G.turns[G.turns.length-1];
+  return `<div class="full" style="background:var(--bg)"><div class="in">
+  <div class="banner rise" style="background:${last.ok?'var(--ok)':'var(--surf)'};color:${last.ok?'#06281a':'var(--tx)'}"><span style="font-size:40px">${last.ok?'🎉':'😅'}</span><div class="grow"><div style="font-weight:950;font-size:22px">${last.ok?`${esc(t.name)} jdou o ${last.diff}!`:'Tentokrát ne'}</div><div style="font-weight:700;opacity:.75">${esc(byId(last.id).term)}</div></div><span class="emo" style="background:${t.color}">${t.emoji}</span></div>
+  <div class="board" id="boardsvg">${boardSVG(G.move.animate?{ti:G.move.ti,at:G.move.from}:null)}</div>
+  ${pills()}
+  <div class="bar stack"><button class="btn p" onclick="nextTurn()">Další tah ▶</button><button class="btn ghost" onclick="correct(${G.turns.length-1})">Spletli jsme se – opravit</button></div></div></div>`}
+ if(G.phase==='exhausted')return `<div class="full"><div class="in"><div class="hero"><div style="font-size:80px">📭</div><h1>Došly pojmy</h1><p class="mut">Pro ${DISC[c.disc].toLowerCase()} v tomhle nastavení už nic nového není.</p></div>
+  <div class="bar stack"><button class="btn p" onclick="G.st.themes=Object.keys(THEMES).filter(k=>k!=='dosp');startTurn()">Přidat všechna témata</button><button class="btn" onclick="if(confirm('Povolit opakování už použitých pojmů?')){G.allowRepeat=true;startTurn()}">Povolit opakování</button></div></div></div>`;
+ if(G.phase==='over'){const st=G.teams.map((t,i)=>({t,p:pos(i)})).sort((a,b)=>b.p-a.p),win=st.filter(x=>x.p===st[0].p);
+  return `<div class="full"><div class="in"><div class="hero"><div class="pop" style="font-size:96px">🏆</div><div class="mut" style="font-weight:800">${win.length>1?'Remíza – vítězí':'Vítězí'}</div><h1 style="font-size:44px">${win.map(w=>w.t.emoji+' '+esc(w.t.name)).join(' & ')}</h1>
+  <div class="card list" style="width:100%;text-align:left">${st.map((x,k)=>`<div class="it"><b style="width:24px">${k+1}.</b><span class="emo" style="background:${x.t.color};width:36px;height:36px;font-size:19px">${x.t.emoji}</span><b class="grow">${esc(x.t.name)}</b><b>${x.p}</b></div>`).join('')}</div>
+  <p class="mut small">Všechny týmy odehrály stejný počet tahů.</p></div>
+  <div class="bar stack"><button class="btn p" onclick="newGame();render()">Hrát znovu se stejnými týmy</button><button class="btn ghost" onclick="newSetup()">Nová hra</button></div></div></div>`}
+}
+const STOP=new Set(['na','do','ve','ze','se','pro','po','od','ani','pod','nad','bez','při','za']);
+function taboo(e){const all=[];[e.term,...e.alt].forEach(x=>x.split(/[\s,]+/).forEach(t=>{const l=t.toLowerCase();if(l.length>2&&!STOP.has(l))all.push(l)}));const w=[];all.forEach(l=>{const st=l.slice(0,Math.max(4,l.length-2));const k=w.findIndex(x=>x.startsWith(st)||l.startsWith(x.slice(0,Math.max(4,x.length-2))));if(k<0)w.push(l);else if(l.length<w[k].length)w[k]=l});return w.slice(0,6)}
+function forbid(c,e,compact){
+ if(compact)return '';return `<div class="rulebox">${RULES[c.disc]}</div>`;
+ return `<div class="forbid ${compact?'compact':''}"><div class="lbl">Nesmíš říct</div><div class="fw">${taboo(e).map(w=>`<span>${esc(w)}</span>`).join('')}</div><div class="hint">ani slova od nich odvozená, části slov a hláskování</div></div>`}
+function discHead(c,big,right){return `<div class="dhead ${big?'big':''}"><div class="dic">${ICON[c.disc]}</div><div class="grow"><div class="dn">${DISC[c.disc]}</div><div class="dd">${DIFF[c.diff]} <span class="dots3">${[1,2,3].map(k=>`<i class="${k<=c.diff?'on':''}"></i>`).join('')}</span> +${c.diff} ${c.diff===1?'políčko':'políčka'}</div></div>${right||''}</div>`}
+function peek(on){const el=document.getElementById('peek');if(el)el.style.display=on?'flex':'none'}
+function sheetHTML(){let c='';
+ if(sheet==='board')c=`<div class="board">${boardSVG()}</div>${pills()}`;
+ if(sheet==='menu')c=`<div class="stack"><button class="btn" onclick="sheet=null;view='history';render()">📜 Historie a opravy</button><button class="btn" onclick="G.st.sound=!G.st.sound;save();render()">${G.st.sound?'🔊 Zvuk zapnutý':'🔇 Zvuk vypnutý'}</button><button class="btn" onclick="sheet=null;view='home';render()">🏠 Menu (hra se uloží)</button></div>`;
+ return `<div class="sheet" onclick="if(event.target===this){sheet=null;render()}"><div>${c}<button class="btn ghost" style="width:100%;margin-top:8px" onclick="sheet=null;render()">Zavřít</button></div></div>`}
+function historyHTML(){
+ return `<div class="top"><button class="iconbtn" onclick="view='game';render()">‹</button><h1 class="grow">Historie</h1></div>
+ <div class="card list">${G.turns.map((x,i)=>{const t=G.teams[x.team];return `<div class="it"><span class="emo" style="background:${t.color};width:36px;height:36px;font-size:18px">${t.emoji}</span><div class="grow"><b>${esc(byId(x.id).term)}</b><div class="mut small">${ICON[x.disc]} ${esc(t.players[x.player].name)} · +${x.diff}${x.corrected?' · opraveno':''}</div></div><button class="iconbtn" style="background:${x.ok?'var(--ok)':'var(--no)'};border:0;color:#1b1535" onclick="correct(${i})">${x.ok?'✓':'✗'}</button></div>`}).reverse().join('')||'<p class="mut">Zatím nic.</p>'}</div>
+ <p class="mut small" style="margin-top:10px;text-align:center">Klepnutím na ✓/✗ výsledek opravíš.</p>`}
+
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='game'&&G&&G.phase==='play')render()});
+let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view==='game'&&G&&G.phase==='play'&&G.cur.disc==='draw')setupCanvas()},150)});
+render();
+</script>
+</body>
+</html>
