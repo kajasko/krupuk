@@ -6,15 +6,15 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Ukaž a hádej">
-<meta name="application-name" content="Ukaž a hádej">
+<meta name="apple-mobile-web-app-title" content="Krupuk">
+<meta name="application-name" content="Krupuk">
 <meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#f6efe4">
 <meta name="description" content="Párty hry na jeden telefon: kreslení, pantomima, Muži vs. ženy, Na stejné vlně a Jak dobře mě znáš?">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<title>Ukaž a hádej</title>
+<title>Krupuk</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#16122b;--bg2:#221c40;--surf:#2c2552;--surf2:#3a3169;--line:rgba(255,255,255,.09);--tx:#f6f3ff;--mut:#a59fc4;--acc:#ff8a5c;--ok:#3ddc97;--no:#ff5c7a;--draw:#ffc94d;--mime:#ff6fb5;--expl:#4fd8d0}
@@ -225,6 +225,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
 @media (display-mode: standalone){body{overscroll-behavior-y:none}}
 .installhint{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:12px 14px;border-radius:18px;background:#fffaf2;font-weight:800;font-size:15px;color:#1d2340;box-shadow:0 0 0 2px rgba(29,35,64,.08)}
 .installhint b{font-size:22px}
+.homelogo{width:min(78vw,330px);height:auto;mix-blend-mode:multiply;margin-bottom:-6px;filter:contrast(1.08) brightness(1.03);-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+.wordmark{font-family:Nunito,ui-rounded,system-ui,sans-serif;font-weight:900;font-size:clamp(64px,19vw,92px);line-height:1;letter-spacing:-2px;color:#0a4f80;text-shadow:0 5px 0 rgba(10,79,128,.15)}
 </style>
 </head>
 <body>
@@ -2245,18 +2247,9 @@ function render(){stopTick();if(view==='game'&&!G)view='home';
  const inp=document.getElementById('nm');if(inp&&step===0)inp.focus({preventScroll:true});if(step===0&&(view==='vlnasetup'||view==='znassetup')){const f=document.getElementById(view==='vlnasetup'?'vnm':'znm');if(f)f.focus({preventScroll:true})}
 }
 function homeHTML(){const can=(G&&G.phase!=='over')||(M&&M.phase!=='over')||(V&&V.phase!=='over')||(Z&&Z.phase!=='over');
- return `<div class="hero" style="gap:6px"><svg class="homeart pop" viewBox="0 0 360 240" fill="none" stroke="#1d2340" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-<g transform="rotate(-8 150 110)"><rect x="95" y="40" width="130" height="150" rx="6" fill="#fffaf2"/><path d="M112 32v18M134 32v18M156 32v18M178 32v18M200 32v18"/>
-<path d="M175 80l-30 30 10 10 30-30 4-16z" fill="#fffaf2"/><path d="M148 107l-10-2-6 8 12 2M158 117l2 10-8 6-2-12M138 135l-10 10M146 140l-8 9M132 128l-9 8"/></g>
-<g transform="rotate(-38 88 150)"><rect x="70" y="70" width="34" height="120" rx="6" fill="#ffd04d"/><path d="M70 70h34M87 70v120"/><path d="M70 190l17 34 17-34z" fill="#f7e2b8"/><path d="M82 213l5 11 5-11" fill="#1d2340"/><rect x="70" y="56" width="34" height="16" rx="6" fill="#fffaf2"/></g>
-<path d="M215 60l90-10q20-2 22 18l4 60q2 18-18 20l-40 4-24 26 4-24-24 2q-18 2-20-16l-4-60q-2-18 10-20z" fill="#ff6b57" stroke="none"/>
-<circle cx="250" cy="108" r="6" fill="#1d2340" stroke="none"/><circle cx="272" cy="106" r="6" fill="#1d2340" stroke="none"/><circle cx="294" cy="104" r="6" fill="#1d2340" stroke="none"/>
-<path d="M168 95q55-12 90 8l-8 60q-12 50-45 48t-42-56z" fill="#3f5fd8" stroke="none"/>
-<path d="M188 128q8-10 16 0M222 126q8-10 16 0M196 160q18 22 40-4" stroke-width="5"/>
-<path d="M300 20l-8 22M330 38l-20 16M340 70l-24 4" stroke="#ffc21a" stroke-width="6"/>
-<path d="M40 150l18 10M34 178l22 0M50 128l10 16" stroke="#ff6b57" stroke-width="5"/></svg>
- <div class="title">Ukaž a<br>hádej<svg width="170" height="14" viewBox="0 0 170 14"><path d="M4 9q80-10 162-2" stroke="#ff6b57" stroke-width="6" fill="none" stroke-linecap="round"/></svg></div>
- <p style="font-size:19px;font-weight:700;max-width:330px;margin-top:10px;color:#3a3f5c">Kreslete, předvádějte, vysvětlujte.<br>Jeden telefon, celá parta.</p></div>
+ return `<div class="hero" style="gap:4px"><img class="homelogo pop" src="icons/logo-art.jpg" alt="" width="600" height="545">
+ <div class="wordmark">krupuk</div>
+ <p style="font-size:19px;font-weight:700;max-width:330px;margin-top:6px;color:#3a3f5c">Párty hry na jeden telefon.<br>Kreslete, hádejte, poznávejte se.</p></div>
  <div class="bar">${can?`<div class="row"><button class="btn p" onclick="contGame()">Pokračovat →</button><button class="btn out" onclick="view='mode';render()">Nová hra</button></div>`:`<button class="btn p" style="width:100%" onclick="view='mode';render()">▶ Hrát</button>`}${installHintHTML()}</div>${installSheet?installSheetHTML():''}`}
 function contGame(){if(LS.get('ukaz_last')==='znas'&&Z&&Z.phase!=='over'){view='znas';render();return}if(!(G&&G.phase!=='over')&&!(M&&M.phase!=='over')&&!(V&&V.phase!=='over')&&Z&&Z.phase!=='over'){view='znas';render();return}if(LS.get('ukaz_last')==='vlna'&&V&&V.phase!=='over'){view='vlna';render();return}if(!(G&&G.phase!=='over')&&!(M&&M.phase!=='over')&&V&&V.phase!=='over'){view='vlna';render();return}view=(LS.get('ukaz_last')==='mvz'&&M&&M.phase!=='over')||!(G&&G.phase!=='over')?'mvz':'game';render()}
 function newSetup(){step=0;sel=null;view='setup';render()}

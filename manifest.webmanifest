@@ -1,6 +1,6 @@
 {
-  "name": "Ukaž a hádej",
-  "short_name": "Ukaž a hádej",
+  "name": "Krupuk – párty hry",
+  "short_name": "Krupuk",
   "description": "Párty hry na jeden telefon: kreslení, pantomima, Muži vs. ženy, Na stejné vlně a Jak dobře mě znáš?",
   "id": "./",
   "start_url": "./",
@@ -11,8 +11,29 @@
   "background_color": "#f6efe4",
   "theme_color": "#f6efe4",
   "icons": [
-    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
