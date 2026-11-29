@@ -201,236 +201,1531 @@ input[type=text]{-webkit-user-select:text;user-select:text}
 const REVIZE='2026-11-16';
 const THEMES={den:'Každodenní život',vzt:'Vztahy',pra:'Práce a škola',jid:'Jídlo a domácnost',pri:'Příroda a zvířata',spo:'Sport a záliby',fil:'Filmy a seriály',hud:'Hudba',net:'Internet a dnešek',cz:'Česko',abs:'Absurdní spojení',dosp:'Pro dospělé 18+'};
 const RAW=`
-žárlivost||vzt|tam|3 2 1
-kocovina|opice|den,jid|a|2 1 1
-pracovní pohovor|přijímací pohovor|pra|tam|3 2 1
-první rande|první schůzka|vzt|tam|2 2 1|rande
-tichá domácnost||vzt|a|3 2 1
-filtr na fotky|filtr|net|tam|2 3 1
-influencer|influencerka|net|tam|2 2 1
-dopravní zácpa|zácpa,kolona|den|tam|1 2 1
-zaspat|zaspání,zaspal|den|tam|2 1 1
-fronta u pokladny|fronta|den|tam|1 1 1
-samoobslužná pokladna|samoobsluha|den|tam|2 2 1
-reklamace|reklamovat|den|a|3 2 1
-stěhování|stěhovat se|den|tam|2 1 1
-úklid|uklízení,uklízet|den,jid|dtam|1 1 1
-budík||den|dtam|1 1 1
-vyhoření|vyhořet|pra|a|3 3 2
-home office|práce z domova|pra,net|tam|2 2 1
-porada|meeting,schůze|pra|tam|2 2 1
-přesčas|přesčasy|pra|a|3 2 1
-výplata|plat|pra|tam|2 2 1
-dovolená|dovča|den|dtam|1 1 1
-písemka|test,písemná práce|pra|dtm|1 2 1
-tahák||pra|dtm|1 1 1
-třídní schůzky||pra|tam|2 2 1
-chodit za školu|záškoláctví|pra|tam|3 2 2
-maturita|maturitní zkouška|pra,cz|tam|2 2 1
-šéf|vedoucí,nadřízený|pra|tam|2 2 1
-dát výpověď|výpověď|pra|a|2 2 1
-svíčková|svíčková na smetaně|jid,cz|tam|2 3 1
-knedlíky|knedlík|jid,cz|dtam|1 2 1
-grilování|gril|jid|dtam|1 1 1
-pečení cukroví|cukroví|jid,cz|dtam|2 2 1
-dieta|hubnutí|jid|tam|2 2 1
-rozvoz jídla|donáška jídla,dovážka|jid,net|tam|2 2 1
-mikrovlnka|mikrovlnná trouba|jid|dtam|1 1 1
-myčka|myčka nádobí|jid|dtam|2 1 1
-připálené jídlo|připálit|jid|tam|2 2 1
-nákupní seznam||jid,den|tam|2 3 1
-bramboráky|bramborák|jid,cz|tam|2 3 1
-palačinky|palačinka|jid|dtam|1 1 1
-svatba||vzt|dtam|1 1 1|svatba
-rozchod|rozejít se|vzt|tam|2 2 1
-tchyně||vzt,cz|a|3 3 1
-žádost o ruku|zásnuby|vzt|tam|2 1 1|svatba
-hádka se sousedem|sousedská hádka|vzt|tam|3 2 1
-pomluva|pomlouvat|vzt|tam|3 2 1
-kompliment|lichotka|vzt|tam|3 2 1
-trapné ticho||vzt|tam|3 2 2
-objetí|obejmout|vzt|dtam|1 1 1
-výčitky svědomí|svědomí|vzt|a|3 3 2
-narozeninová oslava|narozeniny,oslava|vzt|dtam|1 1 1
-překvapení|překvapit|vzt|dtam|2 2 1
-rande naslepo||vzt|ta|3 2 1|rande
-seznamka|seznamovací aplikace|vzt,net|ta|2 2 1|rande
-bouřka||pri|dtam|1 1 1
-sopka||pri|dtam|1 2 1
-klíště||pri|tam|2 2 1
-houbaření|sbírat houby|pri,cz|tam|2 1 1
-chameleon||pri|tam|2 2 1
-zimní spánek|hibernace|pri|tam|2 2 1
-povodeň|záplavy|pri|tam|2 2 1
-západ slunce||pri|dtam|1 2 1
-kůrovec||pri,cz|a|2 3 1
-penalta|pokutový kop|spo|tam|1 1 1
-maraton||spo|tam|2 1 1
-jóga||spo|tam|2 1 1
-lyžování|lyže|spo|dtam|1 1 1
-bowling|kuželky|spo|tam|1 1 1
-rybaření|rybařit,rybář|spo|dtam|1 1 1
-posilovna|fitko,fitness|spo|tam|1 1 1
-vlastní gól|vlastenec|spo|tam|2 2 1
-krasobruslení||spo|tam|2 1 1
-chalupaření|chalupa,chata|spo,cz|tam|2 2 1
-sběratelství|sbírat,sběratel|spo|a|3 3 2
-deskové hry|desková hra|spo|tam|2 2 1
-horor|hororový film|fil|tam|2 2 1
-upír|vampýr|fil|dtam|1 1 1
-superhrdina||fil|dtam|1 1 1
-zombie|zombík|fil|tam|1 1 1
-titulky||fil|tam|2 3 1
-spoiler|spoilerovat|fil,net|ta|3 3 1
-maraton seriálů|binge watching|fil,net|ta|3 2 2
-reality show||fil|tam|3 2 1
-večerníček|pohádka|fil,cz|dtam|2 2 1
-karaoke||hud|tam|1 1 1
-koncert||hud|dtam|1 1 1
-dirigent||hud|tam|1 1 1
-playlist|seznam skladeb|hud,net|ta|2 3 1
-vzduchová kytara|air guitar|hud|tam|2 1 2
-hudební festival|festival|hud|tam|2 2 1
-ploužák|slow|hud|a|2 1 1
-selfie||net|dtam|1 1 1
-lajk|like,palec nahoru|net|tam|1 1 1
-zapomenuté heslo|heslo|net|tam|2 2 1
-vybitý telefon|vybitá baterka|net,den|tam|1 2 1
-videohovor|videocall|net|tam|1 2 1
-podcast||net,hud|ta|2 3 1
-nabíječka||net|dtam|1 2 1
-skupinový chat||net|ta|2 3 1
-zapnutý mikrofon na poradě|nevypnutý mikrofon|net,pra|ta|3 2 2
-umělá inteligence|AI|net|ta|3 3 1
-smajlík|emodži,emoji|net|tam|2 3 1
-krteček|krtek|cz,fil|dtam|1 2 1
-Karlův most||cz|tam|1 3 1
-točené pivo|pivo|cz,jid|a|1 1 1
-vánoční kapr|kapr|cz,jid|dtam|1 2 1
-pomlázka|velikonoce|cz|dtam|1 1 1
-Sněžka||cz,pri|tam|2 3 1
-trabant||cz|a|2 3 2
-striptýz||dosp|a|2 1 1
-schovávaná|na schovávanou|den|d|1 1 1
-žirafa||pri|dm|1 1 1
-slon||pri|dm|1 1 1
-zubní víla||fil|dm|2 2 1
-houpačka||den|dm|1 1 1
-dinosaurus||pri,fil|dm|1 1 1
-pirát||fil|dm|1 1 1
-sněhulák||pri|dm|1 1 1
-zmrzlina||jid|dm|1 1 1
-tančící lednice||abs|tam|2 2 2
-upír u zubaře||abs|tam|2 2 2
-dinosaurus v kanceláři||abs|tam|2 2 2
-žirafa ve výtahu||abs|tam|2 2 2
-kočka na bruslích|kočka na kolečkových bruslích|abs|dtam|2 2 2
-nostalgie|vzpomínání|vzt|tam|3 3 2
-prokrastinace|odkládání,odkládat|pra|ta|3 3 2
-tréma|nervozita|pra|tam|3 2 1
-pasivní agresivita||vzt|a|3 3 2
-krize středního věku||vzt|a|3 3 2
-digitální detox|detox od mobilu|net|ta|3 2 2
-hypotéka||pra,den|a|3 3 2
-daňové přiznání|daně|pra|a|3 3 2
-pozdní příchod|zpoždění,přijít pozdě|pra|tam|2 2 1
-novoroční předsevzetí|předsevzetí|den|tam|3 3 1
-Silvestr|silvestrovská oslava|cz,vzt|tam|2 2 1
-mejdan|párty,večírek|vzt|ta|2 1 1
-ztracené klíče|ztratit klíče|den|tam|2 2 1
-ztracená ponožka|ponožka v pračce|jid,den|tam|3 3 2
-plná tramvaj|tlačenice v tramvaji|den,cz|tam|2 1 2
-déšť na dovolené||den|tam|2 2 2
-ranní ptáče|skřivan|den|tam|3 3 2
-noční sova||den|tam|2 2 2
-zubař||den|dtam|1 1 1
-přebalování|přebalovat|vzt|a|2 1 1
-selfie tyč||net|tam|2 2 1
-přistání letadla||den|dtam|1 1 1
-seskok padákem|parašutista|spo|tam|1 1 1
-paintball||spo|ta|2 1 1
-vodní pistole||spo|dm|1 1 1
-falešná zpráva|fake news,hoax|net|ta|3 3 1
-tajný Ježíšek|tajný kamarád|vzt|tam|3 3 2
-sněhová koule|koulovačka|pri|dtam|1 1 1
-čarodějnice|pálení čarodějnic|cz|dtam|1 2 1
-skákací hrad||spo|dm|1 2 1
-ironie||vzt|ta|3 3 3
-diplomacie||pra|a|3 3 3
-byrokracie|úřednická šikana|pra|a|3 3 3
-inflace|zdražování|den|a|3 3 3
-paradox||den|ta|3 3 3
-kompromis||vzt|tam|3 3 3
-intuice|šestý smysl|vzt|ta|3 3 3
-důvěra||vzt|tam|3 3 3
-závist||vzt|tam|3 2 3
-odpuštění|odpustit|vzt|tam|3 3 3
-svoboda||den|tam|3 3 3
-tradice||cz|tam|3 3 3
-zodpovědnost||pra|tam|3 3 3
-trpělivost||vzt|tam|3 3 3
-sebevědomí||vzt|ta|3 3 3
-zvědavost||vzt|tam|3 3 3
-algoritmus||net|ta|3 3 3
-soukromí||net|ta|3 3 3
-demokracie|volby|cz|a|3 3 3
-korupce|úplatek|pra|a|3 3 3
-konkurence||pra|a|3 3 3
-motivace||pra|ta|3 3 3
-stereotyp||vzt|a|3 3 3
-etiketa|společenské chování|vzt|a|3 3 3
-nadsázka|přehánění|vzt|a|3 3 3
-déjà vu||den|ta|3 3 3
-recyklace|třídění odpadu|pri,den|tam|2 2 2
-duch|strašidlo|fil|dtam|2 2 1|duch
-strašidlo na hradě|duch na hradě|fil|dtam|3 3 2|duch
-kouzelník|čaroděj|fil|dtam|2 1 1
-kouzelná hůlka||fil|dtam|2 2 2
-drak||fil|dtam|2 2 1
-robot||fil|dtam|1 1 1
-astronaut|kosmonaut|pra|dtam|2 1 1
-hasič||pra|dtam|2 1 1
-policista|policajt|pra|dtam|2 1 2
-lékař|doktor|pra|dtam|2 2 1
-kuchař||pra|dtam|2 1 1
-kominík||pra,cz|dtam|2 2 2
-učitel|učitelka|pra|dtam|2 2 1
-tučňák||pri|dtam|2 1 1
-želva||pri|dtam|1 2 1
-chobotnice||pri|dtam|2 2 1
-motýl||pri|dtam|1 2 2
-ježek||pri|dtam|2 2 1
-veverka||pri|dtam|2 2 2
-mořská panna||fil|dtam|2 2 2
-princezna||fil|dtam|2 2 2
-Mikuláš||cz|dtam|2 2 1
-čert||cz,fil|dtam|2 2 2
-vodník||cz,fil|dtam|2 3 2
-ozvěna||pri|dtam|3 3 2
-stín||pri|dtam|3 3 2
-vítr||pri|dtam|3 2 2
-sen|zdát se|den|dtam|3 3 2
-strach|bát se|vzt|dtam|3 2 2
-smutek|smutný|vzt|dtam|3 2 2
-radost|radovat se|vzt|dtam|3 2 2
-kamarádství|přátelství|vzt|dtam|3 3 3
-narozeninový dort|dort|jid|dtam|1 2 1
-lízátko||jid|dtam|1 2 1
-cirkus||spo|dtam|2 2 2
-kolotoč||spo|dtam|2 1 2
-trampolína||spo|dtam|2 1 2
-fotbal||spo|dtam|1 1 1
-výtah||den|dtam|2 1 2
-semafor|světla|den|dtam|1 2 2
-hledání pokladu|poklad|fil|dtam|2 2 2
-ztratit se|bloudit|den|dtam|3 2 2
-škytavka|škytat|den|dtam|3 1 2
-kýchnutí|kýchat|den|dtam|3 1 2
-lechtání|lechtat|vzt|dtam|3 2 2
-čas|hodiny|den|dtam|3 3 3
-tajemství||vzt|dtam|3 3 3
-nápad||den|dtam|3 3 3
-počasí||pri|dtam|3 3 3
+Adventní věnec||cz|dtam|2 3 2|vanoce
+Hra na neviditelnou kytaru|Air guitar,hra na imaginární kytaru|hud|tay|0 1 2|kytara
+Akordeon|tahací harmonika|hud|dtam|2 1 1|harmonika
+Among Us||net|dtay|3 0 3
+Ananas||jid|dtam|1 3 2|ovoce
+Archeolog||pra|dtam|2 2 2|archeologie
+Autobus||den|dtamy|1 1 1|doprava
+Autobusová zastávka||den|dtamy|2 1 2|doprava
+Bábovička z písku||spo|dtam|2 1 2|piskoviste
+Badminton||spo|dtam|2 1 1|badminton
+Badmintonový košíček||spo|dtam|2 1 2|badminton
+Bagrista||pra|dtam|2 1 2|stavba
+Balanční kolečka||spo|dtamy|2 2 2|kolo
+Balancování míče na nose||spo|dtam|2 2 2|cirkus
+Balet||hud|dtamy|1 1 1|tanec
+Baletní špičky||hud|dtamy|2 2 2|tanec
+Balíček s překvapením||den|dtam|2 2 2|darek
+Balit kufr|balení kufru|den|dtamy|2 1 1|cestovani
+Banán||jid|dtam|1 1 1|ovoce_banan
+Banán v pyžamu||abs|dtam|3 0 2|absurd_jidlo
+Bankomat spolkl kartu||den|tay|3 3 3|bankomat
+Barmanská show||dosp|ay|3 3 2|alkohol
+Bart Simpson||fil|tay|2 0 2|simpsonovi
+Basketbalový koš||spo|dtam|1 1 1|basketbal
+Batman||fil|dtamy|1 1 1|superhrdinove
+Batoh|ruksak|den|dtamy|1 1 1|zavazadla
+Běh na lyžích||spo|dtamy|2 2 2|lyze
+Běh přes překážky||spo|dtamy|2 2 2|atletika
+Běh s vajíčkem na lžíci||spo|dtam|3 3 2|souteze
+Bench press|tlaky s činkou na lavici|spo|tay|2 2 2|fitness
+Berle||den|dtam|1 1 1|zraneni
+Beruška|slunéčko sedmitečné|pri|dtam|1 0 2|beruska
+Beruška s kufrem||abs|dtam|3 0 2|beruska
+Betlém||cz|dtam|2 2 2|vanoce
+Běžecký pás||spo|tay|1 1 1|fitness
+Bezkontaktní platba||den|tay|3 3 3|nakup
+Bicí souprava|bubny|hud|dtam|1 1 1|bici
+Blesk||pri|dtam|1 1 1|pocasi
+Blesk McQueen||fil|dta|3 0 3
+Bob a Bobek||fil,cz|dtamy|2 3 3
+Bobr||pri|dtam|2 2 2|les
+Bodnutí komárem||pri|dtam|2 2 2|komar
+Boty na špatných nohách||den|dtamy|3 2 2|obuv
+Bouldering||spo|tay|3 3 3|lezeni
+Bouřka||pri|dtam|1 1 1|pocasi
+Bowling||spo|dtam|1 1 1
+Boxerské rukavice||spo|dtamy|1 1 1|bojove_sporty
+Boxerský zápas||spo|dtamy|1 1 1|bojove_sporty
+Bradavice|škola čar a kouzel v Bradavicích|fil|dtay|3 0 3|harry_potter
+Brankář bez rukavic||spo|dtamy|3 3 3|fotbal
+Brčko|slámka|jid|dtamy|1 1 1|napoje
+Breakdance||hud|dtamy|2 2 2|tanec
+Bříza||pri|dtam|2 0 2|stromy
+Bruslení||spo|dtamy|1 1 1|brusleni
+Brýle||den|dtam|1 1 1|bryle
+Brýle pro virtuální realitu|VR brýle|net|dtay|2 1 2|vr
+Bubeník||hud|dtam|1 1 1|bici
+Bublání brčkem do vody||jid|dtamy|2 2 2|napoje
+Bublifuk||spo|dtam|1 1 1|hracky
+Bublina ze žvýkačky||jid|dtam|2 2 2|zvykacka
+Bugs Bunny||fil|dta|3 0 3
+Čajový sáček||jid|dtam|2 1 1|caj
+Čáp||pri|dtam|1 1 1|vodni_ptaci
+Čaroděj ztratil kouzelnou hůlku||abs|dtam|3 3 3|absurd_carodejnice
+Čarodějnice na koštěti||fil|dtam|1 1 1
+Čarodějnice vysává místo létání na koštěti||abs|dtamy|3 3 3|absurd_carodejnice
+Cedník|scezovač|jid|dtam|2 0 2|kuchyn_nastroje
+Čekání na autobus||den|dtamy|2 2 2|doprava
+Čekání v čekárně u lékaře||den|tay|3 3 2|nemocnice
+Čekání ve frontě na záchod||den|dtam|3 3 3|toaleta
+Čepice s bambulí||den|dtam|2 1 2|cepice
+Čepování piva||dosp|ay|2 1 1|alkohol
+Čert s řetězem||cz|dtam|1 1 1
+Červená Karkulka||fil|dtam|1 1 1|pohadky_karkulka
+Červivé jablko||jid|dtam|2 3 2|ovoce_jablko
+Česká vlajka||cz|dtam|1 0 2|ceske_symboly
+Český lev||cz|dtam|3 0 3|ceske_symboly
+Česnek||jid|dtam|2 0 2
+Cestovní kufr||den|dtamy|1 1 1|cestovani
+Chameleon||pri|dtam|2 2 2|plazi
+Chatbot||net|tay|3 0 3|internet
+Chlebíček||jid|dtam|2 0 2|chlebicek
+Chlebíčky na oslavě||cz|dtamy|2 2 2|chlebicek
+Chobotnice||pri|dtam|1 1 1|chobotnice
+Chobotnice plete svetr||abs|dtamy|3 3 3|chobotnice
+Chrápání||den|dtamy|2 3 2|spanek
+Chůze na chůdách||spo|dtam|2 2 2|cirkus
+Chůze po laně||spo|dtam|2 2 2|cirkus
+Chybějící dílek puzzle||spo|dtamy|3 2 2|stolni_hry
+Chytání padajícího talíře||jid|dtam|2 2 2|mycka
+Chytání padajícího telefonu||den|dtamy|3 3 2|telefon
+Chytání penalty||spo|dtamy|2 2 2|fotbal
+Chytré hodinky||net|dtay|2 1 2|nositelna_elektronika
+Cibule||jid|dtam|2 1 2|cibule
+Činely||hud|dtam|2 1 1|bici
+Cirkusový klaun||pra|dtam|1 1 1|cirkus
+Číšník|servírka|pra|dtamy|1 1 1|restaurace
+Číšník rozlil polévku||pra,jid|tay|3 3 2|restaurace
+Čištění zubů|čistit si zuby|den|dtam|1 1 1|zuby
+Citron||jid|dtam|1 2 1|citrus
+Čmelák||pri|dtam|3 0 2|vcely
+Couvání s přívěsem||den|tay|3 3 3|auto
+Creeper||net|dtay|2 3 2|minecraft
+Čtení knížky||pra|dtam|1 1 1|knihy
+Čtení mapy||den|dtamy|2 2 2|cestovani
+Čtení pohádky na dobrou noc||vzt|dtamy|3 2 2|rodina
+Čtyřlístek||pri|dtam|2 0 2|kvetiny
+Cukrová vata||jid|dtam|2 3 2|pout
+Cvrnkání kuliček|hraní kuliček|spo|dtamy|2 2 2|stolni_hry
+Dalekohled||den|dtam|1 1 1
+Dárek pro babičku||vzt|dtamy|3 2 2|rodina
+Darth Vader||fil|dtamy|2 3 2|star_wars
+Datel||pri|dtam|2 2 2|lesni_ptaci
+Dávat si ponožky vestoje||den|dtam|3 3 2|ponozky
+Dělat kliky na jedné ruce||spo|tay|3 2 2|fitness
+Delfín||pri|dtam|1 1 1|delfin
+Delfín s plavacími brýlemi||abs|dtam|3 3 2|delfin
+Děrovačka||pra|dtamy|2 2 2|kancelar
+Deštník||den|dtam|1 1 1|dest
+Dešťové kapky na okně||den|dtam|3 2 2|dest
+Detektiv||pra|dtam|2 2 2|detektiv
+Detektiv hledá vlastní brýle||abs|dtam|3 3 3|absurd_profese
+Dětská oslava||vzt|dtamy|2 2 2|oslava
+Dinosaurus||pri|dtam|1 1 1|dinosauri
+Dinosaurus hraje tenis||abs|dtam|2 3 2|dinosauri
+Dinosaurus se schovává za stromem||abs|dtam|3 3 3|dinosauri
+Dinosaurus v obleku||abs|dtam|2 3 2|dinosauri
+Díra v ponožce||den|dtam|2 2 2|ponozky
+Dirigent||pra,hud|dtam|1 1 1|orchestr
+Diskokoule||hud|dtamy|1 1 1|diskoteka
+Divoké prase|divočák|pri|dtam|2 1 2|les
+Dlouhá fronta||den|dtamy|2 2 2|nakup
+Dlouhý nos Pinocchia||fil|dtam|2 2 2|pohadky_pinocchio
+Domácí limonáda||jid|dtamy|2 2 2|napoje
+Domeček z karet||spo|dtamy|2 2 2|karty
+Domino||spo|dtamy|1 1 1|stolni_hry
+Dort se svíčkami|narozeninový dort|jid|dtam|1 1 1|dort
+Dovolená u moře||den|dtamy|2 2 2|cestovani
+Drak se třemi hlavami|tříhlavý drak|fil|dtam|2 2 2
+Drak zapaluje narozeninové svíčky||abs|dtam|3 3 3|absurd_draci
+Dřep s činkou||spo|tay|2 2 2|fitness
+Dřevěná vařečka||jid|dtam|1 1 1|kuchyn_nastroje
+Drhnutí skvrny od červeného vína||dosp|ay|3 3 2|alkohol
+Driblování s míčem||spo|dtam|2 1 1|basketbal
+Driftování|drift|spo|tay|2 2 2|motorsport
+Dron||net|dtay|1 1 1|dron
+Družice|umělá družice|pra|dtam|2 1 2|vesmir
+Držení palců||vzt|dtamy|2 1 1|gesta
+Duch s roztrženým prostěradlem||abs|dtam|3 3 2|absurd_prisera
+Duha||pri|dtam|1 0 1|pocasi
+Dvojčata||vzt|dtamy|2 1 2|rodina
+Dvojitý skok přes švihadlo||spo|dtam|3 3 3|gymnastika
+Dýdžej|DJ|hud|dtamy|1 1 1|diskoteka
+Dýně||jid|dtam|1 2 1|dyne
+Džin z lampy||fil|dtam|2 2 2|pohadky_aladin
+E.T. mimozemšťan|E.T.|fil|tay|2 3 2
+Elektrická kytara||hud|dtamy|2 1 2|kytara
+Emoji hovínko||net|dtay|1 1 1|emoji
+Emotikon s vyplazeným jazykem||net|dtay|1 1 1|emoji
+Emotikon se srdíčky místo očí||net|dtay|2 2 2|emoji
+Espresso||jid|tay|3 0 3|kava
+Falešný úsměv||vzt|dtamy|0 3 3|emoce
+Famfrpál||fil|dtay|3 3 3|harry_potter
+Fénování vlasů||jid|dtamy|1 1 1|vlasy
+Filmová klapka||pra|dtamy|2 1 1|film
+Flétna||hud|dtam|1 1 1|dechy
+Flirtování|flirt|vzt|tay|3 2 2|rande
+Forrest Gump||fil|tay|3 3 3
+Fortnite||net|dtay|3 0 3|fortnite
+Fotbalový míč||spo|dtamy|1 1 1|fotbal
+Fotka do pasu||den|dtamy|3 3 3|fotka
+Fotograf||pra|dtamy|1 1 1|fotka
+Fotografování|focení|den|dtamy|1 1 1|fotka
+Fotografování jídla na Instagram||net|tay|3 3 2|socialni_site
+Foukací harmonika||hud|dtam|2 1 1|harmonika
+Foukání do horkého čaje||den|dtam|2 2 2|caj
+Foukání do odkvetlé pampelišky||pri|dtam|3 3 3|kvetiny
+Geocaching||spo|tay|3 3 3|poklad
+Gepard||pri|dtam|2 3 3|selmy
+Glóbus||pra|dtam|1 1 1
+Glum|Gollum|fil|tay|2 2 2|pan_prstenu
+Golfový vozík||spo|dtamy|2 2 2|golf
+Gorila||pri|dtam|1 1 1|opice
+Gorila v baletní sukni||abs|dtamy|3 3 2|opice
+Gramofon||hud|dtamy|2 1 2|prehravace
+Guma na gumování|gumovací guma|pra|dtam|1 1 1|skolni_pomucky
+Gumová kachnička||jid|dtam|1 1 1|hygiena
+Gumování tabule|mazání tabule|pra|dtam|2 1 1|tabule
+Háčkování||spo|dtamy|2 2 2|rucni_prace
+Had||pri|dtam|1 1 1|plazi
+Hádka kvůli dálkovému ovladači||vzt|tay|3 3 3|hadka
+Hagrid||fil|dtay|3 0 3|harry_potter
+Hamburger|burger|jid|dtamy|1 2 1|rychle_jidlo
+Harfa||hud|dtam|1 1 1
+Harry Potter||fil|dtay|1 2 2|harry_potter
+Hašení požáru||pra|dtam|2 1 1|hasic
+Hasič||pra|dtam|1 1 1|hasic
+Hasič zachraňuje kočku ze stromu||pra|dtam|3 3 3|hasic
+Hasič zalévá kytku hadicí||abs|dtam|3 3 2|absurd_profese
+Házení svatební kytice||vzt|dtamy|2 2 2|svatba
+Herní automat||net|dtay|2 1 2|gaming
+Herní konzole||net|dtay|2 1 2|gaming
+Herní ovladač|gamepad|net|dtay|1 1 1|gaming
+Herní sluchátka s mikrofonem|herní headset|net|dtay|2 1 2|gaming
+Heslo k Wi-Fi||net|tay|3 0 3|internet
+Hlásit se ve třídě||pra|dtamy|2 1 1|vyuka
+Hlasová zpráva||net|dtay|3 3 2|komunikace
+Hlasování ve volbách||pra|tay|2 2 2|volby
+Hledá se Nemo||fil|dta|2 2 2
+Hledání brýlí  které máš na hlavě||den|dtam|3 3 3|bryle
+Hledání cesty||den|dtamy|3 2 2|cestovani
+Hledání pokladu||spo|dtam|2 2 2|poklad
+Hledání ve tmě||den|dtam|3 2 2|svetlo
+Hlemýžď|šnek|pri|dtam|1 1 1|snek
+Hlemýžď zatažený do ulity||pri|dtam|3 2 2|snek
+Hnětení těsta||jid|dtamy|2 1 1|peceni
+Hnízdo s vajíčky||pri|dtam|2 1 2|ptaci_hnizda
+Hobit||fil|tay|3 0 3|pan_prstenu
+Hod oštěpem||spo|dtamy|2 2 2|atletika
+Hod šipkou||spo|dtam|2 1 1
+Hodiny s kukačkou|kukačkové hodiny|jid|dtam|2 2 2|hodiny
+Hokejka||spo|dtamy|1 1 1|hokej
+Hokejový brankář||spo|dtamy|2 2 2|hokej
+Hokejový puk||spo|dtamy|2 1 2|hokej
+Holičská břitva||pra|dtamy|2 1 2|holeni
+Holub||pri|dtam|3 0 2
+Homer Simpson||fil|tay|2 0 2|simpsonovi
+Horkovzdušný balón||den|dtamy|2 1 2|letadla
+Horký brambor||jid|dtam|2 3 2|brambory
+Horolezec||spo|dtamy|1 1 1|lezeni
+Houbař s plným košíkem||cz|dtam|2 2 2|houby
+Houpací síť||den|dtamy|2 1 2|spanek
+Houpání miminka||vzt|dtamy|2 1 1|miminko
+Houpání na houpačce||spo|dtam|1 1 1|hriste
+Housenka||pri|dtam|1 1 1|motyli
+Housle||hud|dtam|1 1 1|smycce
+Hra na babu|honička|spo|dtam|2 1 1|hriste
+Hra na schovávanou||spo|dtam|2 1 1|hriste
+Hrad Karlštejn||cz|dtam|3 0 3|hrady
+Hraní s loutkou||spo|dtam|2 2 2|divadlo
+Hranolky||jid|dtamy|1 3 1|rychle_jidlo
+Hřeben||den|dtamy|1 1 1|vlasy
+Hroch||pri|dtam|2 3 2|zoo
+Hrozen vína||jid|dtam|2 0 2
+Hudební festival||hud|dtamy|3 3 2|koncert
+Hulk||fil|dtamy|1 1 1|superhrdinove
+Humr||pri|dtam|3 0 3|more
+Hvězda v gymnastice||spo|dtam|2 2 2|gymnastika
+Hvězdné války|Star Wars|fil|dtamy|2 3 3|star_wars
+Indiana Jones||fil|tay|3 3 3
+Influencer|influencerka|net|tay|3 3 2|socialni_site
+Internetový troll||net|tay|0 3 3|internet
+Invalidní vozík||den|dtam|2 1 2
+Jablko||jid|dtam|1 2 1|ovoce_jablko
+Jack Sparrow||fil|tay|2 2 2|pirati_karibik
+Jahoda||jid|dtam|1 0 1|ovoce
+Jazyk přilepený k ledu||jid|dtam|3 3 3|zima
+Jednorožec v plavacím kruhu||abs|dtam|3 3 2|absurd_draci
+Jelen||pri|dtam|2 2 2|les
+Jeníček a Mařenka||fil|dtam|3 3 3|pohadky_pernik
+Ježek||pri|dtam|1 1 1|les
+Jídlo hůlkami||jid|dtamy|2 2 2|sushi
+Jízda metrem||cz|dtamy|2 2 2|doprava
+Jízda na bobech||spo|dtam|2 2 2|sane
+Jízda na eskalátoru||den|dtam|2 2 2|vytah
+Jízda na horské dráze||spo|dtam|2 2 2|pout
+Jízda na jednokolce||spo|dtamy|2 2 2|kolo
+Jízda na kole||spo|dtamy|1 1 1|kolo
+Jízda na kole bez držení řídítek||spo|dtamy|3 3 3|kolo
+Jízda po skluzavce||spo|dtam|1 1 1|hriste
+Jízda v automyčce||den|tay|2 2 2|auto
+Jízda výtahem||den|dtam|2 2 2|vytah
+Jóga na paddleboardu||spo|tay|3 3 3|fitness
+Jojo||spo|dtam|1 1 1|hracky
+Jurský park||fil|dtamy|2 2 2
+Kačer Donald|Donald Duck|fil|dtam|2 0 2|mickey
+Kachna||pri|dtam|1 1 1|kachna
+Kachna na kolečkových bruslích||abs|dtam|3 3 2|kachna
+Kachňata za maminkou||pri|dtam|2 2 2|kachna
+Kadeřník||pra|dtamy|1 1 1|vlasy
+Kakao||jid|dtamy|3 0 3|napoje
+Kaktus||pri|dtam|1 2 1|kaktus
+Kaktus objímá člověka||abs|dtamy|3 3 3|kaktus
+Kaktus v rukavicích||abs|dtam|3 0 2|kaktus
+Kamenný výraz||vzt|dtamy|0 3 2|emoce
+Kameraman||pra|dtamy|2 1 1|film
+Kancelářská židle||pra|dtamy|1 1 1|kancelar
+Kapesník||den|dtam|2 1 1|ryma
+Karaoke||hud|dtamy|2 3 2|zpev
+Karaoke po několika drincích||dosp|ay|3 3 3|alkohol
+Karate||spo|dtamy|1 1 1|bojove_sporty
+Karetní trik||spo|dtam|2 2 2|kouzla
+Karlův most||cz|dtamy|2 1 2|praha
+Kávovar||jid|tay|2 2 2|kava
+Každá ponožka jiná||den|dtam|3 2 2|ponozky
+Kazeta do magnetofonu||hud|tay|2 2 2|prehravace
+Keramický kruh|hrnčířský kruh|spo|dtamy|2 2 2|tvoreni
+Kettlebell||spo|tay|2 2 2|fitness
+King Kong||fil|dtam|2 2 2
+Kladivo||jid|dtam|1 1 1|naradi
+Klavír|piano|hud|dtam|1 1 1|klavir
+Klíč||den|dtamy|1 1 1|klice
+Klobouk||den|dtam|1 1 1|cepice
+Klokan||pri|dtam|1 1 1|klokan
+Klokan přeskakuje švihadlo||abs|dtam|3 3 2|klokan
+Klokan s batohem||abs|dtam|2 3 2|klokan
+Knedlík||jid|dtam|2 0 2|knedliky
+Kniha s obrázky||pra|dtam|2 1 2|knihy
+Knihovna||pra|dtam|1 1 1|knihy
+Koala||pri|dtam|2 3 2|australie
+Kobra||pri|dtam|2 2 2|plazi
+Kobylka||pri|dtam|2 2 2
+Kočičí škrabadlo||pri|dtam|3 2 2|kocka
+Kočka||pri|dtam|1 1 1|kocka
+Kočka chytající myš||pri|dtam|2 2 2|kocka
+Kočka hraje na klavír||abs|dtam|2 3 2|kocka
+Kočka na skateboardu||abs|dtamy|2 3 2|kocka
+Kočka na stromě||pri|dtam|2 2 2|kocka
+Kočka utíká před myší||abs|dtam|3 3 2|kocka
+Kocour v botách||fil|dtamy|2 2 2
+Kocovina|opice|dosp|ay|3 3 2|alkohol
+Kohout||pri|dtam|1 1 1|kohout
+Kohout zaspal||abs|dtam|3 3 3|kohout
+Kokosový ořech|kokos|jid|dtam|2 1 2|kokos
+Kolečkové brusle||spo|dtamy|1 1 1|brusleni
+Kolíček na prádlo||jid|dtamy|2 1 2|pradlo
+Koloběžka||spo|dtam|1 1 1
+Kolotoč s koníky||cz|dtamy|2 1 2|pout
+Komár||pri|dtam|2 1 1|komar
+Komár s megafonem||abs|dtam|3 3 2|komar
+Kominík||pra|dtam|1 1 1
+Kominík ve vaně||abs|dtam|3 3 2|absurd_profese
+Kompas||spo|dtam|2 1 2
+Kontaktní čočky||den|tay|0 3 2|bryle
+Kontrabas||hud|dta|2 3 3|smycce
+Kontrola pasu||den|tay|2 2 2|letiste
+Kopání penalty||spo|dtamy|2 1 1|fotbal
+Košík plný hub||pri|dtam|2 2 2|houby
+Kosmonaut|astronaut|pra|dtam|1 1 1|vesmir
+Kosmonaut chytá mouchu||abs|dtam|3 3 2|absurd_vesmir
+Kosmonaut s deštníkem||abs|dtam|2 3 2|absurd_vesmir
+Kostka lega||spo|dtam|2 1 2|stavebnice
+Kostlivec||fil|dtam|1 1 1|prisery
+Kostlivec v učebně||pra|dtam|2 2 2|laborator
+Kotrmelec|kotoul|spo|dtam|1 1 1|gymnastika
+Koulovačka|sněhová koulovačka|spo|dtam|2 1 1|snih
+Kouzelná lampa||fil|dtam|1 1 1|pohadky_aladin
+Kouzelnická hůlka||fil|dtam|1 1 1|kouzla
+Kouzelnický klobouk||spo|dtam|1 1 1|kouzla
+Kouzelný lektvar||fil|dtam|2 2 2|kouzla
+Kozel||pri|dtam|2 1 2|ovce
+Krab||pri|dtam|1 1 1|krab
+Krab hraje fotbal||abs|dtam|2 3 2|krab
+Krabice od bot||jid|dtam|3 0 2|obuv
+Krabice od pizzy||jid|dtamy|2 2 2|pizza
+Krájet pizzu nůžkami||jid|dtamy|3 2 2|pizza
+Král si čistí korunu kartáčkem||abs|dtam|3 3 3|absurd_princezna
+Krápníková jeskyně||pri|tay|3 0 3
+Krasobruslařská pirueta||spo|dtamy|2 2 2|brusleni
+Kráva||pri|dtam|1 1 1|krava
+Kráva na trampolíně||abs|dtam|2 3 2|krava
+Kravata||den|dtam|1 1 1|kravata
+Křeček||pri|dtam|2 2 2|hlodavci
+Křemílek a Vochomůrka||fil,cz|dtam|3 0 3
+Křivé zrcadlo||den|dtam|3 0 2|zrcadlo
+Krmení miminka||vzt|dtamy|2 1 1|miminko
+Kroj||cz|dtam|2 2 2|tradice
+Krokodýl||pri|dtam|1 1 1|krokodyl
+Krokodýl čistí zuby||abs|dtam|2 3 2|krokodyl
+Krokodýl u zubaře||abs|dtamy|3 3 2|krokodyl
+Krokodýlí slzy||vzt|dtamy|3 2 2|emoce
+Krotitelé duchů||fil|tay|2 2 2
+Krteček||fil,cz|dtamy|2 0 2
+Krtek||pri|dtam|1 1 1|les
+Krupicová kaše||jid|tay|3 0 3
+Krůta||pri|dtam|3 0 3|kurata
+Kružítko||pra|dtam|2 1 1|skolni_pomucky
+Kuchař||pra,jid|dtam|1 1 1|vareni
+Kuchař v potápěčských brýlích||abs|dtam|3 3 2|absurd_profese
+Kuchyňská chňapka||jid|dtam|2 1 1|kuchyn_nastroje
+Kukuřičný klas||jid|dtam|2 1 2
+Kulečník|biliár|spo|dtam|1 1 1
+Kůň||pri|dtam|1 1 1|kun
+Kůň na tanečním parketu||abs|dtam|3 3 2|kun
+Kung Fu Panda||fil|dtay|2 2 2
+Kuře líhnoucí se z vejce||pri|dtam|3 2 2|kurata
+Kuře na horské dráze||abs|dtam|3 3 3|kurata
+Kýchání|kýchnout|den|dtam|2 1 1|ryma
+Kyselý obličej po citronu||jid|dtam|2 3 2|citrus
+Kytara||hud|dtamy|1 1 1|kytara
+Kytice růží||vzt|dtam|1 1 1|kvety
+Laboratorní pokus||pra|dtam|2 2 2|laborator
+Labutě na jezeře||pri|dtam|3 2 2|vodni_ptaci
+Ladění kytary||hud|dtamy|2 2 2|kytara
+Lampionový průvod||cz|dtam|2 2 2|tradice
+Lavina||pri|dtam|2 2 2
+Lázeňská oplatka||cz|dtamy|3 0 3|lazne
+Lázeňský pohárek||cz|dtam|2 2 2|lazne
+Lední medvěd|polární medvěd|pri|dtam|2 3 2|ledni_medved
+Lední medvěd u rozpáleného grilu||abs|dtam|3 3 3|ledni_medved
+Ledové království|Frozen|fil|dta|3 3 3|frozen
+Lenochod||pri|dtam|2 1 2|les
+Lepení roztrženého papíru||den|dtam|2 2 2|tvoreni
+Lepení známky||den|dtam|2 2 2|posta
+Let do vesmíru||pra|dtam|2 2 2|vesmir
+Letadlo||den|dtamy|1 1 1|letadla
+Létající drak|papírový drak|spo|dtam|1 1 1|drak
+Létající talíř|UFO|fil|dtam|1 1 1|vesmir
+Létání na paraglidu|paragliding|spo|tay|2 2 2|padak
+Letištní kontrola||den|tay|3 3 2|letiste
+Lev||pri|dtam|1 2 1|selmy
+Levhart||pri|dtam|3 0 3|selmy
+Lipový list||cz|dtam|2 0 2|ceske_symboly
+Liška||pri|dtam|1 3 1|les
+Lízátko||jid|dtam|1 1 1|sladkosti
+Louhování čaje||jid|dtam|3 2 2|caj
+Loupání brambor|škrábání brambor|jid|dtam|2 1 1|brambory
+Loupání pomeranče||jid|dtam|2 1 1|citrus
+Lukostřelba||spo|dtam|1 1 1
+Lupa||pra|dtam|1 1 1|detektiv
+Lví král||fil|dta|2 2 2|lvi_kral
+Lyžování||spo|dtamy|1 1 1|lyze
+Mach a Šebestová||fil,cz|dtam|3 0 3
+Malování kraslic||cz|dtam|2 2 2|velikonoce
+Malování na plátno||spo|dtamy|2 1 1|tvoreni
+Malování pokoje||jid|dtam|2 2 2|oprava
+Mamut||pri|dtam|2 1 2|dinosauri
+Maňásek||spo|dtam|1 1 1|divadlo
+Mapa k pokladu||spo|dtam|2 1 2|poklad
+Maraton||spo|dtamy|3 3 3|atletika
+Mariova houba||net|dtay|2 2 2|mario
+Marmeláda||jid|dtam|3 0 2|mazani
+Matrix||fil|tay|3 3 3
+Maturitní zkouška|maturita|pra|tay|3 3 3|skola
+Maxipes Fík||fil,cz|dtam|3 0 3
+Mazání rohlíku máslem||jid|dtam|2 2 2|mazani
+Med||jid|dtam|2 3 2
+Medúza||pri|dtam|2 2 2|more
+Medvěd hnědý||pri|dtam|2 0 2|medved
+Medvěd si maže med na chleba||abs|dtam|3 3 3|medved
+Medvěd v houpací síti||abs|dtam|2 3 2|medved
+Meloun||jid|dtam|1 2 1|ovoce
+Měření posuvným měřítkem||pra|tay|3 3 3|naradi
+Měření teploty||den|dtam|2 1 1|horecka
+Metronom||hud|tay|3 0 3|noty
+Míchání cementu||pra|dtam|2 2 2|stavba
+Míchání karet||spo|dtamy|2 1 1|karty
+Míchání kávy||jid|tay|2 2 2|kava
+Míchání koktejlu v šejkru||dosp|ay|2 2 2|alkohol
+Mickey Mouse|myšák Mickey|fil|dtam|2 0 2|mickey
+Mikrofon||hud|dtamy|1 1 1|zpev
+Mikroskop||pra|dtam|2 1 2|laborator
+Mikrovlnka|mikrovlnná trouba|jid|dtamy|2 1 2|spotrebice
+Mikuláš||cz|dtam|1 1 1|mikulasske
+Mikulášská nadílka||cz|dtam|2 2 2|mikulasske
+Mimoni|Mimoň|fil|dtay|1 1 1
+Mimozemšťan||fil|dtam|1 1 1|vesmir
+Mimozemšťan na zahradním grilu||abs|dtamy|3 3 3|absurd_vesmir
+Minecraft||net|dtay|2 2 2|minecraft
+Minigolf||spo|dtamy|2 3 2|golf
+Mixér||jid|dtamy|2 1 1|spotrebice
+Mládě v klokaní kapse||pri|dtam|3 2 2|australie
+Mléčný koktejl|milkshake|jid|dtamy|2 3 2|napoje
+Mlha||pri|dtam|3 0 3|pocasi
+Mlok skvrnitý||pri|tay|3 0 3|obojzivelnici
+Mobil spadl do vody||net|dtay|2 2 2|telefon
+Mobilní telefon|mobil|net|dtay|1 1 1|telefon
+Model vláčku||spo|dtam|2 2 2|hracky
+Modelování z plastelíny||spo|dtamy|2 2 2|tvoreni
+Moonwalk|měsíční chůze|hud|dtamy|2 2 2|tanec
+Mop||jid|dtamy|1 1 1|uklid
+Morče||pri|dtam|3 0 3|hlodavci
+Mořská hvězdice||pri|dtam|2 2 2|more
+Mořská vlna||pri|dtam|2 1 2|voda
+Mořský koník||pri|dtam|2 3 2|more
+Motocykl|motorka|den|dtam|1 1 1
+Motokáry||spo|tay|2 2 2|motorsport
+Motýl||pri|dtam|1 1 1|motyli
+Motýl sedící na nose||pri|dtam|2 2 2|motyli
+Mouka rozsypaná po kuchyni||jid|dtamy|3 2 2|peceni
+Mravenec||pri|dtam|2 3 2|mravenci
+Mraveniště||pri|dtam|2 1 2|mravenci
+Mrkání na někoho||vzt|dtamy|2 1 1|gesta
+Mrkev||jid|dtam|1 2 1|zelenina
+Mrož||pri|dtam|2 3 2|more
+Mrtvý brouk při cvičení||spo|tay|3 3 3|fitness
+Mrtvý tah|deadlift|spo|tay|2 2 2|fitness
+Muchomůrka||pri|dtam|1 0 1|houby
+Mumie||fil|dtam|1 1 1|prisery
+Mumie se zamotala do obvazu||abs|dtam|3 3 3|absurd_prisera
+Muškaření||spo|tay|3 3 3|rybareni
+Myčka nádobí||jid|dtam|2 2 2|mycka
+Mýdlo||jid|dtam|1 1 1|hygiena
+Myš||pri|dtam|1 1 1|mys
+Myš se schovává v sýru||abs|dtam|3 3 3|mys
+Myš zvedá činku||abs|dtamy|2 3 2|mys
+Mytí nádobí||jid|dtam|1 1 1|mycka
+Naběračka||jid|dtam|1 1 1|kuchyn_nastroje
+Nafukování balónku||den|dtam|1 1 1|balonek
+Nákupní vozík||den|dtamy|1 1 1|nakup
+Nalévání čaje||jid|dtam|2 1 1|caj
+Náměsíčník||den|dtamy|3 3 2|spanek
+Namotávání špaget na vidličku||jid|dtam|2 2 2|testoviny
+Námraza na čelním skle||den|tay|3 3 2|auto
+Náplast na koleni||den|dtam|2 2 2|zraneni
+Nasazování královské koruny||fil|dtam|2 2 2
+Natáčení krátkého videa||net|tay|2 2 2|socialni_site
+Natáčení podcastu||net|tay|2 2 2|media
+Navlékání jehly||spo|dtamy|2 2 2|rucni_prace
+Návštěva u prarodičů||vzt|dtamy|3 3 3|rodina
+Nečekaná návštěva||vzt|dtamy|3 3 2|navsteva
+Nesení nevěsty přes práh||vzt|dtamy|3 2 2|svatba
+Nesení přeplněného tácu||pra,jid|tay|3 2 2|restaurace
+Netopýr||pri|dtam|1 1 1|les
+Noční můra||den|dtamy|3 0 2|spanek
+Noha v sádře||den|dtam|2 2 2|zraneni
+Nosorožec||pri|dtam|2 3 2|zoo
+Notebook||net|dtay|1 1 1|pocitace
+Notový stojan||hud|dtam|2 2 2|noty
+Nůžky||den|dtam|1 1 1
+Oáza||pri|dtam|3 0 3|poust
+Obálka||den|dtam|1 0 2|posta
+Objímání||vzt|dtam|1 1 1|pozdrav
+Obr šlape po kostkách lega||abs|dtam|3 3 3|absurd_obri
+Obr v miniaturním domečku||abs|dtam|3 3 2|absurd_obri
+Obracení palačinky||jid|dtam|3 2 2|palacinka
+Ochutnávka vína|degustace vína|dosp|ay|3 3 2|alkohol
+Odemykání dveří||den|dtamy|2 1 1|klice
+Odtahovka|odtahový vůz|den|tay|2 2 2|auto
+Okurka||jid|dtam|1 0 2|zelenina
+Okurky v láku|nakládané okurky|jid|dtam|2 2 2|zavarovani
+Olíznutí vařečky od těsta||jid|dtamy|3 2 2|peceni
+Online nákup||net|tay|3 3 2|internet
+Online porada||pra|tay|3 3 2|prace
+Opékání buřtů|opékání špekáčků|spo,pri|dtamy|2 1 1|tabor
+Operace medvídka||pra|dtam|3 2 2|veterina
+Opice na jednokolce||abs|dtam|3 3 2|opice
+Opice si lakuje nehty||abs|dtamy|3 3 2|opice
+Opisování od spolužáka||pra|dtamy|3 2 2|pisemka
+Oprava kapajícího kohoutku||jid|dtam|3 3 2|oprava
+Opravář hodin||pra|dtam|3 2 2|hodiny
+Opravář jízdních kol||pra|dtam|3 3 2|kolo
+Orangutan||pri|dtam|3 3 3|opice
+Orchestr||hud|dtam|2 2 2|orchestr
+Ořezávání tužky||pra|dtam|2 1 1|skolni_pomucky
+Ořezávátko||pra|dtam|2 1 1|skolni_pomucky
+Origami||spo|dtay|2 2 2|tvoreni
+Osel||pri|dtam|2 3 2|kun
+Ošklivé káčátko||fil|dtam|3 3 2
+Oslava vítězného gólu||spo|dtamy|3 3 2|fotbal
+Otáčet se na kancelářské židli||pra|dtamy|2 2 2|kancelar
+Otevírání lahve šampaňského||dosp|ay|2 2 2|alkohol
+Otevírání zavařovačky||jid|dtam|2 2 2|zavarovani
+Otisk prstu||pra|dtam|2 2 2|detektiv
+Ovce||pri|dtam|1 1 1|ovce
+Ovce si stříhá vlnu||abs|dtam|3 3 3|ovce
+Pac-Man|Pacman|net|dtay|2 0 2
+Pád na ledě||spo|dtamy|2 2 2|brusleni
+Pád z kánoe||spo|dtam|3 2 2|lod
+Pád z paddleboardu||spo|dtay|3 3 3|vodni_sport
+Padák||spo|dtam|1 1 1|padak
+Padání listí||pri|dtam|2 2 2|stromy
+Paddleboard||spo|dtay|2 2 2|vodni_sport
+Pálení čarodějnic||cz|dtam|2 2 2|tradice
+Pálivé jídlo||jid|dtam|3 2 2
+Pálka na stolní tenis||spo|dtamy|1 1 1|stolni_tenis
+Palma||pri|dtam|1 2 1|stromy
+Paměťová karta||net|tay|3 0 3|pocitace
+Pampeliška||pri|dtam|2 1 2|kvetiny
+Pán prstenů||fil|tay|3 3 3|pan_prstenu
+Panda||pri|dtam|1 3 2
+Papírová loďka||spo|dtamy|1 1 1|tvoreni
+Papírová vlaštovka||spo|dtamy|1 1 1|tvoreni
+Papírový šanon|pořadač|pra|tay|2 1 2|kancelar
+Papoušek||pri|dtam|1 2 1
+Párek v rohlíku|hot dog|jid|dtamy|1 1 1|rychle_jidlo
+Parkování pozadu||den|tay|3 2 2|auto
+Pás na zavazadla||den|tay|2 2 2|letiste
+Pat a Mat|A je to!|fil,cz|dtamy|2 3 3
+Patrik Hvězdice||fil|dtay|3 0 3|spongebob
+Patrová postel|palanda|jid|dtam|2 1 2|postel
+Páv||pri|dtam|1 2 1|pav
+Páv v pláštěnce||abs|dtam|3 3 2|pav
+Pavučina s kapkami rosy||pri|dtam|3 0 2|pavouk
+Pavučina v koutě||jid|dtam|2 1 2|pavouk
+Pečení perníčků||jid|dtamy|2 2 2|peceni
+Pekař||pra,jid|dtam|1 1 1|peceni
+Pelikán||pri|dtam|2 3 2|vodni_ptaci
+Pěna ve vaně||jid|dtam|2 2 2|hygiena
+Penál||pra|dtamy|1 2 1|skola
+Peřina|duchna|jid|dtam|1 1 1|postel
+Perníková chaloupka||fil|dtam|2 1 2|pohadky_pernik
+Pes||pri|dtam|1 1 1|pes
+Pes honící vlastní ocas||pri|dtam|2 2 2|pes
+Pes na vodních lyžích||abs|dtam|3 3 2|pes
+Pes se bojí vysavače||abs|dtam|3 3 2|pes
+Pes vaří polévku||abs|dtam|2 3 2|pes
+Peter Pan||fil|dta|3 3 3
+Petřínská rozhledna||cz|dtam|3 0 3|praha
+Píchlá duše na kole||spo|dtamy|3 3 2|kolo
+Píchnutí do prstu||den|dtam|2 2 2|zraneni
+Pikachu||fil|dtay|1 1 1|pokemon
+Piknik ve dvou||vzt|dtam|2 2 2
+Pinocchio||fil|dtam|1 1 1|pohadky_pinocchio
+Pirát na šlapadle||abs|dtam|3 3 2|absurd_pirat
+Pirát v bačkorách||abs|dtam|3 3 2|absurd_pirat
+Piráti z Karibiku||fil|tay|2 2 2|pirati_karibik
+Pirátská loď||fil|dtam|1 1 1|pirati
+Pirátská mapa s křížkem||fil|dtam|2 2 2|pirati
+Pirátská páska přes oko||fil|dtam|1 1 1|pirati
+Pit stop||spo|tay|3 3 3|motorsport
+Pivní pípa||dosp|ay|2 2 2|alkohol
+Pivo s nakládaným hermelínem||dosp|ay|3 2 2|alkohol
+Pizza||jid|dtamy|1 2 1|pizza
+Pláč při krájení cibule||jid|dtam|2 2 2|cibule
+Plácnutí si|high five|vzt|dtam|1 1 1|pozdrav
+Plameňák||pri|dtam|1 1 1|vodni_ptaci
+Plavací kruh||den|dtam|1 1 1|voda
+Plavání||spo|dtam|1 1 1|plavani
+Plavání na zádech|plavání znakem|spo|dtam|2 2 2|plavani
+Plavání pod vodou||spo|dtam|2 2 2|plavani
+Plavání proti proudu||spo|dtam|3 3 3|plavani
+Plavčík||spo|dtam|2 2 2|plavani
+Plážový volejbal||spo|dtamy|3 3 2|volejbal
+Pletení pomlázky||cz|dtam|3 3 2|velikonoce
+Pletení šály||spo|dtamy|2 1 1|rucni_prace
+Plněný knedlík||jid|dtam|3 0 3|knedliky
+Ploutve||spo|dtam|1 1 1|potapeni
+Počítač zamrzl||net|dtay|3 3 3|pocitace
+Počítačová myš||net|dtay|1 1 1|pocitace
+Počítadlo||pra|dtam|2 1 2|matematika
+Počítání drobných||den|dtamy|3 2 2|nakup
+Počítání kroků na hodinkách||net|dtay|3 3 3|nositelna_elektronika
+Podání ruky||vzt|dtam|1 1 1|pozdrav
+Podávání výpovědi||pra|tay|3 3 3|prace
+Podcast||net|tay|2 2 2|media
+Podélné parkování||den|tay|3 3 3|auto
+Podložka pod myš||net|dtay|2 1 2|pocitace
+Pohlednice||den|dtam|2 1 2|posta
+Poké Ball|pokéball|fil|dtay|2 1 2|pokemon
+Pokladní||pra|dtam|2 2 2
+Poklona||vzt|dtamy|2 1 1|gesta
+Pokus o otevření sáčku  který nejde roztrhnout||jid|dtam|3 3 3
+Polévka omylem oslazená cukrem||jid|dtam|0 3 3|polevka
+Polévka z pytlíku|instantní polévka|jid|dtam|3 3 3|polevka
+Polévková lžíce||jid|dtam|1 1 1|pribor
+Policista||pra|dtam|1 1 1|policie
+Polka||hud|dtamy|3 3 3|tanec
+Polštář||jid|dtam|1 1 1|postel
+Popelář||pra|dtam|1 1 1|popelari
+Popelářský vůz||pra|dtam|1 1 1|popelari
+Popelčin střevíček||fil|dtam|2 2 2|pohadky_popelka
+Popelka||fil|dtam|1 1 1|pohadky_popelka
+Posilovací guma||spo|tay|2 2 2|fitness
+Pošťák|listonoš|pra|dtam|1 1 1|posta
+Postel||jid|dtam|1 1 1|postel
+Poštovní schránka||den|dtam|2 1 2|posta
+Potápěč||spo|dtam|1 1 1|potapeni
+Potlesk||hud|dtamy|2 1 1|koncert
+Poušť||pri|dtam|2 1 2|poust
+Pouštění draka||spo|dtam|2 1 1|drak
+Poutní perníkové srdce||cz|dtamy|2 2 2|pout
+Pouťová střelnice||cz|dtamy|2 2 2|pout
+Práce z domova|home office|pra|tay|3 3 2|prace
+Pracovní pohovor||pra|tay|3 3 3|prace
+Pramen minerální vody||cz|dtam|3 0 3|lazne
+Přání k narozeninám||vzt|dtamy|2 2 2|oslava
+Praní prádla||jid|dtamy|2 1 1|pradlo
+Prasátko Peppa|Peppa Pig|fil|dta|2 0 2
+Prase v pyžamu||abs|dtam|2 3 2
+Praskající popcorn v hrnci||jid|dtam|3 3 2|popcorn
+Prasklá struna na kytaře||hud|dtamy|3 3 3|kytara
+Prasklý balónek||den|dtam|2 2 1|balonek
+Prasklý vodovod||den|tay|3 3 2|oprava
+Prázdná role toaletního papíru||jid|dtam|3 2 2|toaleta
+Pražský hrad||cz|dtam|3 0 3|praha
+Pražský orloj||cz|dtamy|3 3 3|praha
+Přebalování miminka||vzt|dtamy|2 2 2|miminko
+Přechod pro chodce|zebra na silnici|pra|dtam|1 1 1|doprava
+Přecpaný nákupní košík||den|tay|2 2 2|nakup
+Předávání květin||vzt|dtam|2 1 1|kvety
+Přednáška na vysoké škole||pra|tay|3 3 2|skola
+Přehazování míče za zády||spo|dtam|3 2 2|souteze
+Překročená hmotnost zavazadla||den|tay|3 3 3|letiste
+Překvapení k narozeninám||vzt|dtamy|2 2 2|oslava
+Přesazování květiny||jid|dtam|3 2 2|zahrada
+Přeskakování kaluží|skákat přes kaluže|den|dtam|2 1 1|dest
+Přeskočení švihadla pozpátku||spo|dtam|3 3 3|gymnastika
+Přesolená polévka||jid|dtam|3 3 2|polevka
+Přetahování lanem||spo|dtam|1 1 1|souteze
+Přetékající hrnec||jid|dtamy|2 2 2|vareni
+Přetékající odpadkový koš||den|tay|3 2 2|uklid
+Přetékající pračka||jid|dtamy|3 3 3|pradlo
+Přetížený kufr auta||den|tay|3 2 2|auto
+Přetlačování rukou|zápas v páce,armwrestling|spo|tay|2 2 2|souteze
+Přetržená struna na raketě||spo|dtamy|3 3 3|tenis
+Převážení cihel na kolečku||pra|dtam|3 2 2|stavba
+Převlékání peřin||jid|dtam|3 2 2|postel
+Převlékání za ducha||fil|dtam|2 1 1
+Prezentace před třídou||pra|tay|3 3 2|skola
+Přídavek po koncertě||hud|dtamy|0 3 3|koncert
+Princ na bílém koni||fil|dtam|2 2 2
+Princezna v gumácích||abs|dtam|3 3 2|absurd_princezna
+Princezna ve věži||fil|dtam|2 2 2
+Připálená bábovka||jid|dtamy|3 2 2|peceni
+Připálené jídlo||jid|dtamy|2 2 2|vareni
+Přípitek šampaňským||dosp|ay|2 2 2|alkohol
+Příšera pod postelí||abs|dtam|2 3 2|absurd_prisera
+Přistání na Měsíci||pra|dtam|2 2 2|vesmir
+První rande||vzt|tay|3 3 2|rande
+První tanec novomanželů||vzt|dtamy|3 2 2|svatba
+Psaní diktátu||pra|dtamy|3 3 2|pisemka
+Psaní dopisu Ježíškovi||vzt|dtam|3 2 2|vanoce
+Psaní na klávesnici||net|dtay|1 1 1|pocitace
+Pštros||pri|dtam|1 1 1|pstros
+Pštros v helmě||abs|dtam|2 3 2|pstros
+Ptačí budka||pri|dtam|2 1 2|ptaci_hnizda
+Pták učící se létat||pri|dtam|3 2 2|ptaci_hnizda
+Pudl||pri|dtam|2 1 2|pes
+Pukance|popcorn|jid|dtam|2 1 2|popcorn
+Pulec||pri|dtam|2 2 2|obojzivelnici
+Půllitr s příliš velkou pěnou||dosp|ay|3 2 2|alkohol
+Pumpování pneumatiky||spo|dtamy|2 2 2|kolo
+Puzzle|skládačka puzzle|spo|dtamy|1 1 1|stolni_hry
+QR kód||net|dtay|3 0 2|qr
+Rage quit||net|tay|3 3 3|gaming
+Raketoplán||pra|dtam|2 1 2|vesmir
+Rákosníček||fil,cz|dtam|3 0 3
+Rampouch||pri|dtam|2 1 2|zima
+Rande naslepo|slepé rande|vzt|tay|3 3 3|rande
+Ranní vstávání||den|dtam|2 1 1|budik
+Razítko||pra|dtamy|1 1 1|kancelar
+Razítkování dokumentů||pra|tay|2 2 2|kancelar
+RC auto|auto na dálkové ovládání|spo|dta|2 2 2|hracky
+Realitní makléř||pra|tay|3 3 3|stehovani
+Rehabilitační cvičení||den|tay|3 3 2|zdravi
+Reklamace rozbitých bot||den|tay|3 3 3|nakup
+Rentgenový snímek||pra|dtam|2 2 2|nemocnice
+Restaurace bez volného stolu||pra,jid|tay|3 3 3|restaurace
+Řízení auta|řídit auto|den|dtamy|2 1 1|auto
+Řízení dronu||net|dtay|2 2 2|dron
+Řízení provozu na křižovatce||pra|dtam|3 3 2|policie
+Roblox||net|dtay|3 0 3
+Robot||fil|dtam|1 1 1|robot
+Robot s vybitou baterií||abs|dtamy|3 3 2|absurd_robot
+Robot se učí tančit||abs|dtam|3 3 2|absurd_robot
+Robot v dešti||abs|dtam|2 3 2|absurd_robot
+Robotický vysavač||net|dtay|2 2 2|robot
+Robotický vysavač najel na kabel||net|dtay|3 3 3|robot
+Rocková kapela||hud|dtam|2 3 2
+Rockový koncert||hud|dtamy|2 2 2|koncert
+Rodinné focení||vzt|dtamy|2 2 2|rodina
+Ropucha||pri|dtam|3 0 3|obojzivelnici
+Rotoped||spo|tay|2 1 1|fitness
+Rozbalování bonbonu||jid|dtam|2 1 1|sladkosti
+Rozbalování dárku||den|dtam|2 1 1|darek
+Rozbíjení kokosu||jid|dtam|3 2 2|kokos
+Rozbíjení mýdlových bublin||spo|dtam|2 2 2|hracky
+Rozbitá sklenička||jid|dtam|2 2 2|mycka
+Rozbitý budík||den|dtam|2 3 2|budik
+Rozbitý displej||net|dtay|2 2 2|telefon
+Rozbitý talíř||jid|dtam|2 2 2|mycka
+Rozchod||vzt|tay|3 3 2|rande
+Rozdělávání ohně bez sirek||spo|dtamy|3 3 3|tabor
+Rozhodčí s červenou kartou||spo|dtamy|2 2 2|fotbal
+Rozklepnutí vajíčka||jid|dtam|2 1 1|vejce
+Rozlít pití na sešit||pra|dtamy|2 2 2|skola
+Rozlitá polévka||jid|dtam|2 2 2|polevka
+Rozlučka se svobodou||dosp|ay|3 3 3
+Rozmazaná fotka||den|dtamy|3 2 2|fotka
+Rozsvícená kontrolka motoru||den|tay|3 0 3|auto
+Rozsypaná hromádka papírů||pra|dtamy|2 2 2|kancelar
+Rozteklá zmrzlina||jid|dtam|2 2 2|zmrzlina
+Roztržené kalhoty||den|dtamy|2 2 2|obleceni
+Rubikova kostka||spo|dtam|2 2 2
+Rukavice||den|dtam|1 1 1|rukavice
+Rumcajs||fil,cz|dtam|3 0 3
+Ruské kolo||cz|dtamy|1 1 1|pout
+Růže s trny||pri|dtam|2 2 2|kvetiny
+Růžový panter||fil|tay|2 0 2
+Rybář vytáhl z vody starou botu||spo|dtam|3 3 2|rybareni
+Rybaření|chytání ryb|spo,pri|dtam|1 1 1|rybareni
+Rypadlo|bagr|pra|dtam|2 1 1|stavba
+Rýsování kružítkem||pra|dtam|2 2 2|skolni_pomucky
+Rytíř na koloběžce||abs|dtam|3 3 2|absurd_rytiri
+Rytíř otvírá konzervu mečem||abs|dtam|3 3 3|absurd_rytiri
+Rytíř v brnění||fil|dtam|1 1 1
+Šachový mat||spo|dtam|3 3 3|sachy
+Šachy||spo|dtam|2 1 2|sachy
+Sám doma||fil|tay|2 2 2
+Sanitka||pra|dtam|1 1 1|nemocnice
+Sáňkování||spo|dtam|1 1 1|sane
+Saxofon||hud|dtam|1 1 1|dechy
+Sbírání hub||pri|dtam|2 1 1|houby
+Sčítání na prstech||pra|dtam|2 2 2|matematika
+Scooby-Doo||fil|dtay|3 0 3
+Scrollování na mobilu||net|tay|2 1 1|socialni_site
+Sedm trpaslíků||fil|dtam|2 3 2|pohadky_snehurka
+Sekání trávy||jid|dtam|1 1 1|zahrada
+Sekretářka|asistentka v kanceláři|pra|tay|3 3 3|kancelar
+Selfie||net|dtay|1 1 1|fotka
+Selfie před zrcadlem||net|tay|2 2 2|fotka
+Selfie tyč|selfie tyčka|net|dtay|1 1 1|fotka
+Semafor||pra|dtam|1 1 1|doprava
+Sendvič s příliš velkou náplní||jid|dtam|3 3 2|pecivo
+Šeptání do ucha|šuškání|vzt|dtam|2 1 1
+Šerm||spo|dtamy|2 1 1|bojove_sporty
+Sešívačka||pra|dtamy|1 1 1|kancelar
+Seskočit padákem|seskok padákem|spo|dtam|2 1 1|padak
+Sestavování skříně bez návodu||den|tay|3 3 3|stehovani
+Seznamka na mobilu||vzt|tay|3 3 3|rande
+Sfouknutí svíček||jid|dtam|1 1 1|dort
+Shaker na protein|proteinový shaker|spo|tay|2 2 2|fitness
+Shrek||fil|dtay|1 1 1
+Silný vítr||pri|dtam|2 1 1|pocasi
+Simba||fil|dta|3 0 3|lvi_kral
+Šimpanz||pri|dtam|2 3 2|opice
+Šípková Růženka||fil|dtam|2 2 2
+Šití na šicím stroji||spo|dtamy|2 2 2|rucni_prace
+Sjezd divoké řeky|rafting|spo|tay|3 3 2|lod
+Sjezd na horském kole|downhill|spo|tay|3 3 3|kolo
+Skákání panáka||spo|dtam|2 1 1|hriste
+Skákání přes švihadlo||spo|dtam|1 1 1|gymnastika
+Skákání v pytli||spo|dtam|2 2 2|souteze
+Skateboard||spo|dtam|1 1 1
+Skenování QR kódu||net|dtay|2 2 2|qr
+Skládání nábytku||jid|dtam|3 3 2|oprava
+Skok do bazénu||spo|dtam|2 1 1|plavani
+Skok do dálky||spo|dtamy|2 2 2|atletika
+Skok do vody po břiše|placák do vody|spo|dtam|3 3 3|plavani
+Skok na lyžích||spo|dtamy|2 2 2|lyze
+Skok šipkou||spo|dtam|2 2 2|plavani
+Školní aktovka||pra|dtamy|1 1 1|skola
+Školní jídelna||pra|dtamy|2 2 2|skola
+Škrábání námrazy z okna auta||den|tay|2 2 2|auto
+Skupinové selfie||net|dtay|2 2 2|fotka
+Škytavka||den|dtam|0 3 1
+Šlápnutí na kostku lega||den|dtam|2 2 2|stavebnice
+Šlehačka||jid|dtam|2 2 2|slehacka
+Šlehání sněhu z bílků||jid|dtam|3 3 3|slehacka
+Slepá bába||spo|dtam|2 2 2|hriste
+Slepice s kuřátky||pri|dtam|2 1 2|kurata
+Slon||pri|dtam|1 1 1|slon
+Slon na koloběžce||abs|dtam|2 3 2|slon
+Slon v porcelánu||abs|dtamy|3 3 2|slon
+Sluchátka||hud|dtamy|1 1 1|sluchatka
+Sluneční brýle||den|dtam|1 1 1|bryle
+Slunečnice||pri|dtam|1 3 1|slunecnice
+Slunečnice se slunečními brýlemi||abs|dtam|3 0 2|slunecnice
+Smažení palačinky||jid|dtam|2 1 1|palacinka
+Smuteční vrba||pri|dtam|3 0 3|stromy
+Snažit se udržet rovnováhu v jedoucím autobuse||den|dtamy|3 3 3|doprava
+Sněhová vločka||pri|dtam|1 0 2|zima
+Sněhové řetězy na kolech||den|tay|3 3 3|auto
+Sněhulák||pri|dtam|1 1 1|snehulak
+Sněhulák na pláži||abs|dtam|2 3 2|snehulak
+Sněhulák Olaf|Olaf|fil|dta|2 1 2|frozen
+Sněhulák staví sněhuláka||abs|dtam|3 3 3|snehulak
+Sněhulák v sauně||abs|dtamy|3 3 3|snehulak
+Sněhurka||fil|dtam|2 2 2|pohadky_snehurka
+Šnek předbíhá zajíce||abs|dtam|3 3 3|snek
+Snowboarding||spo|dtam|2 1 1
+Sopka||pri|dtam|1 1 1|geologie
+Soudce s kladívkem||pra|tay|2 2 2
+Sova||pri|dtam|1 1 1|sova
+Sova čte noviny||abs|dtam|2 3 2|sova
+Spacák|spací pytel|spo,pri|dtamy|1 1 1|tabor
+Spadnout z postele||den|dtamy|2 2 2|postel
+Špagety||jid|dtam|1 1 1|testoviny
+Spálený toast||jid|dtam|2 2 2|pecivo
+Spaní pod širákem||den|dtamy|3 3 2|spanek
+Spider-Man|Spiderman|fil|dtamy|1 1 1|superhrdinove
+SpongeBob|SpongeBob v kalhotách|fil|dtay|2 0 2|spongebob
+Sprchování||jid|dtam|1 1 1|hygiena
+Šroubovák||jid|dtam|1 1 1|naradi
+Štafetový běh||spo|dtamy|3 3 2|atletika
+Startovní pistole||spo|tay|2 2 2|atletika
+Stav beztíže||pra|dtam|3 3 3|vesmir
+Stavba cihlové zdi||pra|dtam|2 2 2|stavba
+Stavební jeřáb||pra|dtam|1 1 1|stavba
+Stavební kolečko|kolečko|pra|dtam|2 1 1|stavba
+Stavební projektant||pra|tay|3 0 3|stavba
+Stavění hradu z písku||spo|dtam|2 2 2|piskoviste
+Stavění iglú||spo|dtam|2 2 2|snih
+Stavění májky||cz|dtam|3 3 3|tradice
+Stavění stanu||spo,pri|dtamy|2 2 2|tabor
+Stavění v Minecraftu||net|dtay|3 3 2|minecraft
+Stavění věže z kostek||spo|dtam|2 1 1|stavebnice
+Stěhování gauče po schodech||den|tay|3 3 3|stehovani
+Stetoskop||pra|dtam|2 1 1|nemocnice
+Stírání mokré podlahy s výstražnou cedulí||pra|dtam|3 3 3|uklid
+Stojka||spo|dtam|1 1 1|gymnastika
+Stolní lampička||jid|dtam|1 1 1|svetlo
+Stolní tenis|ping-pong|spo|dtamy|2 1 1|stolni_tenis
+Stopování|jízda autostopem|den|tay|2 1 1|doprava
+Stříhání ofiny||pra|dtamy|2 2 2|vlasy
+Stříhání živého plotu||jid|dtam|2 2 2|zahrada
+Strouhání sýra||jid|dtam|2 1 1|kuchyn_nastroje
+Struhadlo||jid|dtam|2 1 1|kuchyn_nastroje
+Stupně vítězů||spo|dtam|2 2 2|vitezstvi
+Sumo||spo|dtamy|2 2 2|bojove_sporty
+Sundávání těsných rukavic||den|dtam|3 2 2|rukavice
+Super Mario|Mario|net|dtay|1 1 1|mario
+Superhrdina zaspal||abs|dtam|3 3 3
+Superman||fil|dtamy|1 1 1|superhrdinove
+Surfování||spo|dtamy|1 1 1|vodni_sport
+Sushi||jid|tay|2 2 2|sushi
+Svalová křeč při běhu||spo|tay|3 3 2|fitness
+Svatba v dešti||vzt|dtamy|3 3 2|svatba
+Svatební fotograf||vzt|dtamy|3 2 2|svatba
+Svatební šaty||vzt|dtamy|1 1 1|svatba
+Svatební závoj||vzt|dtamy|2 1 2|svatba
+Světelný meč||fil|dtamy|1 1 1|star_wars
+Světluška||pri|dtam|3 0 3
+Svíčková na smetaně||jid,cz|tay|3 0 3|ceske_jidlo
+Svítilna|baterka|den|dtam|1 1 1|svetlo
+Tablet||net|dtay|1 1 1|pocitace
+Tahák při písemce||pra|dtamy|3 3 2|pisemka
+Tahat těžkou tašku do schodů||den|dtamy|3 3 2|zavazadla
+Tamburína||hud|dtam|2 1 2|bici
+Tančící párek v rohlíku||abs|dtam|3 0 2|absurd_jidlo
+Tanec Wednesday||fil|tay|3 2 2|addams
+Tanec z Fortnite||net|dtay|3 2 2|fortnite
+Taneční parket||hud|dtamy|2 2 2|diskoteka
+Taneční pirueta||hud|dtamy|2 2 2|tanec
+Taneční výzva||net|tay|3 3 2|socialni_site
+Tango||hud|dtamy|2 3 3|tanec
+Tání ledové kostky||pri|dtam|2 2 2|zima
+Tání sněhuláka||pri|dtam|3 3 2|zima
+Tankování auta||den|tay|2 1 1|auto
+Tarantule||pri|dtam|2 2 2|pavouk
+Táta učí dítě jezdit na kole||vzt|dtam|3 3 3|kolo
+Telefon na nabíječce||net|dtay|2 1 2|telefon
+Tělocvik||pra|dtamy|2 1 2|vyuka
+Tenisová raketa||spo|dtamy|1 1 1|tenis
+Tenisový servis||spo|dtamy|2 2 2|tenis
+Teploměr||den|dtam|2 1 1|horecka
+Tetris||net|dtay|2 0 2
+Tiskárna||net|dtay|2 1 2
+Titanic||fil|dtamy|2 2 2
+Tlačení kočárku||vzt|dtamy|1 1 1|miminko
+Tlačenka||jid|tay|3 0 2
+Tlapková patrola||fil|dta|3 0 3
+Toaletní papír||jid|dtam|1 1 1|toaleta
+Točení na kolotoči||spo|dtam|2 1 1|hriste
+Točení obručí|hula hoop|spo|dtam|1 1 1|gymnastika
+Tom a Jerry||fil|dtamy|2 3 2
+Topinka||jid|dtam|2 0 2|pecivo
+Topinkovač|toustovač,toaster|jid|dtamy|2 1 2|spotrebice
+Tornádo||pri|dtam|2 1 2|pocasi
+Trampolína||spo|dtam|1 1 1|gymnastika
+Tramvaj||cz|dtamy|1 1 1|doprava
+Trapné ticho na rande||vzt|tay|3 3 3|rande
+Trdelník||cz|dtamy|2 2 2|ceske_jidlo
+Tréma před vystoupením||vzt|dtamy|3 3 3|emoce
+Tři králové||cz|dtam|2 2 2|tradice
+Tři prasátka||fil|dtam|2 2 2
+Triangl||hud|dtam|2 3 2|bici
+Triceratops||pri|dtam|2 0 3|dinosauri
+Třídění hub||cz|dtamy|2 2 2|houby
+Trojka v basketbalu||spo|dtam|3 3 3|basketbal
+Trombon|pozoun|hud|dta|2 2 2|dechy
+Trubka||hud|dtam|1 1 1|dechy
+Tuba||hud|dta|2 2 2|dechy
+Tučňák||pri|dtam|1 1 1|tucnak
+Tučňák na poušti||abs|dtam|3 3 2|tucnak
+Tučňák v bazénu||abs|dtam|2 3 2|tucnak
+Ťuknutí pěstmi|fist bump|vzt|dtam|2 1 2|pozdrav
+Tuleň||pri|dtam|2 2 2|more
+Turistické hole|trekingové hole|spo|dtam|2 2 2
+Tygr||pri|dtam|1 2 1|selmy
+Tyranosaurus|T-rex|pri|dtam|2 2 2|dinosauri
+Učitel u tabule||pra|dtam|1 1 1|tabule
+Učitelovi spadla křída||pra|dtam|3 2 2|tabule
+Ucpaný záchod||jid|dtam|3 3 2|toaleta
+Uklouznutí po banánové slupce||jid|dtam|2 2 2|ovoce_banan
+Ukulele||hud|dtamy|2 2 2|kytara
+Ulomená tuha tužky||pra|dtam|3 2 2|skolni_pomucky
+Unboxing|rozbalování nového výrobku|net|tay|2 2 2|socialni_site
+Upír||fil|dtam|1 1 1|prisery
+Upír se slunečníkem||abs|dtam|3 3 2|absurd_prisera
+USB flash disk|fleška,flash disk|net|dtay|2 0 2|pocitace
+Usmiřování||vzt|dtamy|0 3 3|hadka
+Usnout nad knížkou||pra|dtam|3 2 2|knihy
+Usnout v autobuse na cizím rameni||den|tay|3 3 3|doprava
+Uspávání miminka||vzt|dtamy|2 2 2|miminko
+Uteklý poslední autobus||den|tay|3 3 3|doprava
+Utírání prachu||jid|dtamy|2 1 1|uklid
+Uvíznutí v zácpě|dopravní zácpa|den|dtamy|3 3 3|auto
+Vajíčko natvrdo||jid|dtam|2 3 2|vejce
+Valčík||hud|dtamy|3 3 3|tanec
+Válení těsta||jid|dtamy|2 1 1|peceni
+Vánočka||jid|dtamy|2 0 2|peceni
+Vánoční kapr||cz|dtam|2 3 2|vanoce
+Vánoční stromeček||cz|dtam|1 1 1|vanoce
+Varhany||hud|dta|2 3 3|klavir
+Varná konvice||jid|dtamy|2 1 1|spotrebice
+Vázání kravaty||den|dtam|2 2 2|kravata
+Vážka||pri|dtam|3 0 2
+Včela||pri|dtam|1 2 1|vcely
+Včelí úl||pri|dtam|2 0 2|vcely
+Večerníček||fil,cz|dtam|2 3 3
+Velikonoční beránek||cz|dtam|2 2 2|velikonoce
+Velikonoční pomlázka||cz|dtam|2 2 2|velikonoce
+Velký buben||hud|dtam|1 1 1|bici
+Velryba||pri|dtam|1 2 1|more
+Venčení psa||pri|dtam|2 1 1|pes
+Věšení prádla||jid|dtamy|2 1 1|pradlo
+Veslovací trenažér||spo|tay|2 2 2|fitness
+Veslování||spo|dtam|1 1 1|lod
+Veterinář||pra|dtam|2 2 2|veterina
+Větrák|ventilátor|jid|dtamy|1 1 1|spotrebice
+Veverka||pri|dtam|1 1 1|les
+Veverka schovávající oříšek||pri|dtam|3 2 2|les
+Videohovor||net|dtay|2 2 2|telefon
+Vidlička||jid|dtam|1 1 1|pribor
+Vinný sklípek||dosp|ay|3 0 3|alkohol
+Vinylová deska|gramodeska|hud|dtamy|2 1 2|prehravace
+Violoncellista||hud|dta|2 2 2|smycce
+Virtuální realita|VR|net|dtay|2 2 2|vr
+Viset na skále|visení na skále|spo|dtamy|2 2 2|lezeni
+Vítání hostů||vzt|dtamy|2 2 2|navsteva
+Vítězná medaile||spo|dtam|2 1 1|vitezstvi
+Vítězné gesto||vzt|dtamy|2 2 2|gesta
+Vlak||den|dtam|1 1 1
+Vlastní gól||spo|dtamy|3 3 3|fotbal
+Vlk||pri|dtam|1 2 1|les
+Vlk převlečený za babičku||fil|dtam|3 2 2|pohadky_karkulka
+Vlkodlak||fil|dtam|2 2 2|prisery
+Vodní lyže||spo|dtamy|2 2 2|vodni_sport
+Vodník||cz|dtam|1 1 1
+Vodopád||pri|dtam|2 1 2|voda
+Volební urna||pra|tay|2 3 2|volby
+Volejbalová smeč||spo|dtamy|2 2 2|volejbal
+Volské oko||jid|dtam|2 3 2|vejce
+Vrána||pri|dtam|3 0 3|lesni_ptaci
+Vrh koulí||spo|dtamy|2 2 2|atletika
+Vrtání do zdi||jid|dtam|2 2 2|oprava
+Vrtání zubu||pra|dtam|2 2 2|zubni_ordinace
+Vrtulník|helikoptéra|den|dtamy|1 1 1|letadla
+Výběr peněz z bankomatu||den|tay|2 2 2|bankomat
+Vybitý mobil||net|dtay|3 2 2|telefon
+Výbuch sopky||pri|dtam|2 2 2|geologie
+Vydlabávání dýně||jid|dtam|3 2 2|dyne
+Vykopávky kostí dinosaurů||pra|dtam|3 2 2|archeologie
+Vykrajování cukroví||jid|dtamy|2 2 2|peceni
+Výlet na Sněžku||cz|dtamy|3 3 2
+Výměna pneumatiky||den|tay|2 2 2|auto
+Výměna žárovky||jid|dtam|2 2 2|svetlo
+Výpadek Wi-Fi||net|dtay|3 3 3|internet
+Výročí svatby||vzt|tay|3 3 3|svatba
+Vysavač||jid|dtamy|1 1 1|uklid
+Vysávání pod postelí||jid|dtamy|2 2 2|uklid
+Vyšívání||spo|dtamy|2 2 2|rucni_prace
+Vystřelený špunt od šampaňského||dosp|ay|3 3 3|alkohol
+Vysypaný penál||pra|dtam|2 2 2|skolni_pomucky
+Vytáhnout králíka z klobouku|vytažení králíka z klobouku|spo|dtam|2 2 2|kouzla
+Vytahování třísky||den|dtam|3 2 2|zraneni
+Vytírání podlahy||jid|dtamy|2 1 1|uklid
+Vývrtka||dosp|ay|1 1 1|alkohol
+Wednesday Addams|Wednesday|fil|tay|2 2 2|addams
+Wi-Fi router|bezdrátový router|net|tay|3 0 3|internet
+Xylofon||hud|dtam|2 2 2|bici
+Žába||pri|dtam|1 1 1|zaba
+Žába na trampolíně||abs|dtam|2 3 2|zaba
+Žába s deštníkem||abs|dtam|2 3 2|zaba
+Zablokovaná záda||den|tay|3 2 2|zdravi
+Záchvat smíchu||vzt|dtamy|2 1 1|emoce
+Žádost o ruku||vzt|dtamy|2 2 2|svatba
+Zahradník||pra|dtam|1 1 1|zahrada
+Zajíc||pri|dtam|1 1 1|les
+Zakázané uvolnění||spo|tay|3 0 3|hokej
+Zákazník reklamuje jídlo||pra,jid|tay|3 3 3|restaurace
+Zakládání ohně||spo,pri|dtamy|2 2 2|tabor
+Zaklepání na dveře||vzt|dtamy|2 1 1|navsteva
+Zakletá žába||fil|dtam|3 2 2
+Zakopnutí o práh||den|dtam|2 2 2
+Zalévání květin||jid|dtam|1 1 1|zahrada
+Záložka do knihy||pra|dtam|2 2 2|knihy
+Zámecká věž||cz|dtam|2 1 2|hrady
+Zametání||jid|dtamy|1 1 1|uklid
+Zamilovaný pohled||vzt|tay|3 2 2|emoce
+Zamlžené brýle||den|dtam|3 2 2|bryle
+Zamotaná rybářská šňůra||spo|dtam|3 3 3|rybareni
+Zamotaná sluchátka||hud|dtamy|2 2 2|sluchatka
+Zamotané vlasy||jid|dtamy|2 2 2|vlasy
+Zamotání do švihadla||spo|dtam|3 3 3|gymnastika
+Zamrzlý rybník||pri|dtam|3 3 2|voda
+Zapínání zipu||den|dtamy|2 1 1|obleceni
+Zapomenout tašku v autobuse||den|dtamy|3 3 3|doprava
+Zapomenutá ruční brzda||den|tay|3 3 3|auto
+Zapomenuté narozeniny||vzt|dtamy|3 3 3|oslava
+Zapomenutý domácí úkol||pra|dtamy|3 3 3|skola
+Žárlivost||vzt|tay|0 3 3|emoce
+Zaseknutý šuplík|zaseknutá zásuvka|jid|dtam|3 3 2|oprava
+Zaseknutý videohovor||net|tay|3 3 3|internet
+Zaseknutý výtah||den|dtam|3 3 3|vytah
+Zaseknutý zip||den|dtamy|3 2 2|obleceni
+Zásnubní prsten||vzt|dtamy|2 1 2|svatba
+Zaspání|zaspat|den|dtam|3 2 2|budik
+Zastřihování vousů||pra|dtamy|2 2 2|holeni
+Zatloukání hřebíku||jid|dtam|1 1 1|naradi
+Zavařovací sklenice||jid|dtam|2 1 2|zavarovani
+Zavazování tkaniček||den|dtamy|2 1 1|obuv
+Závěrečná zkouška||pra|tay|3 3 3|skola
+Zavěšování obrazu||jid|dtam|2 2 2|oprava
+Zdobení stromečku||cz|dtam|2 1 1|vanoce
+Zdravotní sestra|zdravotní sestřička|pra|dtam|2 2 2|nemocnice
+Zebra||pri|dtam|1 3 1|zoo
+Zedník||pra|dtam|2 1 1|stavba
+Žehlení||jid|dtamy|1 1 1|pradlo
+Želva||pri|dtam|1 1 1|plazi
+Zemětřesení||pri|dtam|2 2 2|geologie
+Zhasnutá žárovka||jid|dtam|2 2 2|svetlo
+Žirafa||pri|dtam|1 1 1|zirafa
+Žirafa v nízkém autě||abs|dtam|3 3 3|zirafa
+Žirafa v šále||abs|dtam|2 3 2|zirafa
+Zívání||den|dtamy|2 1 1|spanek
+Živé vysílání|livestream|net|tay|3 3 2|socialni_site
+Žížala||pri|dtam|1 2 2
+Zkoušení bot||den|dtamy|2 2 1|obuv
+Zkoušení oblečení||den|dtamy|2 2 1|obleceni
+Zkoušení u tabule||pra|dtam|3 2 2|tabule
+Zkoušet otevřít dveře špatným klíčem||den|dtamy|3 3 3|klice
+Zkumavka||pra|dtam|2 1 2|laborator
+Zlaté prasátko||cz|dtam|2 2 2|vanoce
+Zmeškaný vlak||den|tay|3 3 3|cestovani
+Zmoknout na kost||den|dtam|3 2 2|dest
+Zmrzlina v kornoutu||jid|dtam|1 1 1|zmrzlina
+Zombie na józe||abs|tay|3 3 3|absurd_prisera
+Žonglování||spo|dtam|1 1 1|cirkus
+Zpěv do kartáče na vlasy||hud|dtamy|2 2 2|zpev
+Zpěv ve sboru||hud|dtamy|2 2 2|zpev
+Zpěvák na koncertě||hud|dtamy|2 2 2|zpev
+Zpívání ve sprše||jid|dtam|2 2 2|hygiena
+Žralok||pri|dtam|1 1 1|zralok
+Žralok v nafukovacím bazénku||abs|dtam|3 3 2|zralok
+Zrcadlo||den|dtam|1 1 1|zrcadlo
+Zřícenina hradu||cz|dtam|2 2 2|hrady
+Zrušené rande||vzt|tay|3 3 3|rande
+Ztlumený mikrofon||net|tay|3 2 2|komunikace
+Ztracená ponožka||den|dtam|3 2 2|ponozky
+Ztracené klíče||den|dtamy|3 2 2|klice
+Ztracené zavazadlo na letišti||den|tay|3 3 3|letiste
+Ztracený snubní prsten||vzt|tay|3 3 3|svatba
+Zubař||pra|dtam|1 1 1|zubni_ordinace
+Zubařské křeslo||pra|dtam|2 1 2|zubni_ordinace
+Zubní kartáček||den|dtam|1 1 1|zuby
+Zubní pasta||jid|dtam|1 1 1|zuby
+Zuřivý hráč u počítače||net|tay|3 2 2|gaming
+Zvedání auta heverem||den|tay|3 2 2|auto
+Zvonění Ježíškova zvonečku||cz|dtam|3 2 2|vanoce
+Zvonění na přestávku||pra|dtamy|3 2 2|skola
+Zvonící telefon v kině||net|dtay|3 3 3|telefon
+Žvýkačka||jid|dtam|2 1 1|zvykacka
+Aperol spritz||dosp|ay|3 0 3|alkohol
+Avokádový toast||jid|ay|1 0 1|avokado
+Baby Yoda|Grogu|fil|ay|1 1 1|star_wars
+Bachelor (reality show)|Bachelor|fil|ay|0 0 3|reality_show
+Balík doručený na špatnou adresu||net|ay|3 3 2|posta
+Bánh mì||jid|ay|3 0 2|restaurace
+Bao knedlíček|bao bun|jid|ay|3 0 3|restaurace
+Barbie||fil|ay|1 1 1|barbie
+Beatbox||hud|ay|0 0 2|zpev
+Beer pong|pivní pong|dosp|ay|1 2 2|alkohol
+Běh na tramvaj v pantoflích||cz|ay|2 2 1|doprava
+Běh s kočárkem||spo|ay|1 1 1|atletika
+Běh v dešti||spo|ay|1 1 1|atletika
+Bezdrátové špunty do uší||net|ay|1 1 1|sluchatka
+Běžecká vesta s lahvemi||spo|ay|2 1 1|atletika
+Běžecký klub|run club|spo|ay|3 2 2|atletika
+Brunch||jid|ay|0 0 3|restaurace
+Bruslení na ledě pozadu||spo|ay|2 2 1|brusleni
+Bubble tea|bublinkový čaj|jid|ay|1 0 1|bubble_tea
+Burrito||jid|ay|1 1 1|restaurace
+Čaroděj vaří matchu||abs|ay|3 3 1|carodej
+Čekání na kurýra s večeří||jid|ay|2 3 2|restaurace
+Čekání na noční tramvaj||den|ay|2 2 1|doprava
+Čekání na výplatu||pra|ay|0 0 3|prace
+Červená pilulka z Matrixu||fil|ay|0 0 2|matrix
+Cesta na vodu s partou||cz|ay|2 2 1|voda
+ChatGPT||net|ay|0 0 3|ai
+Chobotnice na online poradě||abs|ay|3 3 1|chobotnice
+Colours of Ostrava||cz|ay|0 0 3|koncert
+Cottage sýr|cottage|jid|ay|0 0 3|syr
+Counter-Strike|CS|net|ay|0 0 3|gaming
+Crop top|krátký top nad pupík|den|ay|1 1 1|obleceni
+Cvičení na pěnovém válci|cvičení s foam rollerem|spo|ay|2 2 1|fitness
+Deadpool||fil|ay|2 2 2|superhrdinove
+Deepfake||net|ay|0 0 3|ai
+Demogorgon||fil|ay|3 0 3|stranger_things
+Digitální detox||net|ay|0 0 3|telefon
+Digitální foťák s bleskem||den|ay|1 1 1|fotka
+Dinosaurus v sekáči||abs|ay|3 3 1|dinosaurus
+Disc golf|házení frisbee do koše|spo|ay|2 2 1|vodni_sport
+Dobby||fil|ay|2 2 1|harry_potter
+Dočasné tetování||den|ay|2 1 2|tetovani
+Domácí granola||jid|ay|3 0 2|snidane
+Domácí kvásek||jid|ay|3 0 3|pecivo
+Dračí doupě||spo|ay|3 0 3|stolni_hry
+Dubajská čokoláda||jid|ay|3 0 3|sladkosti
+Duna||fil|ay|3 0 3|duna
+Dvojité rande|dvojrande|vzt|ay|2 3 2|rande
+Dýdžej v rybářských holínkách||abs|ay|3 2 1|diskoteka
+Džíny s dírami na kolenou||den|ay|1 1 1|obleceni
+Džíny s vysokým pasem||den|ay|0 0 2|obleceni
+Elektrická koloběžka||spo|ay|1 1 2|kolo
+Eleven ze Stranger Things|Jedenáctka ze Stranger Things,Eleven|fil|ay|3 3 2|stranger_things
+Erasmus||pra|ay|0 0 3|skola
+Espresso martini||dosp|ay|3 0 3|alkohol
+Euro Truck Simulator||net|ay|0 0 3|gaming
+Facepalm|plácnutí dlaní do čela|net|ay|1 1 1|gesta
+Farmářská chůze s činkami||spo|ay|2 2 1|fitness
+Farmářský trh||jid|ay|3 0 2|nakup
+Fénování vlasů hlavou dolů||den|ay|2 2 1|vlasy
+Festival pouličního jídla|street food festival|jid|ay|3 0 2|restaurace
+Festivalový náramek||hud|ay|2 1 1|koncert
+Fidget spinner|spinner|net|ay|1 1 1|nostalgie
+Focení outfitu na ulici||net|ay|2 2 1|fotka
+Focení psa v kostýmu||pri|ay|2 2 1|pes
+Fotka na životopis||pra|ay|2 2 1|prace
+Francouzský buldoček||pri|ay|2 2 2|pes
+French press||jid|ay|3 1 2|kava
+Fronta před koncertem||hud|ay|2 2 1|koncert
+Gelová manikúra|gelové nehty|den|ay|3 2 2|nehty
+Ghosting||vzt|ay|0 0 3|rande
+Gramofonová deska přeskočila||hud|ay|3 3 2|prehravace
+Grand Theft Auto|GTA|fil|ay|3 0 2|gta
+Groot||fil|ay|2 2 2|superhrdinove
+Guacamole||jid|ay|3 0 3|avokado
+Had na starém mobilu|Snake na mobilu|net|ay|2 2 2|telefon
+Harley Quinn||fil|ay|3 2 2|superhrdinove
+Hermiona Grangerová|Hermiona Granger|fil|ay|3 3 2|harry_potter
+Herní postava s ukazatelem života||net|ay|3 0 2|gaming
+Herní volant s pedály||net|ay|1 1 1|pocitace
+Hlasový asistent||net|ay|0 0 3|hlasovy_asistent
+Hledání vlastního stanu v kempu||hud|ay|2 2 1|koncert
+Horkovzdušná fritéza|air fryer|jid|ay|3 0 1|spotrebice
+Hotelová karta neotevřela dveře||den|ay|2 2 1|cestovani
+Hra na červenou a zelenou ze Squid Game||fil|ay|3 0 1|squid_game
+Hra na taneční podložce||net|ay|1 2 1|gaming
+Hraní na dvou monitorech||net|ay|1 2 1|pocitace
+Hraní s kočkou pomocí laseru||pri|ay|2 2 1|kocka
+Hraní stolního fotbálku|stolní fotbal|spo|ay|1 1 1|fotbalek
+Hummus||jid|ay|0 0 3|vareni
+Hunger Games|Hry o život|fil|ay|3 0 3|hunger_games
+Hypotéka||den|ay|0 0 3|bydleni
+HYROX||spo|ay|3 3 3|fitness
+Instantní fotoaparát|polaroid|net|ay|1 1 1|fotka
+Iron Man||fil|ay|2 2 2|superhrdinove
+Jednorázový fotoaparát||net|ay|2 1 2|fotka
+Ježek na masážním stole||abs|ay|3 2 1|jezek
+Jezevčík v zimní bundě||pri|ay|1 2 1|pes
+Jízda na elektrokole||spo|ay|2 2 2|kolo
+Jmenovka na konferenci||pra|ay|3 0 2|prace
+Joker||fil|ay|2 2 1|superhrdinove
+K-pop choreografie||hud|ay|2 3 2|tanec
+K-pop: Lovkyně démonů|KPop Demon Hunters|fil|ay|3 0 3|kpop_film
+Kachna v automyčce||abs|ay|3 2 1|kachna
+Kaktus na seznamce||abs|ay|3 3 1|kaktus
+Kalimba||hud|ay|3 2 2|hudebni_nastroje
+Kamera omylem zapnutá||net|ay|3 3 2|telefon
+Kancelářská židle bez kolečka||pra|ay|1 2 1|kancelar
+Kapsáče|cargo kalhoty|den|ay|1 0 1|obleceni
+Kapybara||pri|ay|2 1 2|kapybara
+Kapybara v posilovně||abs|ay|3 2 1|kapybara
+Karlovarský filmový festival|festival ve Varech|cz|ay|3 0 3|koncert
+Katniss Everdeen|Katniss|fil|ay|2 2 1|hunger_games
+Kauce za byt||den|ay|0 0 3|bydleni
+Kefír||jid|ay|0 0 2|napoje
+Ken||fil|ay|3 1 2|barbie
+Kingdom Come: Deliverance|Kingdom Come|net|ay|3 0 3|gaming
+Kliky na bradlech||spo|ay|2 2 1|fitness
+Kočka dělá pracovní prezentaci||abs|ay|3 3 1|kocka
+Kočka leží na klávesnici||pri|ay|1 1 1|kocka
+Kočka schovaná v papírové tašce||pri|ay|2 1 1|kocka
+Kombucha||jid|ay|0 0 3|napoje
+Kontrolování partnerova mobilu||vzt|ay|3 3 2|rande
+Korejské kimči|kimchi|jid|ay|0 0 3|restaurace
+Krab montuje nábytek||abs|ay|3 3 1|krab
+Krabičkování jídla|meal prep,příprava jídla do krabiček|jid|ay|2 2 1|vareni
+Kráva s herními sluchátky||abs|ay|1 2 1|krava
+Krokodýl zkouší umělé řasy||abs|ay|3 3 1|krokodyl
+Kuchyňská váha s miskou||jid|ay|1 1 1|vareni
+Labubu||net|ay|3 0 2|labubu
+Lakování keramiky||spo|ay|2 2 1|keramika
+Lanovka na Petřín||cz|ay|3 0 2|cestovani
+Latte art|malování do kávové pěny|jid|ay|2 2 1|kava
+League of Legends|LoL|net|ay|0 0 3|gaming
+Ledová káva||jid|ay|2 1 1|kava
+Ledvinka přes hruď||den|ay|2 1 1|obleceni
+Lepení umělých řas||den|ay|1 2 1|liceni
+Lezení na laně||spo|ay|1 1 1|lezeni
+Lezení na umělé stěně s barevnými chyty||spo|ay|2 2 1|lezeni
+Loot box|bedna s herní odměnou|net|ay|3 0 2|gaming
+Love Island||fil|ay|0 0 3|reality_show
+Mačkání batohu pod sedadlo letadla||den|ay|2 2 1|letiste
+Malování obrazu podle čísel||spo|ay|2 1 2|malovani
+Mandalorian||fil|ay|2 2 2|star_wars
+Masáž obličeje kamenem gua sha||den|ay|3 2 2|pece_o_plet
+Masážní pistole||spo|ay|2 1 1|fitness
+Matcha latte||jid|ay|3 0 2|matcha
+Meditace na polštáři||spo|ay|2 1 1|meditace
+Medvěd na běžeckém pásu||abs|ay|3 2 1|medved
+Medvídek Paddington||fil|ay|2 2 1|paddington
+Meme s ohlížejícím se přítelem|distracted boyfriend meme|net|ay|3 0 3|memy
+Meme se psem v hořícím pokoji|This is fine|net|ay|3 0 3|memy
+Metlička na matchu||jid|ay|3 2 2|matcha
+Mimozemšťan na pracovním pohovoru||abs|ay|3 3 1|vesmir
+Mobil s vysouvací klávesnicí||net|ay|1 1 1|telefon
+Mobil v režimu letadlo||net|ay|0 0 2|telefon
+Mobilní držák do auta||net|ay|2 1 1|telefon
+Monstera||pri|ay|3 0 2|zahrada
+Montování závěsné police||den|ay|2 2 1|bydleni
+Mosh pit|moshpit|hud|ay|3 3 2|koncert
+Moudrý klobouk|kouzelnický klobouk v Bradavicích|fil|ay|1 2 1|harry_potter
+MP3 přehrávač||net|ay|2 1 1|nostalgie
+Nabíjení bez kabelu||net|ay|2 1 2|telefon
+Nabíjení elektromobilu||den|ay|1 2 1|auto
+Nafukovací matrace||den|ay|1 1 1|bydleni
+Nafukovací polštář do letadla||den|ay|1 1 1|letiste
+Náhradní autobusová doprava||cz|ay|3 0 3|doprava
+Nákup zbylého pečiva se slevou||jid|ay|0 0 3|nakup
+Nakupování na vánočních trzích||cz|ay|2 2 1|vanoce
+Nanášení opalovacího krému na záda||den|ay|2 2 1|opalovani
+Náplast na pupínek|pimple patch,náplast na akné|den|ay|2 2 1|pece_o_plet
+Nástěnka s nalepovacími lístky||pra|ay|2 0 2|kancelar
+Nástup do prvního zaměstnání||pra|ay|0 0 3|prace
+Nástupiště devět a tři čtvrtě||fil|ay|3 0 3|harry_potter
+Natáčení receptu shora||net|ay|3 2 1|media
+Natáčení vlasů na ponožku||den|ay|2 2 1|vlasy
+Navigace poslala řidiče do slepé ulice||den|ay|3 3 2|auto
+Návod z YouTube||net|ay|0 0 2|media
+Oběd před monitorem||pra|ay|1 1 1|kancelar
+Obhajoba diplomky||pra|ay|0 0 3|skola
+Obličejový filtr s kočičíma ušima||net|ay|1 2 1|filtry
+Obrázek vytvořený umělou inteligencí||net|ay|0 0 3|ai
+Odemykání telefonu obličejem||net|ay|2 2 1|telefon
+Odevzdávání diplomky|odevzdávání diplomové práce|pra|ay|0 0 3|skola
+Oko Terminátora||fil|ay|2 2 1|terminator
+Oppenheimer||fil|ay|0 0 3|oppenheimer
+Osel na lekci pilates||abs|ay|3 3 1|osel
+Oslík ze Shreka||fil|ay|1 1 1|shrek
+Otužování v ledové kádi||spo|ay|2 2 1|otuzovani
+Ovládání mixážního pultu||hud|ay|2 2 1|diskoteka
+Padel||spo|ay|3 3 2|tenis
+Panda s obřím kelímkem bubble tea||abs|ay|3 2 1|panda
+Parkovací lístek za stěračem||den|ay|2 1 1|auto
+Partner chrápe do ucha||vzt|ay|2 2 1|spanek
+Párty se světelnými tyčinkami||hud|ay|1 2 1|diskoteka
+Pauza na kávu s kolegou||pra|ay|2 2 1|kancelar
+Pěna z mléka všude po kuchyni||jid|ay|3 2 1|kava
+Pes řídí rozvážkové auto||abs|ay|3 2 1|pes
+Pes si nese příliš velkou větev||pri|ay|1 1 1|pes
+Pes tahá páníčka za vodítko||pri|ay|2 1 1|pes
+Pes ve slunečních brýlích||pri|ay|1 1 1|pes
+Pes ve vozíku za kolem||pri|ay|2 2 1|pes
+Pěší chůze na běžeckém pásu do kopce||spo|ay|2 2 1|fitness
+Pěstování bylinek na parapetu||jid|ay|1 2 1|zahrada
+Pho||jid|ay|3 0 2|restaurace
+Pickleball||spo|ay|3 0 3|tenis
+Piercing v nose|nosní piercing|den|ay|1 1 1|sperky
+Pilates||spo|ay|3 1 2|fitness
+Písečný červ z Duny|sandworm z Duny|fil|ay|1 1 1|duna
+Pistáciový croissant||jid|ay|0 0 2|pecivo
+Placení chytrými hodinkami||net|ay|2 2 1|nositelna_elektronika
+Plank|prkno při cvičení|spo|ay|1 1 1|fitness
+Plátěná nákupní taška||den|ay|1 1 1|nakup
+Pletení francouzského copu||den|ay|2 2 1|vlasy
+Pleťová maska na obličeji||den|ay|1 1 1|pece_o_plet
+Poké miska|poke bowl,poké bowl|jid|ay|3 0 2|sushi
+Pokémon GO||fil|ay|2 2 2|pokemon
+Polibek pod jmelím||vzt|ay|1 2 1|rande
+Posilování před zrcadlem||spo|ay|1 1 1|fitness
+Poslední opakování s činkou||spo|ay|3 3 2|fitness
+Powerbanka|externí baterie k mobilu|net|ay|1 0 2|telefon
+Pozdní příchod na rande||vzt|ay|3 3 2|rande
+Práce na notebooku na pláži||den|ay|2 2 1|cestovani
+Pracovní karta na šňůrce||pra|ay|2 1 1|kancelar
+Pracovní oběd||pra|ay|3 2 2|kancelar
+Prádlo sušené v obýváku||den|ay|2 1 1|pradlo
+Pravčická brána||cz|ay|3 0 3|cestovani
+Předání klíčů od bytu||den|ay|0 0 1|bydleni
+Překapávaná káva||jid|ay|2 2 2|kava
+Překážkový závod v blátě||spo|ay|3 2 1|fitness
+Přenášení kánoe kolem jezu||cz|ay|2 2 1|voda
+Přeplněná e-mailová schránka||pra|ay|3 0 3|email
+Přesčasy||pra|ay|0 0 3|prace
+Přeskok bedny||spo|ay|1 1 1|fitness
+Přestup na letišti||den|ay|0 0 3|letiste
+Přetáčení kazety tužkou||net|ay|1 2 1|nostalgie
+Přetahování o peřinu||vzt|ay|1 1 1|spanek
+Převlékání v šatně fitka||spo|ay|2 2 1|fitness
+Prezentace bez připravených slajdů||pra|ay|3 3 3|prace
+Přihlašování otiskem prstu||net|ay|2 2 1|telefon
+Příprava sendviče do práce||jid|ay|2 2 1|rychle_jidlo
+Přistižení při líbání||vzt|ay|3 2 2|rande
+Prohlídka bytu||den|ay|3 3 2|bydleni
+Prohrabávání oblečení v sekáči|hledání oblečení v second handu|den|ay|2 2 1|second_hand
+Promoce||pra|ay|1 2 1|skola
+Protahování lýtka u zdi||spo|ay|2 2 1|fitness
+Proteinová tyčinka||jid|ay|0 0 2|fitness
+Proteinové palačinky||jid|ay|0 0 2|fitness
+Pštros pořizuje selfie tyčí||abs|ay|3 2 1|pstros
+Půjčená mikina od partnera||vzt|ay|0 0 3|rande
+Půlmaraton||spo|ay|0 0 3|atletika
+Ramen||jid|ay|1 0 1|restaurace
+Rande u deskovky||vzt|ay|2 2 1|rande
+Ranní taneční párty|morning rave,ranní rave|hud|ay|0 0 3|diskoteka
+Red flag ve vztahu|varovný signál ve vztahu|vzt|ay|3 0 3|rande
+Reformer na pilates||spo|ay|3 3 3|fitness
+Reklama před videem||net|ay|3 0 3|media
+Revizor v tramvaji||cz|ay|1 2 1|doprava
+Rickroll||net|ay|0 0 3|memy
+Roadtrip||den|ay|2 2 1|cestovani
+Robot na prvním rande||abs|ay|3 3 1|robot
+Robot píše diplomku||net|ay|3 3 1|ai
+Rozbitý nehet při otevírání plechovky||den|ay|2 2 1|nehty
+Rozdělování účtu na rande||vzt|ay|3 3 2|rande
+Rozmazaná řasenka po dešti||den|ay|2 2 1|liceni
+Rozsvícení kruhového světla||net|ay|2 2 1|media
+Roztržená papírová taška s nákupem||den|ay|2 2 1|nakup
+Rozvoz jídla na kole||pra|ay|1 1 1|restaurace
+Ruční skener zboží||den|ay|2 2 1|nakup
+Rýžovar||jid|ay|2 1 2|spotrebice
+Samoobslužná pokladna||den|ay|2 2 1|nakup
+Sáňky na tlačení v posilovně||spo|ay|3 2 2|fitness
+Sauna s ochlazovacím bazénkem||spo|ay|2 2 1|wellness
+Sauronovo oko||fil|ay|1 1 1|pan_prstenu
+Sběratelská figurka v krabičce s překvapením|blind box s figurkou|net|ay|3 0 2|labubu
+Sdílené kolo||spo|ay|3 0 3|kolo
+Sdílení obrazovky||net|ay|3 0 3|telefon
+Šéf stojí za zády u počítače||pra|ay|3 2 1|kancelar
+Seznámení s rodiči partnera||vzt|ay|3 3 2|rande
+Shiba inu||pri|ay|3 0 2|pes
+Shyby na hrazdě|shyby,přítahy na hrazdě|spo|ay|1 1 1|fitness
+Široké džíny|wide leg džíny|den|ay|1 0 1|obleceni
+Situationship||vzt|ay|0 0 3|rande
+Skákání v davu před pódiem||hud|ay|2 1 1|koncert
+Skládání krabice při stěhování||den|ay|2 1 1|stehovani
+Skok z pódia do davu||hud|ay|2 2 1|koncert
+Skořicový šnek||jid|ay|1 0 1|pecivo
+Škrtnutí auta o obrubník||den|ay|2 2 1|auto
+Skupinový projekt||pra|ay|0 0 3|skola
+Šlapání na vodním kole||spo|ay|2 2 1|voda
+Sluchátka s potlačením hluku||hud|ay|0 0 2|sluchatka
+Smajlík se slzami smíchu||net|ay|1 1 1|emoji
+Smažák s tatarkou|smažený sýr s tatarskou omáčkou|cz|ay|2 1 1|ceske_jidlo
+Sněhulák objednává ledovou kávu||abs|ay|3 3 1|snehulak
+Sólo dovolená|dovolená o samotě|den|ay|3 0 3|cestovani
+Spaní na letišti||den|ay|2 2 1|letiste
+Spaní v obytné dodávce||den|ay|1 2 1|cestovani
+Společné focení v automatu||vzt|ay|2 2 1|fotka
+Spolubydlení||den|ay|0 0 3|spolubydleni
+Spolubydlící snědl večeři||vzt|ay|3 3 2|spolubydleni
+Sponka ve tvaru motýla||den|ay|1 1 1|vlasy
+Squid Game|Hra na oliheň|fil|ay|2 2 2|squid_game
+Stan v rozbahněném festivalovém kempu||hud|ay|2 2 1|koncert
+Stěhování ledničky||den|ay|1 2 1|stehovani
+Stojací pracovní stůl||pra|ay|1 2 1|kancelar
+Stranger Things||fil|ay|3 0 3|stranger_things
+Střih videa||net|ay|3 0 2|media
+Stříhání drápků kočce||pri|ay|2 2 1|kocka
+Studentská kolej||pra|ay|3 0 3|skola
+Sukulenty||pri|ay|3 0 2|zahrada
+Survivor (reality show)|Survivor|fil|ay|0 0 3|reality_show
+Sušení mokrých tenisek fénem||den|ay|2 2 1|obuv
+Svítící telefon nad hlavou na koncertě||hud|ay|2 1 1|koncert
+Tacos|taco|jid|ay|1 1 1|restaurace
+Tajný obdivovatel||vzt|ay|3 0 3|rande
+Tamagotchi|tamagoči|net|ay|1 1 2|nostalgie
+Tancování na stole||hud|ay|1 1 1|tanec
+Tancování v kruhu||hud|ay|2 1 1|tanec
+Taneční lekce salsy||hud|ay|2 2 1|tanec
+Taneční souboj|dance battle|hud|ay|2 2 1|tanec
+Telefon s ohebným displejem||net|ay|1 1 1|telefon
+Telefonát s nespokojeným zákazníkem||pra|ay|3 3 2|restaurace
+Tetování na kotníku||den|ay|2 2 1|tetovani
+Thanos||fil|ay|2 2 2|superhrdinove
+The Last of Us||fil|ay|3 0 3|last_of_us
+The Sims||net|ay|3 0 3|gaming
+Thorovo kladivo|Mjölnir|fil|ay|1 1 1|superhrdinove
+Tichá diskotéka|silent disco|hud|ay|2 2 1|diskoteka
+Tiskárna spolkla papír||pra|ay|2 2 1|pocitace
+Tlaky s jednoručkami||spo|ay|2 2 1|fitness
+Tučňák v běžecké vestě||abs|ay|3 2 1|tucnak
+Túra v mlze||pri|ay|2 2 1|cestovani
+Učení celou noc||pra|ay|2 2 1|skola
+Úniková hra|escape room|spo|ay|3 0 3|stolni_hry
+Upír v soláriu||abs|ay|3 0 1|upir
+Válenky||den|ay|1 1 1|obuv
+Válka o teplotu v ložnici||vzt|ay|3 3 2|spolubydleni
+Vejce Benedikt||jid|ay|3 0 2|vejce
+Via ferrata||spo|ay|3 3 2|lezeni
+Vinted||net|ay|0 0 3|vinted
+Virtuální schůzka v pyžamu||net|ay|3 2 1|telefon
+Voldemort|Lord Voldemort|fil|ay|2 2 1|harry_potter
+Vracení dárků po rozchodu||vzt|ay|3 0 3|rande
+Výběr fotky na seznamku||vzt|ay|3 3 2|rande
+Vybírání svatebního dortu||vzt|ay|2 2 1|svatba
+Vyhlídka z Žižkovské věže||cz|ay|3 0 3|praha
+Vyklápěcí mobil|véčko|net|ay|1 1 1|telefon
+Výlet na Ještěd||cz|ay|3 0 2|cestovani
+Výlet s batohem po horách||den|ay|2 1 1|cestovani
+Vylití kávy do klávesnice||pra|ay|1 2 1|pocitace
+Výměna cenovek v obchodě||pra|ay|2 2 1|nakup
+Výpady s činkami||spo|ay|1 2 1|fitness
+Vypalování CD||net|ay|3 0 2|nostalgie
+Výroba vonné svíčky||spo|ay|2 2 1|svicka
+Vyzvednutí zásilky z boxu||net|ay|2 2 1|posta
+Wii ovladač||net|ay|3 1 2|gaming
+Wolverine|Logan|fil|ay|2 1 1|superhrdinove
+Zakládání filmu do fotoaparátu||net|ay|2 2 1|fotka
+Zapomenutá přístupová karta do práce||pra|ay|0 3 2|kancelar
+Zapomenutý lístek na vlak||cz|ay|3 3 2|doprava
+Zaseknutý prst v bowlingové kouli||spo|ay|2 2 1|bowling
+Zelené plátno|green screen|net|ay|0 0 2|media
+Zelené smoothie||jid|ay|0 0 2|napoje
+Zelený diamant nad hlavou v The Sims|plumbob|net|ay|2 1 2|gaming
+Zkoušení parfému na zápěstí||den|ay|2 2 1|parfem
+Zkoušení příliš velké mikiny||den|ay|2 1 1|obleceni
+Zkoušení svatebních prstenů||vzt|ay|2 2 1|svatba
+Zpěvák zapomněl text||hud|ay|0 3 2|zpev
+Zpívání podle textu v telefonu||hud|ay|2 2 1|zpev
+Zrádci (reality show)|Zrádci|fil|ay|0 0 3|reality_show
 Rizz||net|ta|0 0 2
 Delulu||net|ta|0 0 2
 Cringe||net|ta|0 0 1
@@ -457,7 +1752,6 @@ Main character energy||net|ta|0 0 3
 Lore||net|ta|0 0 2
 Doomscrolling|doomscrollování|net|ta|0 0 2
 Crush|tajná láska|vzt|ta|0 0 1
-Ghosting||vzt|ta|0 0 2
 Friendzone||vzt|ta|0 0 2
 Red flag|červená vlajka|vzt|ta|0 0 1
 Green flag|zelená vlajka|vzt|ta|0 0 2
@@ -475,10 +1769,10 @@ JOMO|joy of missing out|vzt|ta|0 0 3
 Introvert||vzt|tam|0 0 1
 Extrovert|extravert|vzt|tam|0 0 1
 Small talk|nezávazná konverzace|vzt|tam|0 0 2
+Trapné ticho||vzt|tam|0 0 1
 Wingman||vzt|ta|0 0 2
 Secret Santa|tajný Ježíšek|vzt|ta|0 0 2
 Screenshot|snímek obrazovky,printscreen|net|tam|0 0 1
-QR kód||net|tam|0 0 1
 Spam||net|tam|0 0 1
 Phishing||net|tam|0 0 2
 Dvoufázové ověření|dvoufaktorové ověření,2FA|net|tam|0 0 2
@@ -492,9 +1786,8 @@ Režim letadlo|letecký režim|net|tam|0 0 1
 Hotspot|Wi-Fi hotspot|net|tam|0 0 2
 Face ID||net|ta|0 0 1
 Biometrie||net|tam|0 0 2
-Chatbot||net|tam|0 0 1
 Prompt||net|ta|0 0 2
-Deepfake||net|tam|0 0 2
+Algoritmus||net|tam|0 0 2
 Cookies|soubory cookie|net|tam|0 0 2
 Cache|mezipaměť|net|tam|0 0 3
 Stories|příběhy na sociálních sítích|net|ta|0 0 1
@@ -507,37 +1800,24 @@ Prequel||fil|tam|0 0 2
 Sequel|filmové pokračování|fil|tam|0 0 2
 Cameo|cameo role|fil|tam|0 0 2
 Binge-watching|seriálový maraton|fil|ta|0 0 2
+Reality show||fil|tam|0 0 1
 Casting|konkurz na roli|fil|tam|0 0 2
 Kaskadér||fil|tam|0 0 1
 Dabing||fil|tam|0 0 1
-Filmová klapka|klapka|fil|tam|0 0 1
-Zelené plátno|green screen|fil|tam|0 0 2
 Oscar|cena Akademie|fil|tam|0 0 1
-Labubu||fil|ta|0 0 1
-Harry Potter||fil|tam|0 0 1
-Shrek||fil|tam|0 0 1
-Wednesday Addams|Wednesday|fil|ta|0 0 1
-Barbie||fil|tam|0 0 1
 Minioni|mimoni,minions|fil|tam|0 0 1
-Darth Vader||fil|tam|0 0 1
-Spider-Man|Pavoučí muž|fil|tam|0 0 1
-Hunger Games|Hladové hry|fil|ta|0 0 1
-Squid Game|Hra na oliheň|fil|ta|0 0 1
 Playback||hud|tam|0 0 2
 Lip sync||hud|ta|0 0 2
 Auto-Tune||hud|ta|0 0 2
 Remix||hud|tam|0 0 1
 Mashup||hud|ta|0 0 2
 Coververze|cover|hud|tam|0 0 2
-Beatbox|beatboxing|hud|tam|0 0 2
 Freestyle rap|freestyle|hud|ta|0 0 2
 Diss track|diss song|hud|ta|0 0 2
-Mosh pit||hud|ta|0 0 2
 Crowdsurfing||hud|ta|0 0 2
 Stage diving|stage dive|hud|ta|0 0 2
 Předkapela||hud|tam|0 0 1
 Přídavek|encore|hud|tam|0 0 1
-Festivalový náramek||hud|tam|0 0 1
 Silent disco||hud|ta|0 0 2
 Afterparty||hud|ta|0 0 1
 DJ set||hud|ta|0 0 2
@@ -545,9 +1825,6 @@ Drop v hudbě|hudební drop|hud|ta|0 0 2
 Refrén||hud|tam|0 0 1
 One-hit wonder||hud|tam|0 0 2
 Boyband||hud|tam|0 0 1
-Gramofon||hud|tam|0 0 1
-Vinylová deska|vinyl,gramofonová deska|hud|tam|0 0 1
-Roadtrip||den|ta|0 0 1
 Lowcost let|nízkonákladový let|den|tam|0 0 2
 Layover|přestupní čekání|den|ta|0 0 2
 Jet lag|pásmová nemoc|den|tam|0 0 2
@@ -564,30 +1841,18 @@ Glamping|luxusní kempování|den|ta|0 0 2
 Obytná dodávka|campervan|den|tam|0 0 1
 Autostop|stopování|den|tam|0 0 1
 Interrail||den|ta|0 0 2
-Erasmus||den|ta|0 0 1
 Backpacking|cestování s batohem|den|ta|0 0 2
 Bucket list||den|ta|0 0 2
 Travel hack|cestovní hack|den|ta|0 0 2
 Turistická past|tourist trap|den|tam|0 0 2
-Geocaching|keškování|den|tam|0 0 2
 Pasová kontrola||den|tam|0 0 1
 Líbánky|svatební cesta,honeymoon|den|tam|0 0 1
-Bubble tea|boba tea|jid|ta|0 0 1
 Matcha||jid|ta|0 0 2
 Flat white||jid|ta|0 0 2
-Espresso||jid|tam|0 0 1
 Cappuccino|kapučíno|jid|tam|0 0 1
-Latte art||jid|ta|0 0 2
-Brunch||jid|tam|0 0 2
-Avokádový toast|avocado toast|jid|ta|0 0 1
 Poke bowl||jid|ta|0 0 2
-Ramen||jid|ta|0 0 1
-Pho||jid|tam|0 0 1
-Sushi||jid|tam|0 0 1
 Wasabi||jid|tam|0 0 2
 Kimchi|kimči|jid|ta|0 0 2
-Guacamole|guakamole|jid|tam|0 0 2
-Hummus|humus z cizrny|jid|tam|0 0 2
 Falafel||jid|tam|0 0 2
 Tapas||jid|tam|0 0 2
 Churros||jid|ta|0 0 2
@@ -596,27 +1861,17 @@ Tiramisu|tiramisu dezert|jid|tam|0 0 1
 Macaron|makronka,macarons|jid|tam|0 0 2
 Crème brûlée||jid|tam|0 0 2
 Crème fraîche||jid|a|0 0 3
-Kombucha||jid|ta|0 0 2
+Pomlázka||cz|tam|0 0 1
 Kraslice||cz|tam|0 0 1
-Velikonoční beránek||cz|tam|0 0 1
 Mazanec||cz|tam|0 0 1
-Mikulášská nadílka||cz|tam|0 0 1
-Zlaté prasátko||cz|tam|0 0 1
 Adventní kalendář||cz|tam|0 0 1
-Vánočka||cz|tam|0 0 1
 Jmelí||cz|tam|0 0 1
-Pálení čarodějnic|čarodějnice,filipojakubská noc|cz|tam|0 0 1
 Masopust||cz|tam|0 0 2
-Pouťová střelnice|střelnice na pouti|cz|tam|0 0 1
-Cukrová vata||cz|tam|0 0 1
 Tři oříšky pro Popelku||cz|tam|0 0 1
 Céčka|plastová céčka|cz|a|0 0 2
 Tamagoči|Tamagotchi|cz|a|0 0 1
-Jojo|yo-yo|cz|tam|0 0 1
 Pexeso||cz|tam|0 0 1
-Bob a Bobek||cz|tam|0 0 1
 Rychlé šípy||cz|a|0 0 2
-Krokodýlí slzy||den|tam|0 0 2
 Medvědí služba||den|tam|0 0 2
 Achillova pata|achilovka|den|tam|0 0 2
 Trojský kůň||den|tam|0 0 2
@@ -625,7 +1880,6 @@ Sisyfovská práce||den|tam|0 0 3
 Černá ovce||den|tam|0 0 1
 Bílá vrána||den|tam|0 0 2
 Kočičí zlato||den|tam|0 0 2
-Slon v porcelánu|slon v porceláně|den|tam|0 0 2
 Hlava v oblacích|mít hlavu v oblacích|den|tam|0 0 1
 Mít máslo na hlavě|máslo na hlavě|den|tam|0 0 2
 Házet flintu do žita||den|tam|0 0 2
@@ -641,6 +1895,7 @@ Atmosféra by se dala krájet||den|tam|0 0 2
 Držet palce||den|tam|0 0 1
 Mít kliku||den|tam|0 0 1
 Vstát levou nohou||den|tam|0 0 1
+Déjà vu||den|tam|0 0 2
 Mandela efekt|Mandelův efekt|den|ta|0 0 2
 Slovo na špičce jazyka|mít na jazyku|den|tam|0 0 1
 Náměsíčnost|somnambulismus|den|tam|0 0 2
@@ -650,6 +1905,8 @@ Zalehlé ucho||den|tam|0 0 1
 Křeč v lýtku||den|tam|0 0 1
 Kýchací záchvat||den|tam|0 0 1
 Odložený budík|snooze,odložení budíku|den|tam|0 0 1
+Ranní ptáče||den|tam|0 0 1
+Noční sova||den|tam|0 0 1
 Nákupní horečka||den|tam|0 0 1
 Impulzivní nákup|impulzní nákup|den|tam|0 0 2
 Faux pas|fo pa,společenské faux pas|den|tam|0 0 2
@@ -661,6 +1918,9 @@ Falešný poplach|planý poplach|den|tam|0 0 1
 Fotobomba|photobomb|den|ta|0 0 2
 Panická koupě|panické nakupování|den|tam|0 0 2
 Ztráty a nálezy||den|tam|0 0 1
+Tichá domácnost||den|tam|0 0 2
+Tahák||pra|ta|0 0 1
+Maturita|maturitní zkouška|pra|ta|0 0 1
 Maturitní ples||pra|ta|0 0 1
 Poslední zvonění||pra|ta|0 0 1
 Studijní index|index|pra|a|0 0 2
@@ -669,8 +1929,6 @@ Studijní kredit|kredit,ECTS kredit|pra|a|0 0 2
 Bakalářka|bakalářská práce|pra|a|0 0 2
 Diplomka|diplomová práce|pra|a|0 0 2
 Státnice|státní závěrečná zkouška|pra|a|0 0 2
-Promoce||pra|a|0 0 2
-Studentská kolej|kolej,vysokoškolská kolej|pra|a|0 0 2
 Menza|studentská menza|pra|a|0 0 2
 Prezenční listina|prezenčka|pra|tam|0 0 2
 Záškoláctví|chození za školu|pra|ta|0 0 1
@@ -680,9 +1938,10 @@ Důtka||pra|ta|0 0 1
 Poznámka v žákovské|školní poznámka|pra|ta|0 0 1
 Plagiát|plagiátorství|pra|tam|0 0 2
 Referát||pra|ta|0 0 1
-Skupinový projekt|týmový projekt|pra|tam|0 0 1
 Brainstorming||pra|tam|0 0 2
 Myšlenková mapa|mind map|pra|tam|0 0 2
+Prokrastinace||pra|ta|0 0 2
+Home office|práce z domova|pra|a|0 0 1
 Work-life balance|rovnováha práce a osobního života|pra|a|0 0 2
 Workoholik|workaholik|pra|a|0 0 2
 Coworking||pra|a|0 0 2
@@ -696,14 +1955,12 @@ Deadline|uzávěrka,termín odevzdání|pra|tam|0 0 1
 Multitasking||pra|tam|0 0 2
 LinkedIn||pra|a|0 0 1
 Zkušební doba||pra|a|0 0 2
-Spolubydlení||pra|a|0 0 1
 Kauce|jistota u nájmu|pra|a|0 0 2
 Refinancování||pra|a|0 0 3
 Trvalý příkaz||pra|a|0 0 2
-Bezkontaktní platba||pra|tam|0 0 1
 QR platba||pra|tam|0 0 1
+Inflace||pra|tam|0 0 2
 Pasivní příjem||pra|a|0 0 2
-Úniková hra|escape room,únikovka|spo|tam|0 0 1
 Pantomima||spo|tam|0 0 1
 Šarády|charades|spo|tam|0 0 1
 Tichá pošta||spo|tam|0 0 1
@@ -711,39 +1968,32 @@ Jenga||spo|tam|0 0 1
 Twister||spo|tam|0 0 1
 Člověče  nezlob se|člověče|spo|tam|0 0 1
 Monopoly|Monopol|spo|tam|0 0 1
-Rubikova kostka|rubikovka|spo|tam|0 0 1
 Sudoku||spo|tam|0 0 1
-Origami||spo|tam|0 0 2
 Pixel art||spo|ta|0 0 2
 Cosplay||spo|ta|0 0 2
 LARP|live action role-playing|spo|ta|0 0 3
-Dračí doupě||spo|tam|0 0 2
 Dungeons & Dragons|D&D,Dungeons and Dragons|spo|ta|0 0 2
 Deskovkový večer|večer deskových her|spo|tam|0 0 1
 Kvíz v hospodě|hospodský kvíz,pub quiz|spo|tam|0 0 1
 Bingo||spo|tam|0 0 1
-Kulečník|billiard|spo|tam|0 0 1
-Minigolf||spo|tam|0 0 1
 Lasergame|laser tag|spo|ta|0 0 1
+Paintball||spo|tam|0 0 2
 Kámen  nůžky  papír||spo|tam|0 0 1
-Kapybara|capybara|pri|ta|0 0 1
 Axolotl||pri|ta|0 0 2
-Lenochod||pri|tam|0 0 1
 Surikata||pri|tam|0 0 1
 Ptakopysk||pri|tam|0 0 2
 Ježura||pri|tam|0 0 2
 Narval||pri|tam|0 0 2
-Mořský koník||pri|tam|0 0 1
 Fenek|fenek berberský|pri|tam|0 0 2
 Vombat||pri|tam|0 0 2
 Panda červená|panda malá|pri|tam|0 0 2
 Mýval|mýval severní|pri|tam|0 0 1
 Lemur||pri|tam|0 0 1
 Kudlanka nábožná|kudlanka|pri|tam|0 0 2
-Světluška|svatojánská muška|pri|tam|0 0 1
 Rosnatka||pri|tam|0 0 2
 Mucholapka podivná|mucholapka Venušina|pri|tam|0 0 2
 Mimikry||pri|tam|0 0 2
+Zimní spánek|hibernace|pri|tam|0 0 1
 Tsunami||pri|tam|0 0 2
 Polární záře|aurora|pri|tam|0 0 1
 Kulový blesk||pri|tam|0 0 3
@@ -766,28 +2016,22 @@ Zvuková bariéra|zvuková hranice|den|tam|0 0 2
 Hologram||den|tam|0 0 2
 DNA|deoxyribonukleová kyselina|den|tam|0 0 2
 Klon||den|tam|0 0 2
-Otisk prstu||den|tam|0 0 1
 Fotosyntéza||den|tam|0 0 2
 Skleníkový efekt||den|tam|0 0 2
-Kompas||den|tam|0 0 1
 Termokamera|termovize,termovizní kamera|den|tam|0 0 2
-Mikroskop||den|tam|0 0 1
 Fosilie|zkamenělina|den|tam|0 0 2
 Poltergeist||den|tam|0 0 2
 Bublinková fólie||jid|tam|0 0 1
 Otvírák na konzervy||jid|tam|0 0 1
-Vývrtka|vrták na korek|jid|tam|0 0 1
 Louskáček||jid|tam|0 0 1
 Kuchyňská minutka|minutka|jid|tam|0 0 1
 Odstředivka na salát|sušička salátu|jid|tam|0 0 2
 Tlakový hrnec|papiňák,Papinův hrnec|jid|tam|0 0 2
-Horkovzdušná fritéza|air fryer|jid|tam|0 0 2
-Robotický vysavač|robovysavač|jid|tam|0 0 1
 Pračka se sušičkou||jid|tam|0 0 2
 Vakuovací pytel|vakuový pytel|jid|tam|0 0 2
 Rolnička||jid|tam|0 0 1
+Sněhová koule|sněžítko|jid|tam|0 0 1
 Lávová lampa||jid|tam|0 0 2
-Diskokoule|zrcadlová koule|jid|tam|0 0 1
 Přesýpací hodiny||jid|tam|0 0 1
 Kaleidoskop||jid|tam|0 0 2
 Samolepicí bloček|Post-it,lepíky|jid|tam|0 0 1
@@ -795,7 +2039,6 @@ Suchý zip|velcro|jid|tam|0 0 1
 Samonavíjecí vodítko|flexi vodítko,navíjecí vodítko|jid|tam|0 0 2
 Cestovní polštářek|polštářek za krk|jid|tam|0 0 1
 Antistresový míček|stress ball|jid|tam|0 0 1
-Fidget spinner||jid|ta|0 0 2
 Pop it||jid|ta|0 0 1
 Kalíšek na vajíčko|stojánek na vejce|jid|tam|0 0 1
 `;
@@ -805,7 +2048,7 @@ const ICON={draw:'✏️',mime:'🎭',expl:'💬'};
 const RULES={draw:'Kresli. Nemluv, nepiš písmena ani čísla.',mime:'Předváděj. Bez slov, bez zvuků, na předměty neukazuj.',expl:'Vysvětluj. Neříkej to slovo ani jeho části.'};
 const DIFF={1:'Lehká',2:'Střední',3:'Těžká'};
 const DB=RAW.trim().split('\n').map((l,i)=>{const [t,alt,th,ag,df,grp]=l.split('|');const d=df.split(' ').map(Number),diff={};DKEYS.forEach((k,j)=>{if(d[j])diff[k]=d[j]});
- return {id:'u'+String(i+1).padStart(4,'0'),term:t,alt:alt?alt.split(','):[],themes:th.split(','),ages:ag,diff,group:grp||null,rev:REVIZE,status:'redakčně odhadnuto'}});
+ return {id:'p'+t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'_'),term:t,alt:alt?alt.split(','):[],themes:th.split(','),ages:ag,diff,group:grp||null,rev:REVIZE,status:'redakčně odhadnuto'}});
 const byId=id=>DB.find(e=>e.id===id);
 
 // ======================= Úložiště =======================
@@ -815,7 +2058,7 @@ const FUNNY=[['Párky','🌭'],['Okurky','🥒'],['Preclíky','🥨'],['Brambory
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S=LS.get('ukaz2_settings',null)||{players:[],nTeams:2,teams:[],ageMin:20,ageMax:45,length:'stredni',themes:null,discs:[...DKEYS],sound:true};
-let G=LS.get('ukaz2_game',null);
+let G=LS.get('ukaz2_game',null);if(G&&(G.used||[]).some(id=>/^u\d/.test(id)))G=null;
 let view='home',step=0,sel=null,sheet=null;
 const save=()=>LS.set('ukaz2_game',G);
 const saveS=()=>LS.set('ukaz2_settings',S);
@@ -823,11 +2066,12 @@ const saveS=()=>LS.set('ukaz2_settings',S);
 // ======================= Věk → obsah =======================
 function ageNeed(min,max){ // které věkové značky musí pojem mít
  if(max<=11)return ['d'];
+ if(min>=20&&max<=30)return ['y'];
  if(min>=18)return ['a'];
  if(min>=12&&max<=17)return ['t'];
  return min<12?['m','d']:['m'];
 }
-function ageLabel(min,max){const n=ageNeed(min,max).join('');return {d:'Dětská skupina',a:'Dospělí',t:'Teenageři',md:'Rodina s dětmi',m:'Smíšené generace'}[n]}
+function ageLabel(min,max){const n=ageNeed(min,max).join('');return {d:'Dětská skupina',y:'Dospělí 20–30',a:'Dospělí',t:'Teenageři',md:'Rodina s dětmi',m:'Smíšené generace'}[n]}
 function autoThemes(min){const t=Object.keys(THEMES).filter(k=>k!=='abs'&&k!=='dosp');return t}
 function themesOf(st){return st.themes||autoThemes(st.ageMin)}
 function fits(e,st,disc,diff){
@@ -838,7 +2082,7 @@ function fits(e,st,disc,diff){
  return true;
 }
 function cands(disc,diff,ex){
- const used=new Set(G.used),gr=new Set(G.usedGroups),hist=new Set(G.allowRepeat?[]:LS.get('ukaz_hist',[]));
+ const used=new Set(G.used),gr=new Set(G.usedGroups.slice(-6)),hist=new Set(G.allowRepeat?[]:LS.get('ukaz_hist2',[]));
  return DB.filter(e=>e.id!==ex&&fits(e,G.st,disc,diff)&&(G.allowRepeat||(!used.has(e.id)&&!(e.group&&gr.has(e.group))&&!hist.has(e.id))));
 }
 const pick=a=>a.length?a[Math.random()*a.length|0].id:null;
@@ -868,7 +2112,7 @@ function pos(ti){return G.turns.reduce((a,t)=>a+(t.team===ti&&t.ok?t.diff:0),0)}
 function startTurn(){const t=G.teams[G.ti];G.cur={disc:nextDisc(t.players[t.pi],G.st.discs),player:t.pi,diff:null,id:null,swapped:false};G.phase='announce';
  if(![1,2,3].some(d=>cands(G.cur.disc,d).length))G.phase='exhausted';save();render()}
 function chooseDiff(d){const id=pick(cands(G.cur.disc,d));if(!id)return;G.cur.diff=d;G.cur.id=id;G.phase='reveal';sfx('reveal');save();render()}
-function useTask(id){const e=byId(id);G.used.push(id);if(e.group)G.usedGroups.push(e.group);const h=LS.get('ukaz_hist',[]);if(!h.includes(id)){h.push(id);LS.set('ukaz_hist',h)}}
+function useTask(id){const e=byId(id);G.used.push(id);if(e.group)G.usedGroups.push(e.group);const h=LS.get('ukaz_hist2',[]);if(!h.includes(id)){h.push(id);LS.set('ukaz_hist2',h)}}
 function swap(){const c=G.cur;if(c.swapped){finish(false);return}const id=pick(cands(c.disc,c.diff,c.id));if(!id){alert('Jiný pojem téhle obtížnosti už není.');return}useTask(c.id);c.id=id;c.swapped=true;save();render()}
 function go(){const c=G.cur;c.endAt=Date.now()+G.st.time*1000;c.expired=false;c.paused=null;c.covered=c.disc==='mime';G.phase='play';sfx('start');strokes=[];tool='pen';save();render()}
 function finish(ok){sfx(ok?'ok':'wrong');const c=G.cur,from=pos(G.ti);useTask(c.id);G.turns.push({team:G.ti,player:c.player,disc:c.disc,diff:c.diff,id:c.id,ok});
@@ -1015,7 +2259,7 @@ function setupHTML(){
   <h3>Témata ${S.themes?`<button class="chip" style="padding:4px 10px;margin-left:6px" onclick="S.themes=null;saveS();render()">automaticky</button>`:'<span style="text-transform:none;letter-spacing:0">(vybráno automaticky)</span>'}</h3>
   <div class="chips">${Object.entries(THEMES).filter(([k])=>k!=='dosp'||lo>=18).map(([k,v])=>`<button class="chip ${th.includes(k)?'on':''}" onclick="togTheme('${k}')">${v}</button>`).join('')}</div>
   <h3>Zvuk</h3><div class="seg"><button class="${S.sound?'on':''}" onclick="S.sound=true;saveS();render()">🔊 Zapnutý</button><button class="${S.sound?'':'on'}" onclick="S.sound=false;saveS();render()">🔇 Vypnutý</button></div>
-  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="if(confirm('Vymazat historii použitých pojmů?')){LS.set('ukaz_hist',[]);render()}">Vymazat historii pojmů (${LS.get('ukaz_hist',[]).length})</button>
+  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="if(confirm('Vymazat historii použitých pojmů?')){LS.set('ukaz_hist2',[]);render()}">Vymazat historii pojmů (${LS.get('ukaz_hist2',[]).length})</button>
  </details>
  <div class="bar"><button class="btn p" style="width:100%" onclick="newGame();view='game';render()">🎲 Hrajeme!</button></div>`;
 }
