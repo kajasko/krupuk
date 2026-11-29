@@ -191,12 +191,20 @@ input[type=text]{-webkit-user-select:text;user-select:text}
 .rules2{max-width:400px;font-weight:700;font-size:14px;opacity:.8}.rules2 summary{color:#1d2340;padding:6px}
 .btn2{flex-direction:column;gap:0;min-height:78px;min-width:0}.btn2 .op{font-size:14px}
 .chip{display:inline-flex;align-items:center}.chip.hw{gap:6px;background:var(--bg2)}.chip.hw small{font-size:12px;font-weight:800;opacity:.55}
-.vwrap{margin-top:14px}.vbar{position:relative;height:70px;border-radius:22px;background:linear-gradient(90deg,#63dcd2,#fffaf2 50%,#ff8a6b);box-shadow:inset 0 0 0 3px #1d2340;overflow:visible}
-.vz{position:absolute;top:3px;bottom:3px}.vm{position:absolute;top:-12px;bottom:-12px;width:6px;margin-left:-3px;border-radius:3px;background:#1d2340;pointer-events:none;transition:left .05s}
-.vm span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:900;font-size:14px;background:#1d2340;color:#fff;border-radius:10px;padding:3px 8px;margin-bottom:4px}.vm span:empty{display:none}
-.vm.g{background:#ff6b57}.vm.g span{background:#ff6b57;top:100%;bottom:auto;margin:4px 0 0}
-.vends{display:flex;justify-content:space-between;gap:12px;margin-top:10px;font-size:13px;font-weight:700;color:#6d7088}.vends b{font-size:16px;color:#1d2340}.vends span{max-width:48%}
-.vrange{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;touch-action:none}
+.vwrap{margin-top:18px}.vwrap.tagged{margin-top:46px}
+.vbar{position:relative;height:76px;border-radius:24px;box-shadow:0 0 0 3px #1d2340,0 6px 0 3px rgba(29,35,64,.12);background:#fffaf2}
+.vgrad{position:absolute;inset:0;border-radius:24px;background:linear-gradient(90deg,#63dcd2,#fffaf2 50%,#ff8a6b)}
+.vz{position:absolute;top:0;bottom:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:7px;font-weight:900;font-size:14px;color:#1d2340}
+.vz.p1{background:rgba(29,35,64,.10)}.vz.p2{background:rgba(29,35,64,.2)}.vz.p3{background:rgba(29,35,64,.34)}.vz.p4{background:rgba(29,35,64,.62);color:#fff}
+.vm{position:absolute;top:-10px;bottom:30px;width:6px;margin-left:-3px;border-radius:3px;background:#1d2340;pointer-events:none;z-index:2}
+.vm span{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:900;font-size:15px;background:#1d2340;color:#fff;border-radius:10px;padding:4px 9px;margin-bottom:6px}
+.vthumb{position:absolute;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:#ff6b57;border:4px solid #fff;box-shadow:0 4px 12px rgba(29,35,64,.35);display:grid;place-items:center;pointer-events:none;z-index:3;transition:left .06s}
+.vthumb b{color:#fff;font-weight:950;font-size:18px}.vthumb.sm{width:36px;height:36px;margin:-18px 0 0 -18px;top:34%;border-width:3px}.vthumb.sm b{font-size:13px}
+.vticks{position:relative;height:22px;margin-top:6px}.vticks i{position:absolute;top:0;width:2px;height:7px;margin-left:-1px;background:rgba(29,35,64,.3)}.vticks em{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:800;color:#8a8ca0}
+.vends{display:flex;justify-content:space-between;gap:12px;margin-top:4px}.vends span{max-width:48%;display:flex;gap:7px;align-items:flex-start;line-height:1.2}.vends b{font-size:16px;font-weight:900;color:#1d2340}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:3px;box-shadow:0 0 0 2px #1d2340}
+.vleg{text-align:center;margin-top:8px;font-weight:700}
+.vrange{position:absolute;inset:-14px 0;width:100%;height:calc(100% + 28px);opacity:0;margin:0;cursor:pointer;touch-action:none;z-index:4}
 </style>
 </head>
 <body>
@@ -3209,17 +3217,23 @@ function vTickStart(){stopV();if(!V.cur||!V.cur.endAt)return;let last=-1;
   if(s!==last){last=s;V.cur.rem=l;vsave();if(s<=5&&s>0)sfx('tick')}
   if(l<=0){stopV();sfx('end');vRecord(V.phase==='secret'?'hint':'guess')}},250)}
 function vSetGuess(v){const c=V.cur;c.guess=Math.max(0,Math.min(100,Math.round(+v)));c.moved=true;vsave();
- const n=document.getElementById('vnum');if(n)n.textContent=c.guess;const r=document.getElementById('vrng');if(r&&+r.value!==c.guess)r.value=c.guess;const ml=document.getElementById('vml');if(ml)ml.textContent='odhad';const m=document.getElementById('vgm');if(m)m.style.left=c.guess+'%'}
+ const n=document.getElementById('vnum');if(n)n.textContent=c.guess;const r=document.getElementById('vrng');if(r&&+r.value!==c.guess)r.value=c.guess;const ml=document.getElementById('vml');if(ml)ml.textContent='odhad';const m=document.getElementById('vgm');if(m)m.style.left=((c.guess+.5)/101*100)+'%';const gn=document.getElementById('vgn');if(gn)gn.textContent=c.guess}
 // obnova po restartu: tajnou hodnotu znovu neukazujeme bez potvrzení napovídajícího
 if(V&&V.phase==='secret'){V.phase='who';if(V.cur&&V.cur.endAt){V.cur.rem=Math.max(10,(V.cur.endAt-Date.now())/1000);V.cur.endAt=null}}
 if(V&&V.phase==='guess'&&V.cur){V.cur.rem=Math.max(10,V.cur.rem||VSEC);V.cur.endAt=null;V.phase='handoff'}
 // ---------- vykreslení ----------
-function vBar(c,{target=null,guess=null,zones=false,input=false}={}){
- const z=zones&&target!=null?[[20,'rgba(29,35,64,.10)'],[15,'rgba(29,35,64,.16)'],[10,'rgba(29,35,64,.24)'],[5,'rgba(29,35,64,.38)']].map(([w,col])=>{const a=Math.max(0,target-w),b=Math.min(100,target+w);return `<div class="vz" style="left:${a}%;width:${b-a}%;background:${col}"></div>`}).join(''):'';
- const mk=(v,cls,lbl)=>`<div class="vm ${cls}" ${cls==='g'&&input?'id="vgm"':''} style="left:${v}%"><span>${lbl}</span></div>`;
- return `<div class="vwrap"><div class="vbar">${z}${target!=null?mk(target,'t','🎯 '+target):''}${guess!=null?mk(guess,'g',input?'':'odhad '+guess):''}
+function vBar(c,{target=null,guess=null,zones=false,input=false,tag=false}={}){
+ const seg=[[-20,-15,1],[-15,-10,2],[-10,-5,3],[-5,6,4],[6,11,3],[11,16,2],[16,21,1]];
+ const z=zones&&target!=null?seg.map(([a,b,p])=>{const l=Math.max(0,target+a),r=Math.min(101,target+b);if(r<=l)return '';const w=(r-l)/101*100;return `<div class="vz p${p}" style="left:${l/101*100}%;width:${w}%">${w>=3.2?p:''}</div>`}).join(''):'';
+ const pos=v=>`calc(${(v+.5)/101*100}%)`;
+ const tm=target!=null?`<div class="vm t" style="left:${pos(target)}">${tag?`<span>🎯 ${target}</span>`:''}</div>`:'';
+ const gm=guess!=null?`<div class="vthumb ${input?'':'sm'}" ${input?'id="vgm"':''} style="left:${pos(guess)}"><b ${input?'id="vgn"':''}>${guess}</b></div>`:'';
+ const ticks=[0,25,50,75,100].map(v=>`<i style="left:${pos(v)}"><em>${v}</em></i>`).join('');
+ return `<div class="vwrap ${tag?'tagged':''}"><div class="vbar"><div class="vgrad"></div>${z}${tm}${gm}
  ${input?`<input id="vrng" class="vrange" type="range" min="0" max="100" step="1" value="${V.cur.guess}" oninput="vSetGuess(this.value)">`:''}</div>
- <div class="vends"><span>◀ 0<br><b>${esc(c.leva_hodnota)}</b></span><span style="text-align:right">100 ▶<br><b>${esc(c.prava_hodnota)}</b></span></div></div>`}
+ <div class="vticks">${ticks}</div>
+ <div class="vends"><span><i class="dot" style="background:#63dcd2"></i><b>${esc(c.leva_hodnota)}</b></span><span style="text-align:right"><b>${esc(c.prava_hodnota)}</b><i class="dot" style="background:#ff8a6b"></i></span></div>
+ ${zones?'<div class="vleg small mut">Čísla v pásmech = body za odhad</div>':''}</div>`}
 function vHdr(){const fin=V.total!==Infinity;const sc=V.st.mode==='free'?'':V.st.mode==='duel'?`<div class="row" style="gap:6px">${vPairScores().map((s,i)=>`<div class="spill" style="background:${VPC[i]};${V.cur&&V.cur.pair===i&&V.phase!=='over'?'border-color:#1d2340':''}">${i+1}: ${s}</div>`).join('')}</div>`:`<div class="spill" style="background:#fffaf2">⭐ ${vScore()}</div>`;
  return `<div class="top"><button class="iconbtn lt" onclick="if(confirm('Odejít do menu? Hra se uloží.')){stopV();view='home';render()}">←</button><div class="grow"><div style="font-weight:900;font-size:19px;line-height:1.1">Na stejné vlně</div><div style="font-weight:800;opacity:.6">${VMODE[V.st.mode]} · tah ${Math.max(1,Math.min(vDone()+(['over','result','tie'].includes(V.phase)?0:1),fin?V.total:1e9))}${fin?' z '+V.total:''}</div></div>${sc}</div>`}
 const VPC=['#63dcd2','#ffd04d','#ff8a6b','#b3a6ff'];
@@ -3257,7 +3271,7 @@ function vlnaHTML(){const hdr=vHdr(),c=V.cur,card=c&&c.id?vById(c.id):null,ph=V.
   return `<div class="full on-col" style="background:${col}"><div class="in">${hdr}
   <div class="card" style="text-align:center;background:rgba(255,255,255,.8)"><div style="font-size:21px;font-weight:900">${esc(cd.otazka)}</div></div>
   <div style="text-align:center;margin:16px 0 6px" class="pop"><div style="font-size:30px;font-weight:950">${msg}</div>${free?'':`<div style="font-size:60px;font-weight:950;line-height:1.1">+${t.pts}</div>`}</div>
-  ${vBar(cd,{target:t.target,guess:t.guess,zones:true})}
+  ${vBar(cd,{target:t.target,guess:t.guess,zones:true,tag:true})}
   <div class="card list" style="margin-top:14px;background:rgba(255,255,255,.8)">
    <div class="it"><span class="grow">Tajná hodnota</span><b>${t.target}</b></div>
    <div class="it"><span class="grow">Odhad</span><b>${t.guess==null?'–':t.guess}</b></div>
