@@ -250,6 +250,14 @@ img,svg,canvas{max-width:100%}
 .names .name,.chip{max-width:100%;overflow-wrap:anywhere}
 .seg{min-width:0;max-width:100%}.seg button{min-width:0;white-space:normal;line-height:1.15;padding-left:3px;padding-right:3px}
 @media (max-width:360px){.seg button{font-size:15px}}
+.dlg{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:16px 16px calc(env(safe-area-inset-bottom) + 16px);background:rgba(29,35,64,.45);animation:dlgfade .18s ease-out}
+.dlgbox{width:100%;max-width:460px;background:#fffaf2;border-radius:28px;padding:24px 20px 20px;text-align:center;box-shadow:0 18px 50px rgba(29,35,64,.3);animation:dlgup .24s cubic-bezier(.2,.9,.3,1.2)}
+.dlgicon{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:32px;margin:-56px auto 10px;box-shadow:0 0 0 6px #fffaf2}
+.dlgt{font-size:23px;font-weight:950;color:#1d2340;line-height:1.2}.dlgx{margin-top:8px;font-weight:700;color:#6d7088;font-size:16px;line-height:1.4}
+.dlgb{display:flex;gap:10px;margin-top:20px}.dlgb .btn{flex:1;min-width:0}.btn.dng{background:#ff6b57;color:#fff;box-shadow:0 6px 0 rgba(255,107,87,.25)}
+.dlg.out{animation:dlgfade .18s ease-in reverse forwards}.dlg.out .dlgbox{animation:dlgup .18s ease-in reverse forwards}
+@keyframes dlgfade{from{opacity:0}to{opacity:1}}@keyframes dlgup{from{transform:translateY(40px) scale(.96);opacity:0}to{transform:none;opacity:1}}
+@media (min-width:600px){.dlg{align-items:center}}
 </style>
 </head>
 <body>
@@ -2172,16 +2180,16 @@ function startTurn(){const t=G.teams[G.ti];G.cur={disc:nextDisc(t.players[t.pi],
  if(![1,2,3].some(d=>cands(G.cur.disc,d).length))G.phase='exhausted';save();render()}
 function chooseDiff(d){const id=pick(cands(G.cur.disc,d));if(!id)return;G.cur.diff=d;G.cur.id=id;G.phase='reveal';sfx('reveal');save();render()}
 function useTask(id){const e=byId(id);G.used.push(id);if(e.group)G.usedGroups.push(e.group);const h=LS.get('ukaz_hist2',[]);if(!h.includes(id)){h.push(id);LS.set('ukaz_hist2',h)}}
-function swap(){const c=G.cur;if(c.swapped){finish(false);return}const id=pick(cands(c.disc,c.diff,c.id));if(!id){alert('Jiný pojem téhle obtížnosti už není.');return}useTask(c.id);c.id=id;c.swapped=true;save();render()}
+function swap(){const c=G.cur;if(c.swapped){finish(false);return}const id=pick(cands(c.disc,c.diff,c.id));if(!id){uiAlert({icon:'🗂️',title:'Další pojem už není',text:'S touhle obtížností jste vyčerpali všechny vhodné pojmy.'});return}useTask(c.id);c.id=id;c.swapped=true;save();render()}
 function go(){const c=G.cur;c.endAt=Date.now()+G.st.time*1000;c.expired=false;c.paused=null;c.covered=c.disc==='mime';G.phase='play';sfx('start');strokes=[];tool='pen';save();render()}
 function finish(ok){sfx(ok?'ok':'wrong');const c=G.cur,from=pos(G.ti);useTask(c.id);G.turns.push({team:G.ti,player:c.player,disc:c.disc,diff:c.diff,id:c.id,ok});
  G.move={ti:G.ti,from,to:pos(G.ti),animate:true};G.phase='move';stopTick();save();render()}
 function nextTurn(){const t=G.teams[G.ti];t.pi=(t.pi+1)%t.players.length;
  if(G.ti===G.teams.length-1&&G.teams.some((_,i)=>pos(i)>=G.track)){G.phase='over';sfx('win');save();render();return}
  G.ti=(G.ti+1)%G.teams.length;startTurn()}
-function correct(i){const t=G.turns[i];if(!confirm(`„${byId(t.id).term}“ – změnit na ${t.ok?'NEUHODNUTO':'UHODNUTO'}?`))return;t.ok=!t.ok;t.corrected=true;
+function correct(i){const t=G.turns[i];uiConfirm({icon:'✏️',tint:'#ffd04d',title:`Změnit na ${t.ok?'neuhodnuto':'uhodnuto'}?`,text:`„${byId(t.id).term}“ – figurka se podle toho posune.`,yes:'Změnit'},()=>{t.ok=!t.ok;t.corrected=true;
  if(G.phase==='move'&&i===G.turns.length-1){G.move.to=pos(G.ti);G.move.animate=true}
- if(G.phase==='over'&&!G.teams.some((_,k)=>pos(k)>=G.track))G.phase='move';save();render()}
+ if(G.phase==='over'&&!G.teams.some((_,k)=>pos(k)>=G.track))G.phase='move';save();render()})}
 
 // ======================= Časomíra =======================
 let tick=null,actx=null;const R=88,CIRC=2*Math.PI*R;
@@ -2311,7 +2319,7 @@ function setupHTML(){
   <h3>Témata ${S.themes?`<button class="chip" style="padding:4px 10px;margin-left:6px" onclick="S.themes=null;saveS();render()">automaticky</button>`:'<span style="text-transform:none;letter-spacing:0">(vybráno automaticky)</span>'}</h3>
   <div class="chips">${Object.entries(THEMES).filter(([k])=>k!=='dosp'||lo>=18).map(([k,v])=>`<button class="chip ${th.includes(k)?'on':''}" onclick="togTheme('${k}')">${v}</button>`).join('')}</div>
   <h3>Zvuk</h3><div class="seg"><button class="${S.sound?'on':''}" onclick="S.sound=true;saveS();render()">🔊 Zapnutý</button><button class="${S.sound?'':'on'}" onclick="S.sound=false;saveS();render()">🔇 Vypnutý</button></div>
-  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="if(confirm('Vymazat historii použitých pojmů?')){LS.set('ukaz_hist2',[]);render()}">Vymazat historii pojmů (${LS.get('ukaz_hist2',[]).length})</button>
+  <button class="btn ghost" style="width:100%;margin-top:10px" onclick="uiConfirm(askClear('pojmů'),()=>{LS.set('ukaz_hist2',[]);render()})">Vymazat historii pojmů (${LS.get('ukaz_hist2',[]).length})</button>
  </details>
  <div class="bar"><button class="btn p" style="width:100%" onclick="newGame();view='game';render()">🎲 Hrajeme!</button></div>`;
 }
@@ -2366,7 +2374,7 @@ function gameHTML(){
   <div class="board" id="boardsvg">${boardSVG(G.move.animate?{ti:G.move.ti,at:G.move.from}:null)}</div>
   <div class="bar stack"><button class="btn p" onclick="nextTurn()">Další tah →</button><button class="btn ghost" style="color:#1d2340;opacity:.6" onclick="correct(${G.turns.length-1})">Spletli jsme se – opravit</button></div></div></div>`}
  if(G.phase==='exhausted')return `<div class="full"><div class="in"><div class="hero"><div style="font-size:80px">📭</div><h1>Došly pojmy</h1><p class="mut">Pro ${DISC[c.disc].toLowerCase()} v tomhle nastavení už nic nového není.</p></div>
-  <div class="bar stack"><button class="btn p" onclick="G.st.themes=Object.keys(THEMES).filter(k=>k!=='dosp');startTurn()">Přidat všechna témata</button><button class="btn" onclick="if(confirm('Povolit opakování už použitých pojmů?')){G.allowRepeat=true;startTurn()}">Povolit opakování</button></div></div></div>`;
+  <div class="bar stack"><button class="btn p" onclick="G.st.themes=Object.keys(THEMES).filter(k=>k!=='dosp');startTurn()">Přidat všechna témata</button><button class="btn" onclick="uiConfirm({icon:'🔁',tint:'#63dcd2',title:'Povolit opakování?',text:'Pojmy z dřívějších her se můžou objevit znovu.',yes:'Povolit'},()=>{G.allowRepeat=true;startTurn()})">Povolit opakování</button></div></div></div>`;
  if(G.phase==='over'){const st=G.teams.map((t,i)=>({t,p:pos(i)})).sort((a,b)=>b.p-a.p),win=st.filter(x=>x.p===st[0].p);
   const ord=[st[1],st[0],st[2]],H=[110,150,80],C=['#6c5ce7','#ffd04d','#ff6b57'];
   return `<div class="full teal on-col"><div class="in"><div class="hero" style="gap:8px"><h1 style="font-size:34px">Výsledek hry</h1><div style="font-weight:800;opacity:.7">${win.length>1?'Remíza! Vítězí':'Vítězí'} ${win.map(w=>esc(w.t.name)).join(' & ')}</div>
@@ -3096,13 +3104,13 @@ function mvzSetupHTML(){
   <h3>Zvuk a vibrace</h3><div class="row">${seg([true,false],'sound',v=>v?'🔊 Zvuk':'🔇')}${seg([true,false],'vibrate',v=>v?'📳 Vibrace':'Bez vibrací')}</div>
   <h3>Vlastní slova – pro muže (ženské pojmy)</h3><textarea class="ta" placeholder="Jedno slovo na řádek" oninput="MS.custom.f=this.value;mssave()">${esc(MS.custom.f)}</textarea>
   <h3>Vlastní slova – pro ženy (mužské pojmy)</h3><textarea class="ta" placeholder="Jedno slovo na řádek" oninput="MS.custom.m=this.value;mssave()">${esc(MS.custom.m)}</textarea>
-  <button class="btn ghost" style="width:100%;margin-top:8px" onclick="if(confirm('Vymazat historii použitých slov?')){LS.set('ukaz_mvz_hist_f',[]);LS.set('ukaz_mvz_hist_m',[]);render()}">Vymazat historii použitých slov</button>
+  <button class="btn ghost" style="width:100%;margin-top:8px" onclick="uiConfirm(askClear('slov'),()=>{LS.set('ukaz_mvz_hist_f',[]);LS.set('ukaz_mvz_hist_m',[]);render()})">Vymazat historii použitých slov</button>
  </details>
  ${games.length?`<details><summary>🏆 Předchozí hry (${games.length})</summary><div class="card list">${games.map(g=>`<div class="it"><span class="small mut" style="width:80px">${new Date(g.at).toLocaleDateString('cs-CZ')}</span><b class="grow">${MT[g.winner].n}</b><b>${g.score[0]} : ${g.score[1]}</b></div>`).join('')}</div></details>`:''}
  <div class="bar"><button class="btn p" style="width:100%" ${ok?'':'disabled'} onclick="mvzNew()">🎲 Hrajeme!</button></div>`}
 function mAdd(key,inp){const v=inp.value.trim();if(v&&!MS[key].includes(v)){MS[key].push(v);mssave()}render();const f=document.querySelectorAll('.team input')[key==='men'?0:1];if(f)f.focus()}
 function mScoreBar(){const t=M.phase==='over'?-1:M.pending?M.pending.team:mTeamNow();return `<div class="row" style="gap:6px">${MT.map((x,i)=>`<div class="spill" style="background:${x.c};${t===i?'border-color:#1d2340':''}">${x.n[0]} ${mScore(i)}</div>`).join('')}</div>`}
-function mHdr(){return `<div class="top"><button class="iconbtn lt" onclick="if(confirm('Odejít do menu? Hra se uloží.')){view='home';render()}">←</button><div class="grow"><div style="font-weight:900;font-size:19px;line-height:1.1">Muži vs. ženy</div><div style="font-weight:800;opacity:.6">${M.tiebreak?'Rozstřel · ':''}Kolo ${mRound()}${M.st.endBy==='rounds'?' z '+M.st.rounds:' · do '+M.st.target+' b.'}</div></div>${mScoreBar()}</div>`}
+function mHdr(){return `<div class="top"><button class="iconbtn lt" onclick="uiConfirm(ASK_EXIT,()=>{view='home';render()})">←</button><div class="grow"><div style="font-weight:900;font-size:19px;line-height:1.1">Muži vs. ženy</div><div style="font-weight:800;opacity:.6">${M.tiebreak?'Rozstřel · ':''}Kolo ${mRound()}${M.st.endBy==='rounds'?' z '+M.st.rounds:' · do '+M.st.target+' b.'}</div></div>${mScoreBar()}</div>`}
 const mWordCard=(w,sz)=>`<div class="termcard" style="padding:38px 20px"><div class="tt" id="mword" style="font-size:clamp(32px,9vw,${sz||52}px)">${esc(w)}</div></div>`;
 function mvzHTML(){
  if(view==='mvzstats')return mStatsHTML();
@@ -3236,8 +3244,8 @@ function vNewTurn(){const k=vDone(),R=vRoles(k);const c=vDraw();
  V.phase=c?'who':'empty';vsave()}
 function vRedraw(){const c=vDraw();if(!c){V.phase='empty';vsave();render();return false}V.cur.id=c.id;V.cur.target=vTarget();return true}
 function vSwap(){if(V.phase!=='secret'||V.cur.swapped)return;if(vRedraw()){V.cur.swapped=true;sfx('reveal');vsave();render()}}
-function vRefuse(){if(!['secret','handoff','guess'].includes(V.phase))return;if(!confirm('Odmítnout tuto otázku? Tah se bez penalizace nahradí novou stupnicí.'))return;
- stopV();if(vRedraw()){V.cur.guess=50;V.cur.moved=false;V.cur.endAt=null;V.cur.rem=null;V.phase='who';vsave();render()}}
+function vRefuse(){if(!['secret','handoff','guess'].includes(V.phase))return;uiConfirm({icon:'🙅',tint:'#ffd3c6',title:'Odmítnout stupnici?',text:'Bez penalizace – dostanete novou stupnici a novou tajnou hodnotu.',yes:'Odmítnout',no:'Nechat'},()=>{
+ stopV();if(vRedraw()){V.cur.guess=50;V.cur.moved=false;V.cur.endAt=null;V.cur.rem=null;V.phase='who';vsave();render()}})}
 const VSEC=30;
 function vStartTimer(){const c=V.cur;if(!V.st.timer)return;c.endAt=Date.now()+(c.rem!=null?c.rem:VSEC)*1000;c.rem=null}
 function vLeft(){const c=V.cur;return c&&c.endAt?Math.max(0,(c.endAt-Date.now())/1000):null}
@@ -3283,7 +3291,7 @@ function vBar(c,{target=null,guess=null,zones=false,input=false,tag=false}={}){
  <div class="vends"><span><i class="dot" style="background:#63dcd2"></i><b>${esc(c.leva_hodnota)}</b></span><span style="text-align:right"><b>${esc(c.prava_hodnota)}</b><i class="dot" style="background:#ff8a6b"></i></span></div>
  ${zones?'<div class="vleg small mut">Čísla v pásmech = body za odhad</div>':''}</div>`}
 function vHdr(){const fin=V.total!==Infinity;const sc=V.st.mode==='free'?'':V.st.mode==='duel'?`<div class="row" style="gap:6px">${vPairScores().map((s,i)=>`<div class="spill" style="background:${VPC[i]};${V.cur&&V.cur.pair===i&&V.phase!=='over'?'border-color:#1d2340':''}">${i+1}: ${s}</div>`).join('')}</div>`:`<div class="spill" style="background:#fffaf2">⭐ ${vScore()}</div>`;
- return `<div class="top"><button class="iconbtn lt" onclick="if(confirm('Odejít do menu? Hra se uloží.')){stopV();view='home';render()}">←</button><div class="grow"><div style="font-weight:900;font-size:19px;line-height:1.1">Na stejné vlně</div><div style="font-weight:800;opacity:.6">${VMODE[V.st.mode]} · tah ${Math.max(1,Math.min(vDone()+(['over','result','tie'].includes(V.phase)?0:1),fin?V.total:1e9))}${fin?' z '+V.total:''}</div></div>${sc}</div>`}
+ return `<div class="top"><button class="iconbtn lt" onclick="uiConfirm(ASK_EXIT,()=>{stopV();view='home';render()})">←</button><div class="grow"><div style="font-weight:900;font-size:19px;line-height:1.1">Na stejné vlně</div><div style="font-weight:800;opacity:.6">${VMODE[V.st.mode]} · tah ${Math.max(1,Math.min(vDone()+(['over','result','tie'].includes(V.phase)?0:1),fin?V.total:1e9))}${fin?' z '+V.total:''}</div></div>${sc}</div>`}
 const VPC=['#63dcd2','#ffd04d','#ff8a6b','#b3a6ff'];
 const vWave=(sz,col)=>`<svg width="${sz}" height="${sz*.6}" viewBox="0 0 100 60" fill="none" stroke="${col||'#1d2340'}" stroke-width="7" stroke-linecap="round"><path d="M6 34q11-22 22 0t22 0 22 0 22 0"/><path d="M6 50q11-14 22 0t22 0 22 0 22 0" opacity=".35"/></svg>`;
 function vGuessersTxt(c){return V.st.mode==='duel'?esc(c.guessers[0]):c.guessers.length===1?esc(c.guessers[0]):'ostatní ('+c.guessers.map(esc).join(', ')+')'}
@@ -3374,7 +3382,7 @@ function vlnaSetupHTML(){const n=VS.players.length;
   <h3>Časový limit (30 s na nápovědu i odhad)</h3>${seg([false,true],'timer',v=>v?'⏱ Zapnutý':'Vypnutý')}
   <h3>Obsah 18+</h3>${minor?'<p class="mut small">Nedostupné – ve skupině jsou nezletilí.</p>':seg([false,true],'adult',v=>v?'🌶 Zapnutý':'Vypnutý')}
   <h3>Témata</h3><div class="chips">${VT.filter(t=>t!=='Pikantní 18+'||vAdultOn(VS)).map(t=>`<button class="chip ${vThemes(VS).includes(t)?'on':''}" onclick="vTogTheme(VS,'${t}');vssave();render()">${t}</button>`).join('')}</div>
-  <button class="btn ghost" style="width:100%;margin-top:8px" onclick="if(confirm('Vymazat historii použitých stupnic?')){LS.set('ukaz_vlna_hist',[]);render()}">Vymazat historii stupnic</button>
+  <button class="btn ghost" style="width:100%;margin-top:8px" onclick="uiConfirm(askClear('stupnic'),()=>{LS.set('ukaz_vlna_hist',[]);render()})">Vymazat historii stupnic</button>
  </details>
  <p class="mut small" style="text-align:center;margin-top:10px">${pool} vhodných stupnic${tot!==Infinity&&pool<tot?' – méně než tahů, uvolni filtry':''}</p>
  ${why?`<div class="note" style="margin-top:6px">${why}</div>`:''}
@@ -3453,7 +3461,7 @@ function zSetCard(c){const cur=Z.cur;cur.id=c?c.id:null;cur.type=c?c.typ:cur.typ
 function zNewTurn(){const k=Z.turns.length,R=zRoles(k),typ=zTypeFor(k,R.unit);Z.cur={k,A:R.A,B:R.B,unit:R.unit,pair:R.pair,type:typ};
  const c=zPickCard(typ);zSetCard(c);Z.phase=c?'whoA':'empty';zsave()}
 function zReplace(){const cur=Z.cur;const c=zPickCard(cur.type,cur.depth||Z.st.depth,cur.depth);if(!c){Z.phase='empty';zsave();render();return}zSetCard(c);Z.phase='whoA';zsave();render()}
-function zSkip(){if(!['whoA','answerA','handoff','guessB'].includes(Z.phase))return;if(!confirm('Přeskočit otázku? Bez penalizace, dostanete náhradní stejného typu.'))return;stopZ();zReplace()}
+function zSkip(){if(!['whoA','answerA','handoff','guessB'].includes(Z.phase))return;uiConfirm({icon:'⏭️',tint:'#b3a6ff',title:'Přeskočit otázku?',text:'Bez penalizace – dostanete náhradní otázku stejného typu.',yes:'Přeskočit',no:'Nechat'},()=>{stopZ();zReplace()})}
 function zStopTimer(){stopZ();if(Z.cur){Z.cur.endAt=null;Z.cur.rem=null}}
 function zStartTimer(){if(Z.st.timer&&Z.st.mode!=='free')Z.cur.endAt=Date.now()+Z.st.timer*1000}
 function zLeft(){return Z.cur&&Z.cur.endAt?Math.max(0,(Z.cur.endAt-Date.now())/1000):null}
@@ -3489,7 +3497,7 @@ function zAnsText(c,card,v){if(v==null)return '–';if(card.typ==='vyber_4'){con
 function zHdr(){const comp=['duel','pairs','circle'].includes(Z.st.mode),free=Z.st.mode==='free',fin=Z.total!==Infinity;
  const sc=free?'':comp?`<div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:52%">${zUnitScores().map((s,i)=>`<div class="spill" style="background:${Z.st.mode==='pairs'?VPC[i]:'#fffaf2'};padding:5px 9px;font-size:14px">${Z.st.mode==='pairs'?'D'+(i+1):esc(s.label.slice(0,8))} ${s.pts}</div>`).join('')}</div>`:`<div class="spill" style="background:#fffaf2">⭐ ${zScore()}</div>`;
  const n=Math.max(1,Math.min(Z.turns.length+(zScored()||['over','tie'].includes(Z.phase)?0:1),fin?Z.total:1e9));
- return `<div class="top"><button class="iconbtn lt" onclick="if(confirm('Odejít do menu? Hra se uloží.')){stopZ();view='home';render()}">←</button><div class="grow"><div style="font-weight:900;font-size:18px;line-height:1.1">Jak dobře mě znáš?</div><div style="font-weight:800;opacity:.6">${ZMODE[Z.st.mode]} · ${n}${fin?' z '+Z.total:''}</div></div>${sc}</div>`}
+ return `<div class="top"><button class="iconbtn lt" onclick="uiConfirm(ASK_EXIT,()=>{stopZ();view='home';render()})">←</button><div class="grow"><div style="font-weight:900;font-size:18px;line-height:1.1">Jak dobře mě znáš?</div><div style="font-weight:800;opacity:.6">${ZMODE[Z.st.mode]} · ${n}${fin?' z '+Z.total:''}</div></div>${sc}</div>`}
 const zIcon=sz=>`<svg width="${sz}" height="${sz}" viewBox="0 0 60 60" fill="none" stroke="#1d2340" stroke-width="4" stroke-linejoin="round"><circle cx="22" cy="24" r="12" fill="#fffaf2"/><circle cx="40" cy="30" r="12" fill="#ffd04d"/><path d="M18 22h.1M26 22h.1M36 28h.1M44 28h.1" stroke-width="5" stroke-linecap="round"/><path d="M18 29q4 3 8 0M36 35q4 3 8 0" stroke-linecap="round"/></svg>`;
 function zInput(card,c,who){const sel=c.sel;
  if(card.typ==='vyber_4')return `<div class="stack">${c.opts.map((id,i)=>{const m=card.moznosti.find(x=>x.id===id);return `<button class="zopt ${sel===id?'on':''}" onclick="zSel('${id}')"><span class="zl">${'ABCD'[i]}</span><span class="grow">${esc(m.text)}</span></button>`}).join('')}</div>`;
@@ -3569,13 +3577,32 @@ function znasSetupHTML(){const n=ZS.players.length;
   <h3>Témata</h3><div class="chips">${ZT.filter(t=>t!=='Pikantní 18+'||zAdultOn(ZS)).map(t=>`<button class="chip ${zThemes(ZS).includes(t)?'on':''}" onclick="zTogTheme(ZS,'${t}');zssave();render()">${t}</button>`).join('')}</div>
   <h3>Historie odpovědí</h3>${seg([false,true],'save',v=>v?'Ukládat':'Neukládat')}<p class="mut small" style="margin-top:6px">Odpovědi zůstávají jen v tomhle zařízení.</p>
   <p class="mut small" style="margin-top:10px">${tpc}</p>
-  <button class="btn ghost" style="width:100%;margin-top:8px" onclick="if(confirm('Vymazat historii použitých otázek?')){LS.set('ukaz_znas_hist',[]);render()}">Vymazat historii otázek</button>
+  <button class="btn ghost" style="width:100%;margin-top:8px" onclick="uiConfirm(askClear('otázek'),()=>{LS.set('ukaz_znas_hist',[]);render()})">Vymazat historii otázek</button>
  </details>
  <p class="mut small" style="text-align:center;margin-top:10px">${pool} vhodných otázek</p>
  <div class="bar"><button class="btn p" style="width:100%" ${zCanStart()&&pool?'':'disabled'} onclick="znasNew()">🎲 Hrajeme!</button></div>`}
 function zDel(i){ZS.players.splice(i,1);zssave();render()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='mvz'&&M&&(M.phase==='play'||M.phase==='bonusplay')){mWake(true);render()}});
 
+
+
+// ======================= Vlastní dialogy (místo systémových) =======================
+function uiDialog(o,cb){
+ if(typeof document.createElement!=='function'){if(cb)cb();return}
+ const old=document.getElementById('uidlg');if(old)old.remove();
+ const d=document.createElement('div');d.id='uidlg';d.className='dlg';
+ d.innerHTML=`<div class="dlgbox" role="alertdialog" aria-modal="true">${o.icon?`<div class="dlgicon" style="background:${o.tint||'#ffd04d'}">${o.icon}</div>`:''}
+  <div class="dlgt">${esc(o.title||'')}</div>${o.text?`<div class="dlgx">${esc(o.text)}</div>`:''}
+  <div class="dlgb">${o.alert?'':`<button class="btn out" data-a="no">${esc(o.no||'Zrušit')}</button>`}<button class="btn ${o.danger?'dng':'p'}" data-a="yes">${esc(o.yes||'OK')}</button></div></div>`;
+ const close=y=>{d.classList.add('out');document.removeEventListener('keydown',key);setTimeout(()=>d.remove(),180);if(y&&cb)cb()};
+ const key=e=>{if(e.key==='Escape')close(!!o.alert);if(e.key==='Enter')close(true)};
+ d.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)close(b.dataset.a==='yes');else if(e.target===d)close(!!o.alert)});
+ document.addEventListener('keydown',key);document.body.appendChild(d);sfx('pick');
+ requestAnimationFrame(()=>{const f=d.querySelector('[data-a="yes"]');if(f)f.focus({preventScroll:true})})}
+const uiConfirm=(o,cb)=>uiDialog(o,cb);
+const uiAlert=(o,cb)=>uiDialog(Object.assign({alert:true,yes:'Rozumím'},o),cb);
+const ASK_EXIT={icon:'🚪',tint:'#63dcd2',title:'Odejít do menu?',text:'Hra se uloží a můžeš v ní kdykoliv pokračovat.',yes:'Odejít',no:'Zůstat'};
+const askClear=what=>({icon:'🧹',tint:'#ffd3c6',title:'Vymazat historii '+what+'?',text:'Hra pak může znovu nabízet i to, co už jste hráli.',yes:'Vymazat',no:'Nechat',danger:true});
 
 // ======================= Aplikace na ploše (PWA) =======================
 const isStandalone=()=>(typeof matchMedia==='function'&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
