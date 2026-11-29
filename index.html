@@ -184,6 +184,12 @@ input[type=text]{-webkit-user-select:text;user-select:text}
 .modecard{display:flex;align-items:center;gap:14px;text-align:left;background:var(--surf);border-radius:24px;padding:16px;box-shadow:0 4px 0 rgba(29,35,64,.08)}
 .modecard .mi{width:76px;height:76px;border-radius:22px;display:grid;place-items:center;flex:none}
 .modecard b{display:block;font-size:21px;font-weight:900}.modecard span{font-size:14px;font-weight:700;color:var(--mut)}.modecard .arr{font-size:24px;font-weight:900;color:var(--navy)}
+.ta{width:100%;min-height:90px;font:inherit;font-size:16px;font-weight:700;border:0;border-radius:16px;padding:12px;background:var(--surf);color:var(--navy);-webkit-user-select:text;user-select:text}
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sgrid div{background:rgba(255,255,255,.55);border-radius:12px;padding:8px 4px;text-align:center;font-size:11px;font-weight:800}.sgrid b{display:block;font-size:18px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.res-ok{background:var(--ok)!important;color:#08301f!important}.res-skip{background:#ffc9bf!important;color:#7a1d0e!important}.res-foul{background:#ffe08a!important;color:#6b4a00!important}
+.rules2{max-width:400px;font-weight:700;font-size:14px;opacity:.8}.rules2 summary{color:#1d2340;padding:6px}
+.btn2{flex-direction:column;gap:0;min-height:78px;min-width:0}.btn2 .op{font-size:14px}
 </style>
 </head>
 <body>
@@ -558,9 +564,9 @@ function animateMove(){const m=G.move;if(!m||!m.animate||m.from===m.to){if(m)m.a
 // ======================= Obrazovky =======================
 const $=s=>document.querySelector(s);
 function render(){stopTick();if(view==='game'&&!G)view='home';
- if(view==='mvz'&&!M)view='home';clearInterval(mtick);let h=view==='home'?homeHTML():view==='mode'?modeHTML():view==='mvzsetup'?mvzSetupHTML():view==='mvz'?mvzHTML():view==='setup'?setupHTML():view==='history'?historyHTML():gameHTML();
+ if((view==='mvz'||view==='mvzstats')&&!M)view='home';clearInterval(mtick);let h=view==='home'?homeHTML():view==='mode'?modeHTML():view==='mvzsetup'?mvzSetupHTML():view==='mvz'||view==='mvzstats'?mvzHTML():view==='setup'?setupHTML():view==='history'?historyHTML():gameHTML();
  if(sheet)h+=sheetHTML();$('#app').innerHTML=h;
- if(view==='mvz'&&M.phase==='play')mTickStart();if(view==='game'){if(G.phase==='play'){startTick();if(G.cur.disc==='draw')setupCanvas()}if(G.phase==='move')animateMove()}
+ if(view==='mvz'&&(M.phase==='play'||M.phase==='bonusplay'))mTickStart();if(view==='game'){if(G.phase==='play'){startTick();if(G.cur.disc==='draw')setupCanvas()}if(G.phase==='move')animateMove()}
  const inp=document.getElementById('nm');if(inp&&step===0)inp.focus({preventScroll:true});
 }
 function homeHTML(){const can=(G&&G.phase!=='over')||(M&&M.phase!=='over');
@@ -700,101 +706,392 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='g
 let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view==='game'&&G&&G.phase==='play'&&G.cur.disc==='draw')setupCanvas()},150)});
 
 // ======================= REŽIM MUŽI VS ŽENY =======================
-// slova „ženského světa“ popisují muži, slova „mužského světa“ ženy
-const MVZ_F=`zvýrazňovač|řasenka|rtěnka|odlakovač|pinzeta|natáčky|kulma|žehlička na vlasy|suchý šampon|gelové nehty|umělé řasy|podprsenka|kabelka|psaníčko|lodičky|balerínky|punčocháče|legíny|drdol|cop|melír|manikúra|pedikúra|depilace|pleťová maska|pleťové sérum|make-up|korektor|tvářenka|oční stíny|oční linky|odličovací tampónky|sponka do vlasů|gumička do vlasů|čelenka|kondicionér|rozlučka se svobodou|svatební šaty|závoj|svatební kytice|prosecco|aperol spritz|pilates|aromaterapie|vonná svíčka|polštářky na gauči|třpytky|korzet|šatník|wellness víkend|kadeřnice|kosmetička|parfém|samoopalovací krém|lak na vlasy|výprodej|nákupní taška|botox|pleťová vata|šperkovnice|náušnice|kulatý kartáč|zrcátko|kufr plný bot`.split('|');
-const MVZ_M=`karburátor|ofsajd|vrtačka|šroubovák|francouzský klíč|montérky|grilovací kleště|pivní půllitr|hokejka|rozhodčí|autoservis|výměna oleje|zimní pneumatiky|startovací kabely|tažné zařízení|převodovka|spojka|turbo|motorka|rybářský prut|flanelová košile|holicí strojek|voda po holení|herní ovladač|Formule 1|pit stop|protein|bench press|sekačka na trávu|cirkulárka|kombinačky|svěrák|dílna|garáž|vodováha|hmoždinka|silikonová pistole|páječka|pivní břicho|sázková kancelář|tiket|šipky|kulečník|poker|bojové umění|boxerský pytel|kanystr|zvedák|kapota|ráfky|motorová pila|fotbalový dres|ultras|vousy|zastřihovač vousů|rybník s kapry|udírna|klíče od auta|navigace|gauč a sport v televizi|kšiltovka|nářadí|metr|lepicí páska`.split('|');
-const MT=[{n:'Muži',e:'🧔',c:'#7ea6ff',pool:'f',what:'ženská slova'},{n:'Ženy',e:'👩',c:'#ff8a6b',pool:'m',what:'mužská slova'}];
-let M=LS.get('ukaz_mvz',null),MS=LS.get('ukaz_mvz_set',{men:[],women:[],rounds:5}),mtick=null;
-const msave=()=>LS.set('ukaz_mvz',M),mssave=()=>LS.set('ukaz_mvz_set',MS);
-function mvzNew(){M={men:[...MS.men],women:[...MS.women],rounds:MS.rounds,ti:0,round:1,ex:[0,0],st:[1,1],log:[],used:[],phase:'handoff',cur:null};LS.set('ukaz_last','mvz');msave();view='mvz';render()}
-const mPlayers=t=>t?M.women:M.men;
-function mScore(t){return M.log.reduce((a,r)=>a+(r.team===t?r.words.reduce((b,w)=>b+(w.ok?1:-1),0):0)+(r.steal&&r.steal.team===t&&r.steal.ok?1:0),0)}
-function mWord(t){const pool=MT[t].pool==='f'?MVZ_F:MVZ_M,hk='ukaz_mvz_hist_'+MT[t].pool;let h=LS.get(hk,[]);
- let c=pool.filter(w=>!M.used.includes(w)&&!h.includes(w));if(!c.length){h=[];LS.set(hk,h);c=pool.filter(w=>!M.used.includes(w));M.note='Slova došla – začínají se opakovat.'}
- if(!c.length)return null;const w=c[Math.random()*c.length|0];M.used.push(w);h.push(w);LS.set(hk,h);return w}
-function mStart(){const t=M.ti;M.cur={team:t,player:M.ex[t],words:[],word:mWord(t),endAt:Date.now()+60000,paused:null};M.phase='play';msave();render()}
-function mAnswer(ok){const c=M.cur;c.words.push({w:c.word,ok});c.word=mWord(c.team);if(!c.word)return mEnd();msave();mRenderPlay()}
-function mLeft(){const c=M.cur;return c.paused!=null?c.paused:Math.max(0,(c.endAt-Date.now())/1000)}
-function mPause(){const c=M.cur;if(c.paused!=null){c.endAt=Date.now()+c.paused*1000;c.paused=null}else c.paused=mLeft();msave();render()}
-function mEnd(){clearInterval(mtick);const c=M.cur;if(c.word){M.used=M.used.filter(w=>w!==c.word)}c.word=null;M.phase='review';try{beep()}catch(e){};msave();render()}
-function mReviewDone(){const c=M.cur,r={team:c.team,player:c.player,words:c.words,steal:null};M.log.push(r);M.ex[c.team]=(M.ex[c.team]+1)%mPlayers(c.team).length;
- M.phase=c.words.some(w=>!w.ok)?'stealhand':'board';msave();render()}
-function mPickSteal(i){const r=M.log[M.log.length-1],o=1-r.team;M.stealWord=r.words.filter(w=>!w.ok)[i].w;M.phase='stealplay';msave();render()}
-function mSteal(ok){const r=M.log[M.log.length-1],o=1-r.team;r.steal={team:o,player:M.st[o],word:M.stealWord,ok};M.st[o]=(M.st[o]+1)%mPlayers(o).length;M.phase='board';msave();render()}
-function mNext(){if(M.ti===1){if(M.round>=M.rounds){M.phase='over';msave();render();return}M.round++}M.ti=1-M.ti;M.phase='handoff';M.note=null;msave();render()}
-function mRenderPlay(){const c=M.cur;const el=document.getElementById('mword');if(el){el.textContent=c.word;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
- const sc=document.getElementById('mcount');if(sc){const ok=c.words.filter(w=>w.ok).length,no=c.words.length-ok;sc.innerHTML=`<span style="color:#0f7a4d">✓ ${ok}</span><span style="color:#b3321f">✗ ${no}</span>`}}
-function mTickStart(){clearInterval(mtick);mtick=setInterval(()=>{const l=mLeft();document.querySelectorAll('[data-mt]').forEach(e=>e.textContent=Math.ceil(l));
- document.querySelectorAll('[data-mbar]').forEach(e=>e.style.width=(l/60*100)+'%');if(l<=0&&M.phase==='play')mEnd()},200)}
+// F = pojmy „ženského světa“ (vysvětlují muži), M = pojmy „mužského světa“ (vysvětlují ženy)
+// formát: slovo|kategorie|obtížnost (1 lehká, 2 střední, 3 těžká)
+const MVZ_F_RAW=`rtěnka|Kosmetika|1
+řasenka|Kosmetika|1
+lak na nehty|Kosmetika|1
+odlakovač|Kosmetika|1
+make-up|Kosmetika|1
+parfém|Kosmetika|1
+kabelka|Móda|1
+lodičky|Móda|1
+punčocháče|Móda|1
+legíny|Móda|1
+náušnice|Móda|1
+podprsenka|Móda|1
+svatební šaty|Móda|1
+gumička do vlasů|Vlasy|1
+kulma|Vlasy|1
+žehlička na vlasy|Vlasy|1
+kadeřnice|Vlasy|1
+drdol|Vlasy|1
+cop|Vlasy|1
+melír|Vlasy|1
+pinzeta|Péče o tělo|1
+manikúra|Péče o tělo|1
+pedikúra|Péče o tělo|1
+depilace|Péče o tělo|1
+pleťová maska|Péče o tělo|1
+vonná svíčka|Domácnost|1
+polštářky na gauči|Domácnost|1
+pilates|Sport|1
+jóga|Sport|1
+rozlučka se svobodou|Popkultura|1
+highlighter|Kosmetika|2
+korektor|Kosmetika|2
+tvářenka|Kosmetika|2
+bronzer|Kosmetika|2
+oční linky|Kosmetika|2
+gelové nehty|Kosmetika|2
+umělé řasy|Kosmetika|2
+micelární voda|Péče o tělo|2
+pleťové sérum|Péče o tělo|2
+samoopalovací krém|Péče o tělo|2
+epilátor|Péče o tělo|2
+aromaterapie|Péče o tělo|2
+suchý šampon|Vlasy|2
+kondicionér|Vlasy|2
+natáčky|Vlasy|2
+balerínky|Móda|2
+psaníčko|Móda|2
+crop top|Móda|2
+kardigan|Móda|2
+mom jeans|Móda|2
+šperkovnice|Móda|2
+aperol spritz|Jídlo a pití|2
+prosecco|Jídlo a pití|2
+matcha latte|Jídlo a pití|2
+avokádový toast|Jídlo a pití|2
+baby shower|Popkultura|2
+gender reveal|Popkultura|2
+instagramový příběh|Technologie|2
+influencerka|Technologie|2
+zumba|Sport|2
+primer|Kosmetika|3
+konturování|Kosmetika|3
+shellac|Kosmetika|3
+fixační sprej|Kosmetika|3
+beauty blender|Kosmetika|3
+mikroblading|Kosmetika|3
+laminace obočí|Kosmetika|3
+prodlužování řas|Kosmetika|3
+francouzská manikúra|Kosmetika|3
+balayage|Vlasy|3
+ombré|Vlasy|3
+keratinové narovnání|Vlasy|3
+scrunchie|Vlasy|3
+peeling|Péče o tělo|3
+dermaroller|Péče o tělo|3
+kyselina hyaluronová|Péče o tělo|3
+retinol|Péče o tělo|3
+gua sha|Péče o tělo|3
+suché kartáčování|Péče o tělo|3
+bralette|Móda|3
+kapsulový šatník|Móda|3
+saténové šaty na ramínka|Móda|3
+espadrilky|Móda|3
+mules|Móda|3
+korzet|Móda|3
+kimono|Móda|3
+Bridgerton|Popkultura|3
+Sex ve městě|Popkultura|3
+hygge|Domácnost|3
+kombucha|Jídlo a pití|3`;
+const MVZ_M_RAW=`šroubovák|Nářadí|1
+vrtačka|Nářadí|1
+kladivo|Nářadí|1
+sekačka na trávu|Nářadí|1
+metr|Nářadí|1
+lepicí páska|Nářadí|1
+motorka|Auto|1
+pneumatika|Auto|1
+autoservis|Auto|1
+garáž|Auto|1
+startovací kabely|Auto|1
+klíče od auta|Auto|1
+hokejka|Sport|1
+penalta|Sport|1
+rozhodčí|Sport|1
+Formule 1|Sport|1
+montérky|Móda|1
+kšiltovka|Móda|1
+gril|Jídlo a pití|1
+pivní půllitr|Jídlo a pití|1
+holicí strojek|Péče o tělo|1
+vousy|Péče o tělo|1
+herní ovladač|Gaming|1
+posilovna|Fitness|1
+protein|Fitness|1
+rybářský prut|Záliby|1
+šipky|Záliby|1
+kulečník|Záliby|1
+poker|Záliby|1
+sázková kancelář|Záliby|1
+karburátor|Auto|2
+převodovka|Auto|2
+spojka|Auto|2
+výměna oleje|Auto|2
+tažné zařízení|Auto|2
+přezouvání pneumatik|Auto|2
+kanystr|Auto|2
+hmoždinka|Nářadí|2
+vodováha|Nářadí|2
+kombinačky|Nářadí|2
+svěrák|Nářadí|2
+cirkulárka|Nářadí|2
+páječka|Nářadí|2
+motorová pila|Nářadí|2
+ofsajd|Sport|2
+hattrick|Sport|2
+přesilovka|Sport|2
+pit stop|Sport|2
+bench press|Fitness|2
+kreatin|Fitness|2
+udírna|Jídlo a pití|2
+tatarák|Jídlo a pití|2
+headset|Gaming|2
+grafická karta|Technologie|2
+powerbanka|Technologie|2
+chytré hodinky|Technologie|2
+zastřihovač vousů|Péče o tělo|2
+voda po holení|Péče o tělo|2
+flanelová košile|Móda|2
+rybářská návnada|Záliby|2
+diferenciál|Auto|3
+silentblok|Auto|3
+alternátor|Auto|3
+turbodmychadlo|Auto|3
+vačkový hřídel|Auto|3
+katalyzátor|Auto|3
+brzdové destičky|Auto|3
+offroad|Auto|3
+momentový klíč|Nářadí|3
+imbusový klíč|Nářadí|3
+ráčna|Nářadí|3
+úhlová bruska|Nářadí|3
+sádrokarton|Nářadí|3
+přetaktování|Technologie|3
+mechanická klávesnice|Gaming|3
+battle royale|Gaming|3
+lag|Gaming|3
+speedrun|Gaming|3
+mrtvý tah|Fitness|3
+předtréninkovka|Fitness|3
+sixpack|Fitness|3
+zakázané uvolnění|Sport|3
+vhazování|Sport|3
+MMA|Sport|3
+barbershop|Péče o tělo|3
+fade střih|Péče o tělo|3
+brisket|Jídlo a pití|3
+IPA|Jídlo a pití|3
+Star Wars|Popkultura|3
+Pán prstenů|Popkultura|3`;
+const mParse=(raw,side)=>raw.trim().split('\n').map(l=>{const [w,cat,d]=l.split('|');return {w,cat,d:+d,side}});
+const MVZ_DB={f:mParse(MVZ_F_RAW,'f'),m:mParse(MVZ_M_RAW,'m')};
+const MT=[{n:'Muži',c:'#7ea6ff',side:'f',what:'ženské pojmy'},{n:'Ženy',c:'#ff8a6b',side:'m',what:'mužské pojmy'}];
+const MDEF={men:[],women:[],tStd:60,tBon:15,bonusGuesses:1,ptOk:1,ptSkip:-1,ptBonus:1,diff:'mix',endBy:'rounds',rounds:10,target:20,start:'random',bonus:true,sound:true,vibrate:true,custom:{f:'',m:''}};
+let MS=Object.assign({},MDEF,LS.get('ukaz_mvz_set2',{}));MS.custom=Object.assign({f:'',m:''},MS.custom||{});
+let M=LS.get('ukaz_mvz2',null),mtick=null,wakeLock=null,mStatsBack=null;
+const msave=()=>LS.set('ukaz_mvz2',M),mssave=()=>LS.set('ukaz_mvz_set2',MS);
+const mnorm=w=>w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
+const mStem=w=>mnorm(w).slice(0,Math.max(4,mnorm(w).length-2));
 
+// ---------- obsah ----------
+function mPool(side,st){
+ const base=MVZ_DB[side].filter(e=>st.diff==='mix'||e.d===+st.diff);
+ const cust=(st.custom[side]||'').split('\n').map(x=>x.trim()).filter(Boolean).map(w=>({w,cat:'Vlastní',d:2,side,custom:1}));
+ const seen=new Set(),out=[];[...base,...cust].forEach(e=>{const k=mStem(e.w);if(!seen.has(k)){seen.add(k);out.push(e)}});return out}
+function mDraw(side){const hk='ukaz_mvz_hist_'+side,h=new Set(LS.get(hk,[]));
+ const left=M.decks[side].filter(e=>!M.used.includes(e.w));if(!left.length)return null;
+ const fresh=left.filter(e=>!h.has(e.w)),e=(fresh.length?fresh:left)[0];
+ M.used.push(e.w);const hh=LS.get(hk,[]);hh.push(e.w);LS.set(hk,hh.slice(-400));return e}
+
+// ---------- zvuk, vibrace, wake lock ----------
+let mctx=null;
+function mbeep(kind){if(!M||!M.st.sound)return;try{mctx=mctx||new(window.AudioContext||window.webkitAudioContext)();const seq=kind==='start'?[[660,0],[990,.12]]:kind==='tick'?[[880,0]]:[[880,0],[880,.25],[660,.5]];
+ seq.forEach(([f,d])=>{const o=mctx.createOscillator(),g=mctx.createGain();o.frequency.value=f;o.connect(g);g.connect(mctx.destination);g.gain.value=.22;o.start(mctx.currentTime+d);o.stop(mctx.currentTime+d+.16)})}catch(e){}}
+function mvib(p){if(M&&M.st.vibrate&&navigator.vibrate)navigator.vibrate(p)}
+async function mWake(on){try{if(on&&'wakeLock' in navigator&&!wakeLock)wakeLock=await navigator.wakeLock.request('screen');if(!on&&wakeLock){wakeLock.release();wakeLock=null}}catch(e){}}
+
+// ---------- nová hra ----------
+function mvzNew(rematch){
+ const st=JSON.parse(JSON.stringify(rematch&&M?M.st:MS));
+ const order=rematch&&M?[shuffle(M.order[0]),shuffle(M.order[1])]:[shuffle(st.men),shuffle(st.women)];
+ const ft=st.start==='random'?(Math.random()<.5?0:1):+st.start;
+ M={st,order,ft,ex:[0,0],bx:[order[0].length>1?1:0,order[1].length>1?1:0],turns:[],used:[],decks:{f:shuffle(mPool('f',st)),m:shuffle(mPool('m',st))},phase:'handoff',cur:null,started:Date.now()};
+ LS.set('ukaz_last','mvz');msave();view='mvz';render()}
+const mTeamNow=()=>(M.ft+M.turns.length)%2;
+const mRound=()=>Math.floor(M.turns.length/2)+1;
+function mPts(r,t){let s=0;if(r.team===t)r.words.forEach(w=>{s+=w.res==='ok'?M.st.ptOk:w.res==='skip'?M.st.ptSkip:w.res==='foul'?-1:0});if(r.bonus&&r.bonus.team===t&&r.bonus.res==='ok')s+=M.st.ptBonus;return s}
+const mScore=t=>M.turns.reduce((a,r)=>a+mPts(r,t),0);
+
+// ---------- standardní tah ----------
+function mStart(){const t=mTeamNow();M.cur={team:t,player:M.order[t][M.ex[t]],words:[],word:null,endAt:Date.now()+M.st.tStd*1000,paused:null,round:mRound()};
+ mNextWord();M.phase='play';mbeep('start');mvib(80);mWake(true);msave();render()}
+function mNextWord(){const c=M.cur,e=mDraw(MT[c.team].side);if(!e){c.word=null;c.exhausted=true;return false}c.word=Object.assign({},e,{shown:Date.now()-(c.paused!=null?0:0)});return true}
+function mLeft(){const c=M.cur;return c.paused!=null?c.paused:Math.max(0,(c.endAt-Date.now())/1000)}
+function mAnswer(res){if(M.phase!=='play')return;const c=M.cur;if(!c.word||c.paused!=null)return;if(mLeft()<=0){mTimeUp();return}
+ c.words.push({w:c.word.w,cat:c.word.cat,d:c.word.d,res,ms:Date.now()-c.word.shown});mvib(res==='ok'?30:[20,40,20]);
+ if(!mNextWord()){mTimeUp(true);return}msave();mRenderPlay()}
+function mTimeUp(exhausted){clearInterval(mtick);const c=M.cur;mbeep('end');mvib([200,100,200]);
+ const open=!exhausted&&c.word?{w:c.word.w,cat:c.word.cat,d:c.word.d}:null;c.word=null;
+ const r={team:c.team,player:c.player,round:c.round,words:c.words,open,bonus:null,exhausted:!!exhausted||!!c.exhausted};M.pending=r;
+ if(open&&M.st.bonus){const o=1-c.team,n=M.order[o].length;let bi=M.bx[o]%n;if(n>1&&bi===M.ex[o])bi=(bi+1)%n;r.bonus={team:o,player:M.order[o][bi],bi,w:open.w,cat:open.cat,res:null};M.phase='bonushand'}else M.phase='review';
+ mWake(false);msave();render()}
+function mPause(){const c=M.cur;if(c.paused!=null){c.endAt=Date.now()+c.paused*1000;if(c.word)c.word.shown=Date.now()-(c.pausedMs||0);c.paused=null}else{c.paused=mLeft();if(c.word)c.pausedMs=Date.now()-c.word.shown}msave();render()}
+
+// ---------- bonus ----------
+function mBonusStart(){const b=M.pending.bonus;M.cur={bonus:true,endAt:Date.now()+M.st.tBon*1000,paused:null,guesses:M.st.bonusGuesses};M.phase='bonusplay';mbeep('start');mWake(true);msave();render()}
+function mBonus(res){if(M.phase!=='bonusplay')return;const c=M.cur,b=M.pending.bonus;
+ if(res==='wrong'&&c.guesses>1){c.guesses--;mvib([20,40,20]);msave();render();return}
+ b.res=res==='ok'?'ok':'fail';b.why=res==='ok'?null:res==='foul'?'porušení pravidel':res==='time'?'vypršel čas':'špatná odpověď';
+ clearInterval(mtick);M.bx[b.team]=(b.bi+1)%M.order[b.team].length;if(res!=='ok')mbeep('end');mvib(res==='ok'?[60,40,60]:200);mWake(false);M.phase='review';msave();render()}
+
+// ---------- potvrzení tahu a konec hry ----------
+function mConfirm(){const r=M.pending;M.turns.push(r);M.pending=null;M.ex[r.team]=(M.ex[r.team]+1)%M.order[r.team].length;
+ if(M.turns.length%2===0){const a=mScore(0),b=mScore(1),n=M.turns.length/2;const done=M.st.endBy==='rounds'?n>=M.st.rounds:Math.max(a,b)>=M.st.target;
+  if(done&&a!==b){M.phase='over';M.ended=Date.now();const hist=LS.get('ukaz_mvz_games',[]);hist.unshift({at:M.ended,score:[a,b],winner:a>b?0:1,rounds:n,men:M.order[0],women:M.order[1]});LS.set('ukaz_mvz_games',hist.slice(0,30));msave();render();return}
+  if(done&&a===b)M.tiebreak=true}
+ M.phase='board';msave();render()}
+function mCycle(i){const w=M.pending.words[i];w.res=w.res==='ok'?'skip':w.res==='skip'?'foul':'ok';msave();render()}
+function mBonusToggle(){const b=M.pending.bonus;b.res=b.res==='ok'?'fail':'ok';msave();render()}
+function mReport(w){const a=LS.get('ukaz_mvz_reports',[]);if(!a.includes(w)){a.push(w);LS.set('ukaz_mvz_reports',a)}render()}
+// oprava již potvrzeného tahu (z historie tahů ve statistikách)
+function mFix(ti,wi){const r=M.turns[ti];if(wi==='b'){r.bonus.res=r.bonus.res==='ok'?'fail':'ok'}else{const w=r.words[wi];w.res=w.res==='ok'?'skip':w.res==='skip'?'foul':'ok'}
+ if(M.phase==='over'){const a=mScore(0),b=mScore(1);if(a===b){M.phase='board';M.tiebreak=true}}msave();render()}
+
+// ---------- statistiky ----------
+function mStats(){
+ const P={},T=[0,1].map(()=>({pts:0,ok:0,skip:0,foul:0,turns:0,max:0,bOk:0,bFail:0,ms:[],cats:{}}));
+ const pl=(t,n)=>P[t+'|'+n]=P[t+'|'+n]||{t,n,pts:0,ok:0,skip:0,foul:0,turns:0,max:0,bOk:0,bFail:0,ms:[]};
+ const hard=[];
+ M.turns.forEach(r=>{const tt=T[r.team],p=pl(r.team,r.player);tt.turns++;p.turns++;let ok=0;
+  r.words.forEach(w=>{const k=w.res;tt[k]++;p[k]++;if(k==='ok'){ok++;tt.ms.push(w.ms);p.ms.push(w.ms)}else hard.push({w:w.w,why:k==='skip'?'přeskočeno':'porušení'});
+   const c=tt.cats[w.cat]=tt.cats[w.cat]||{ok:0,n:0};c.n++;if(k==='ok')c.ok++});
+  const pts=mPts(Object.assign({},r,{bonus:null}),r.team);tt.pts+=pts;p.pts+=pts;tt.max=Math.max(tt.max,ok);p.max=Math.max(p.max,ok);
+  if(r.bonus&&r.bonus.res){const bt=T[r.bonus.team],bp=pl(r.bonus.team,r.bonus.player);if(r.bonus.res==='ok'){bt.bOk++;bp.bOk++;bt.pts+=M.st.ptBonus}else{bt.bFail++;bp.bFail++}}});
+ M.turns.forEach(r=>r.words.filter(w=>w.res==='ok').forEach(w=>hard.push({w:w.w,ms:w.ms})));
+ const slow=hard.filter(h=>h.ms).sort((a,b)=>b.ms-a.ms).slice(0,3),miss=hard.filter(h=>h.why);
+ const players=Object.values(P).sort((a,b)=>b.pts-a.pts),best=players.filter(p=>p.turns)[0];
+ return {T,players,slow,miss,best}}
+const pct=(a,b)=>b?Math.round(a/b*100)+' %':'–';const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length/1000).toFixed(1)+' s':'–';
+function mStatsHTML(){const s=mStats();
+ const teamCard=i=>{const t=s.T[i],all=t.ok+t.skip+t.foul;return `<div class="card" style="background:${MT[i].c};margin-bottom:10px"><div class="row" style="margin-bottom:8px"><b style="font-size:20px" class="grow">${MT[i].n}</b><b style="font-size:28px">${mScore(i)}</b></div>
+  <div class="sgrid"><div><b>${t.ok}</b>uhodnuto</div><div><b>${t.skip}</b>přeskočeno</div><div><b>${t.foul}</b>porušení</div><div><b>${pct(t.ok,all)}</b>úspěšnost</div><div><b>${t.turns?(t.ok/t.turns).toFixed(1):'–'}</b>slov/tah</div><div><b>${t.max}</b>max za tah</div><div><b>${avg(t.ms)}</b>na slovo</div><div><b>${t.bOk}/${t.bOk+t.bFail}</b>bonusy</div></div>
+  ${Object.keys(t.cats).length?`<div class="small" style="margin-top:8px;font-weight:700;opacity:.75">${Object.entries(t.cats).sort((a,b)=>b[1].n-a[1].n).map(([k,c])=>`${esc(k)} ${pct(c.ok,c.n)}`).join(' · ')}</div>`:''}</div>`};
+ return `<div class="top"><button class="iconbtn" onclick="view='mvz';render()">←</button><h1 class="grow">Statistiky</h1></div>
+ ${teamCard(0)}${teamCard(1)}
+ ${s.best?`<div class="card" style="margin-bottom:10px">🏅 Nejlepší vysvětlující: <b>${esc(s.best.n)}</b> (${s.best.pts>0?'+':''}${s.best.pts} b.)</div>`:''}
+ <h3>Hráči – standardní tahy</h3><div class="card list">${s.players.filter(p=>p.turns).map(p=>`<div class="it"><span class="dot" style="background:${MT[p.t].c}"></span><b class="grow">${esc(p.n)}</b><span class="small mut">${p.ok}✓ ${p.skip}↷ ${p.foul}⚠ · max ${p.max} · ${avg(p.ms)}</span><b style="min-width:34px;text-align:right">${p.pts}</b></div>`).join('')||'<p class="mut">Zatím nic.</p>'}</div>
+ <h3>Hráči – bonusové pokusy</h3><div class="card list">${s.players.filter(p=>p.bOk+p.bFail).map(p=>`<div class="it"><span class="dot" style="background:${MT[p.t].c}"></span><b class="grow">${esc(p.n)}</b><span>${p.bOk} ✓ · ${p.bFail} ✗</span></div>`).join('')||'<p class="mut small">Zatím žádný bonus.</p>'}</div>
+ <h3>Nejobtížnější slova</h3><div class="card">${s.miss.length||s.slow.length?[...s.miss.map(h=>`<span class="chip">${esc(h.w)} · ${h.why}</span>`),...s.slow.map(h=>`<span class="chip">${esc(h.w)} · ${(h.ms/1000).toFixed(0)} s</span>`)].join(' '):'<span class="mut small">Zatím nic.</span>'}</div>
+ <h3>Historie tahů (klepnutím opravíš)</h3><div class="card list">${M.turns.map((r,ti)=>`<div class="it" style="flex-wrap:wrap"><b style="width:100%">${MT[r.team].n} · ${esc(r.player)} · kolo ${r.round}: ${mPts(Object.assign({},r,{bonus:null}),r.team)}</b>${r.words.map((w,wi)=>`<span class="chip res-${w.res}" onclick="mFix(${ti},${wi})">${esc(w.w)}</span>`).join(' ')}${r.bonus&&r.bonus.res?`<span class="chip res-${r.bonus.res==='ok'?'ok':'skip'}" onclick="mFix(${ti},'b')">bonus ${MT[r.bonus.team].n}: ${esc(r.bonus.w)}</span>`:''}</div>`).reverse().join('')||'<p class="mut small">Zatím nic.</p>'}</div>`}
+
+// ---------- obrazovky ----------
+function mvzSetupHTML(){
+ const col=(t,key)=>`<div class="team" style="background:${MT[t].c}"><div class="hd"><span class="emo"><svg width="30" height="30" viewBox="-15 -16 30 36">${meeple(MT[t].c)}</svg></span><b style="font-size:21px;flex:1">${MT[t].n}</b><span style="font-weight:800;opacity:.6">${MS[key].length}</span></div>
+  <form class="row" onsubmit="event.preventDefault();mAdd('${key}',this.querySelector('input'))"><input type="text" placeholder="Jméno a Enter" autocomplete="off" enterkeyhint="done"><button class="iconbtn" style="width:54px;height:54px;background:var(--navy);color:#fff;font-size:26px">+</button></form>
+  <div class="names" style="margin-top:10px">${MS[key].map((p,i)=>`<span class="name">${esc(p)}<i onclick="MS.${key}.splice(${i},1);mssave();render()">✕</i></span>`).join('')}</div></div>`;
+ const ok=MS.men.length>=2&&MS.women.length>=2;
+ const seg=(arr,key,fmt)=>`<div class="seg">${arr.map(v=>`<button class="${MS[key]==v?'on':''}" onclick="MS.${key}=${JSON.stringify(v).replace(/"/g,"'")};mssave();render()">${fmt?fmt(v):v}</button>`).join('')}</div>`;
+ const games=LS.get('ukaz_mvz_games',[]);
+ const pf=mPool('f',MS).length,pm=mPool('m',MS).length;
+ return `<div class="top"><button class="iconbtn" onclick="view='mode';render()">←</button><h1 class="grow">Muži vs. ženy</h1></div>
+ ${col(0,'men')}${col(1,'women')}
+ <h3>Konec hry</h3>${seg(['rounds','points'],'endBy',v=>v==='rounds'?'Počet kol':'Cílové body')}
+ <div style="margin-top:8px">${MS.endBy==='rounds'?seg([5,10,15],'rounds',v=>v+' kol'):seg([10,20,30],'target',v=>v+' bodů')}</div>
+ <h3>Obtížnost slov</h3>${seg(['mix',1,2,3],'diff',v=>({mix:'Kombinovaná',1:'Lehká',2:'Střední',3:'Těžká'})[v])}
+ <p class="mut small" style="text-align:center;margin-top:6px">${pf} ženských a ${pm} mužských pojmů</p>
+ <details><summary>⚙️ Pokročilé nastavení</summary>
+  <h3 style="margin-top:4px">Čas na tah</h3>${seg([45,60,90],'tStd',v=>v+' s')}
+  <h3>Bonusové pokusy</h3>${seg([true,false],'bonus',v=>v?'Zapnuté':'Vypnuté')}
+  ${MS.bonus?`<h3>Čas na bonus</h3>${seg([10,15,20,30],'tBon',v=>v+' s')}<h3>Počet bonusových odpovědí</h3>${seg([1,2,3],'bonusGuesses')}<h3>Body za bonus</h3>${seg([1,2],'ptBonus',v=>'+'+v)}`:''}
+  <h3>Penalizace za přeskočení</h3>${seg([-1,0],'ptSkip',v=>v?'−1':'Bez penalizace')}
+  <h3>Body za uhodnuté slovo</h3>${seg([1,2],'ptOk',v=>'+'+v)}
+  <h3>Začíná</h3>${seg(['random',0,1],'start',v=>v==='random'?'Náhodně':MT[v].n)}
+  <h3>Zvuk a vibrace</h3><div class="row">${seg([true,false],'sound',v=>v?'🔊 Zvuk':'🔇')}${seg([true,false],'vibrate',v=>v?'📳 Vibrace':'Bez vibrací')}</div>
+  <h3>Vlastní slova – pro muže (ženské pojmy)</h3><textarea class="ta" placeholder="Jedno slovo na řádek" oninput="MS.custom.f=this.value;mssave()">${esc(MS.custom.f)}</textarea>
+  <h3>Vlastní slova – pro ženy (mužské pojmy)</h3><textarea class="ta" placeholder="Jedno slovo na řádek" oninput="MS.custom.m=this.value;mssave()">${esc(MS.custom.m)}</textarea>
+  <button class="btn ghost" style="width:100%;margin-top:8px" onclick="if(confirm('Vymazat historii použitých slov?')){LS.set('ukaz_mvz_hist_f',[]);LS.set('ukaz_mvz_hist_m',[]);render()}">Vymazat historii použitých slov</button>
+ </details>
+ ${games.length?`<details><summary>🏆 Předchozí hry (${games.length})</summary><div class="card list">${games.map(g=>`<div class="it"><span class="small mut" style="width:80px">${new Date(g.at).toLocaleDateString('cs-CZ')}</span><b class="grow">${MT[g.winner].n}</b><b>${g.score[0]} : ${g.score[1]}</b></div>`).join('')}</div></details>`:''}
+ ${ok?'':'<p class="mut small" style="text-align:center;margin-top:10px">V každém týmu aspoň 2 hráči.</p>'}
+ <div class="bar"><button class="btn p" style="width:100%" ${ok?'':'disabled'} onclick="mvzNew()">Hrajeme! →</button></div>`}
+function mAdd(key,inp){const v=inp.value.trim();if(v&&!MS[key].includes(v)){MS[key].push(v);mssave()}render();const f=document.querySelectorAll('.team input')[key==='men'?0:1];if(f)f.focus()}
+function mScoreBar(){const t=M.phase==='over'?-1:M.pending?M.pending.team:mTeamNow();return `<div class="row" style="gap:6px">${MT.map((x,i)=>`<div class="spill" style="background:${x.c};${t===i?'border-color:#1d2340':''}">${x.n[0]} ${mScore(i)}</div>`).join('')}</div>`}
+function mHdr(){return `<div class="top"><button class="iconbtn lt" onclick="if(confirm('Odejít do menu? Hra se uloží.')){view='home';render()}">←</button><div class="grow"><div style="font-weight:900;font-size:19px;line-height:1.1">Muži vs. ženy</div><div style="font-weight:800;opacity:.6">${M.tiebreak?'Rozstřel · ':''}Kolo ${mRound()}${M.st.endBy==='rounds'?' z '+M.st.rounds:' · do '+M.st.target+' b.'}</div></div>${mScoreBar()}</div>`}
+const mWordCard=(w,sz)=>`<div class="termcard" style="padding:38px 20px"><div class="tt" id="mword" style="font-size:clamp(32px,9vw,${sz||52}px)">${esc(w)}</div></div>`;
+function mvzHTML(){
+ if(view==='mvzstats')return mStatsHTML();
+ const hdr=mHdr();
+ if(M.phase==='handoff'){const t=mTeamNow(),T=MT[t],p=M.order[t][M.ex[t]];
+  return `<div class="full on-col" style="background:${T.c}"><div class="in">${hdr}
+  <div class="hero" style="gap:8px"><div class="discicon pop"><svg width="110" height="110" viewBox="-20 -22 40 44">${meeple(T.c)}</svg></div><div class="discname">${T.n}</div>
+  <div style="font-weight:800;opacity:.7;font-size:18px;margin-top:8px">vysvětluje</div><div style="font-size:40px;font-weight:900">${esc(p)}</div>
+  <div class="card" style="margin-top:8px;font-weight:800;background:rgba(255,255,255,.7);max-width:400px">Vysvětluješ ${T.what}. ${M.st.tStd} s, slov kolik stihnete.</div>
+  <details class="rules2"><summary>Pravidla vysvětlování</summary><div>Nesmíš říct slovo, jeho část ani slova se stejným základem. Žádné první písmeno, počet písmen, překlad, gesta ani hláskování. Smíš synonyma, přirovnání, popis a příklady.</div></details></div>
+  <div class="bar"><button class="btn p" style="width:100%" onclick="mStart()">▶ Start · ${M.st.tStd} s</button></div></div></div>`}
+ if(M.phase==='play'){const c=M.cur,T=MT[c.team],ok=c.words.filter(w=>w.res==='ok').length;
+  return `<div class="full on-col" style="background:${T.c}"><div class="in">
+  <div class="top"><div class="tnum" data-mt data-low>${Math.ceil(mLeft())}</div><div class="grow"><div style="height:10px;border-radius:5px;background:rgba(0,0,0,.12);overflow:hidden"><div data-mbar style="height:100%;background:#1d2340;width:${mLeft()/M.st.tStd*100}%"></div></div></div><button class="iconbtn lt" onclick="mPause()">${c.paused!=null?'▶':'⏸'}</button></div>
+  <div class="hero"><div style="font-weight:900;opacity:.55;letter-spacing:1.4px;font-size:13px">${esc(c.player).toUpperCase()} VYSVĚTLUJE</div>
+  ${c.paused!=null?`<div class="termcard" style="padding:38px 20px"><div class="tt" style="opacity:.35">Pauza – slovo je skryté</div></div><button class="btn p" onclick="mPause()">▶ Pokračovat</button>`:mWordCard(c.word?c.word.w:'')}
+  <div id="mcount" class="row" style="justify-content:center;gap:22px;font-weight:900;font-size:22px">${mCountHTML(c)}</div></div>
+  <div class="bar stack"><div class="row"><button class="btn no btn2" onclick="mAnswer('skip')" ${c.paused!=null?'disabled':''}>↷ Přeskočit <span class="op">${M.st.ptSkip||'0'}</span></button><button class="btn ok btn2" onclick="mAnswer('ok')" ${c.paused!=null?'disabled':''}>✓ Uhodnuto <span class="op">+${M.st.ptOk}</span></button></div>
+  <button class="btn ghost" style="color:#1d2340;min-height:40px" onclick="mAnswer('foul')" ${c.paused!=null?'disabled':''}>⚠ Porušení pravidel (−1)</button></div></div></div>`}
+ if(M.phase==='bonushand'){const b=M.pending.bonus,O=MT[b.team];
+  return `<div class="full on-col" style="background:${O.c}"><div class="in">${hdr}
+  <div class="hero" style="gap:10px"><div class="discname" style="font-size:44px" class="pop">Bonus!</div>
+  <div style="font-weight:700;opacity:.7;max-width:360px">${MT[M.pending.team].n} nestihli poslední slovo. ${O.n} ho můžou převzít.</div>
+  <div style="font-weight:800;font-size:18px;opacity:.75;margin-top:10px">Předej telefon</div><div style="font-size:40px;font-weight:900">${esc(b.player)}</div>
+  <div style="font-weight:700;opacity:.65">${M.st.tBon} s na vysvětlení · ${M.st.bonusGuesses===1?'jeden společný pokus':M.st.bonusGuesses+' pokusy'} · ostatní se nedívají 🙈</div></div>
+  <div class="bar"><button class="btn p" style="width:100%" onclick="mBonusStart()">Jsem ${esc(b.player)} – start ${M.st.tBon} s</button></div></div></div>`}
+ if(M.phase==='bonusplay'){const b=M.pending.bonus,O=MT[b.team],c=M.cur;
+  return `<div class="full on-col" style="background:${O.c}"><div class="in">
+  <div class="top"><div class="tnum" data-mt data-low>${Math.ceil(mLeft())}</div><div class="grow"><div style="height:10px;border-radius:5px;background:rgba(0,0,0,.12);overflow:hidden"><div data-mbar style="height:100%;background:#1d2340;width:${mLeft()/M.st.tBon*100}%"></div></div></div><button class="iconbtn lt" onclick="mPause()">${c.paused!=null?'▶':'⏸'}</button></div>
+  <div class="hero"><div style="font-weight:900;opacity:.55;letter-spacing:1.4px;font-size:13px">BONUS · ${esc(b.player).toUpperCase()} VYSVĚTLUJE</div>
+  ${c.paused!=null?`<div class="termcard" style="padding:38px 20px"><div class="tt" style="opacity:.35">Pauza – slovo je skryté</div></div>`:mWordCard(b.w)}
+  <div style="font-weight:800;opacity:.7">${c.guesses===1?'Zbývá jeden pokus':'Zbývají '+c.guesses+' pokusy'}</div></div>
+  <div class="bar stack"><div class="row"><button class="btn no" onclick="mBonus('wrong')" ${c.paused!=null?'disabled':''}>✗ Špatně</button><button class="btn ok" onclick="mBonus('ok')" ${c.paused!=null?'disabled':''}>✓ ${b.team?"Uhodly":"Uhodli"} +${M.st.ptBonus}</button></div>
+  <button class="btn ghost" style="color:#1d2340;min-height:40px" onclick="mBonus('foul')">⚠ Porušení pravidel</button></div></div></div>`}
+ if(M.phase==='review'){const r=M.pending,T=MT[r.team],sum=mPts(Object.assign({},r,{bonus:null}),r.team),rep=LS.get('ukaz_mvz_reports',[]);
+  const lbl={ok:'✓',skip:'↷',foul:'⚠'};
+  return `<div class="full" style="background:var(--bg)"><div class="in">${hdr}
+  <div style="text-align:center;margin:4px 0 12px"><div style="font-size:15px;font-weight:800;opacity:.6">${T.n} · ${esc(r.player)}</div><div style="font-size:60px;font-weight:900;line-height:1">${sum>0?'+':''}${sum}</div>${r.exhausted?'<div class="note" style="margin-top:8px">Došla slova – tah skončil bez penalizace.</div>':''}</div>
+  <div class="card list">${r.words.map((w,i)=>`<div class="it"><div class="grow"><b>${esc(w.w)}</b><div class="small mut">${esc(w.cat)} · ${'●'.repeat(w.d)}${rep.includes(w.w)?' · nahlášeno':''}</div></div><button class="btn ghost" style="min-height:36px;padding:0 8px;font-size:13px" onclick="mReport('${esc(w.w).replace(/'/g,'')}')" title="Nahlásit slovo">⚑</button><button class="iconbtn res-${w.res}" onclick="mCycle(${i})">${lbl[w.res]}</button></div>`).join('')||'<p class="mut">Žádné slovo.</p>'}
+  ${r.open?`<div class="it"><div class="grow"><b>${esc(r.open.w)}</b><div class="small mut">nedokončeno · 0 b.</div></div></div>`:''}
+  ${r.bonus&&r.bonus.res?`<div class="it"><div class="grow"><b>Bonus ${MT[r.bonus.team].n} (${esc(r.bonus.player)})</b><div class="small mut">${r.bonus.res==='ok'?'uhodnuto +'+M.st.ptBonus:r.bonus.why}</div></div><button class="iconbtn res-${r.bonus.res==='ok'?'ok':'skip'}" onclick="mBonusToggle()">${r.bonus.res==='ok'?'✓':'✗'}</button></div>`:''}</div>
+  <p class="mut small" style="text-align:center;margin-top:8px">Klepnutím přepneš ✓ uhodnuto → ↷ přeskočeno → ⚠ porušení. ⚑ nahlásí špatné slovo.</p>
+  <div class="bar"><button class="btn p" style="width:100%" onclick="mConfirm()">Potvrdit výsledky →</button></div></div></div>`}
+ if(M.phase==='board'){const r=M.turns[M.turns.length-1],nt=mTeamNow();
+  return `<div class="full boardbg"><div class="in">${hdr}
+  <div class="hero" style="gap:14px">${M.tiebreak?'<div class="note" style="background:#fff">Remíza! Hraje se rozstřelové kolo.</div>':''}
+  <div class="row" style="gap:12px;width:100%;max-width:460px">${MT.map((x,i)=>`<div class="card grow" style="text-align:center;background:${x.c};padding:20px 10px;box-shadow:0 6px 0 rgba(29,35,64,.15)"><svg width="54" height="54" viewBox="-20 -22 40 44">${meeple(x.c)}</svg><div style="font-weight:900;font-size:20px">${x.n}</div><div style="font-size:56px;font-weight:900;line-height:1">${mScore(i)}</div></div>`).join('')}</div>
+  ${r?`<div class="card" style="width:100%;max-width:460px;text-align:left;font-weight:700"><div>${MT[r.team].n}: ${(s=>(s>0?'+':'')+s)(mPts(Object.assign({},r,{bonus:null}),r.team))} za tah</div>${r.bonus&&r.bonus.res?`<div style="margin-top:6px">Bonus ${MT[r.bonus.team].n}: ${r.bonus.res==='ok'?'uhodnuto (+'+M.st.ptBonus+')':'nevyšlo'} – „${esc(r.bonus.w)}“</div>`:''}</div>`:''}
+  <button class="btn ghost" style="color:#1d2340" onclick="view='mvzstats';render()">📊 Statistiky a opravy</button></div>
+  <div class="bar"><button class="btn p" style="width:100%" onclick="M.phase='handoff';msave();render()">Další tah: ${MT[nt].n} →</button></div></div></div>`}
+ if(M.phase==='over'){const a=mScore(0),b=mScore(1),w=a>b?0:1;
+  return `<div class="full teal on-col"><div class="in"><div class="hero"><div class="pop" style="font-size:90px">🏆</div><h1 style="font-size:38px">Vyhrávají ${MT[w].n.toLowerCase()}!</h1>
+  <div class="row" style="gap:12px;width:100%;max-width:460px">${MT.map((x,i)=>`<div class="card grow" style="text-align:center;background:${x.c}"><div style="font-weight:900">${x.n}</div><div style="font-size:52px;font-weight:900">${mScore(i)}</div></div>`).join('')}</div>
+  <button class="btn ghost" style="color:#1d2340" onclick="view='mvzstats';render()">📊 Statistiky hry</button></div>
+  <div class="bar row"><button class="btn p" onclick="mvzNew(true)">↻ Odveta</button><button class="btn" onclick="view='home';M=null;LS.set('ukaz_mvz2',null);render()">Menu</button></div></div></div>`}
+ return '';
+}
+function mCountHTML(c){const ok=c.words.filter(w=>w.res==='ok').length,sk=c.words.filter(w=>w.res==='skip').length,f=c.words.filter(w=>w.res==='foul').length;return `<span style="color:#0f6a43">✓ ${ok}</span><span style="color:#a52a17">↷ ${sk}</span>${f?`<span style="color:#7a4b00">⚠ ${f}</span>`:''}`}
+function mRenderPlay(){const c=M.cur,el=document.getElementById('mword');if(el){el.textContent=c.word?c.word.w:'';el.parentElement.classList.remove('pop');void el.offsetWidth;el.parentElement.classList.add('pop')}const sc=document.getElementById('mcount');if(sc)sc.innerHTML=mCountHTML(c)}
+function mTickStart(){clearInterval(mtick);let last=-1;mtick=setInterval(()=>{if(!M||!M.cur)return;const l=mLeft(),tot=M.phase==='bonusplay'?M.st.tBon:M.st.tStd;
+ document.querySelectorAll('[data-mt]').forEach(e=>e.textContent=Math.ceil(l));document.querySelectorAll('[data-mbar]').forEach(e=>e.style.width=(l/tot*100)+'%');document.querySelectorAll('[data-low]').forEach(e=>e.classList.toggle('low',l<=5));
+ const s=Math.ceil(l);if(s<=3&&s>0&&s!==last&&M.cur.paused==null){last=s;mbeep('tick')}
+ if(l<=0&&M.cur.paused==null){if(M.phase==='play')mTimeUp();else if(M.phase==='bonusplay')mBonus('time')}},150)}
 function modeHTML(){
  return `<div class="top"><button class="iconbtn" onclick="view='home';render()">←</button><h1 class="grow">Herní režim</h1></div>
  <div class="stack">
   <button class="modecard" onclick="newSetup()"><div class="mi" style="background:var(--yel)">${dsvg('mime',54)}</div><div class="grow"><b>Párty hra</b><span>Kreslení, pantomima a vysvětlování. Týmy postupují po desce.</span></div><span class="arr">→</span></button>
-  <button class="modecard" onclick="view='mvzsetup';render()"><div class="mi" style="background:#ffd3c6"><svg width="60" height="60" viewBox="-30 -26 60 52"><g transform="translate(-9 0) scale(1.15)">${meeple('#7ea6ff')}</g><g transform="translate(10 2) scale(1.15)">${meeple('#ff8a6b')}</g></svg></div><div class="grow"><b>Muži vs ženy</b><span>Muži popisují ženská slova, ženy mužská. Na čas, kdo víc uhodne.</span></div><span class="arr">→</span></button>
+  <button class="modecard" onclick="view='mvzsetup';render()"><div class="mi" style="background:#ffd3c6"><svg width="60" height="60" viewBox="-30 -26 60 52"><g transform="translate(-9 0) scale(1.15)">${meeple('#7ea6ff')}</g><g transform="translate(10 2) scale(1.15)">${meeple('#ff8a6b')}</g></svg></div><div class="grow"><b>Muži vs. ženy</b><span>Muži vysvětlují ženské pojmy, ženy mužské. Na čas, s bonusem pro soupeře.</span></div><span class="arr">→</span></button>
  </div>`}
-function mvzSetupHTML(){
- const col=(t,key)=>`<div class="team" style="background:${MT[t].c}"><div class="hd"><span class="emo">${MT[t].e}</span><b style="font-size:21px;flex:1">${MT[t].n}</b><span style="font-weight:800;opacity:.6">${MS[key].length}</span></div>
-  <form class="row" onsubmit="event.preventDefault();mAdd('${key}',this.querySelector('input'))"><input type="text" placeholder="Jméno a Enter" autocomplete="off" enterkeyhint="done"><button class="iconbtn" style="width:54px;height:54px;background:var(--navy);color:#fff;font-size:26px">+</button></form>
-  <div class="names" style="margin-top:10px">${MS[key].map((p,i)=>`<span class="name">${esc(p)}<i onclick="MS.${key}.splice(${i},1);mssave();render()">✕</i></span>`).join('')}</div></div>`;
- const ok=MS.men.length>=2&&MS.women.length>=2;
- return `<div class="top"><button class="iconbtn" onclick="view='mode';render()">←</button><h1 class="grow">Muži vs ženy</h1></div>
- ${col(0,'men')}${col(1,'women')}
- <h3>Počet kol pro každý tým</h3><div class="seg">${[3,5,7].map(k=>`<button class="${MS.rounds===k?'on':''}" onclick="MS.rounds=${k};mssave();render()">${k} kol</button>`).join('')}</div>
- <div class="card" style="margin-top:16px;font-weight:700;line-height:1.5;font-size:15px">⏱ 60 s na kolo, slova jdou za sebou<br>✓ uhodnuté slovo +1 · ✗ přeskočené −1<br>🕵️ Z přeskočených si soupeřky/soupeři jedno vyberou – na krádež mají jeden pokus (+1)</div>
- ${ok?'':'<p class="mut small" style="text-align:center;margin-top:10px">V každém týmu aspoň 2 hráči.</p>'}
- <div class="bar"><button class="btn p" style="width:100%" ${ok?'':'disabled'} onclick="mvzNew()">Hrajeme! →</button></div>`}
-function mAdd(key,inp){const v=inp.value.trim();if(v&&!MS[key].includes(v)){MS[key].push(v);mssave()}render();const f=document.querySelectorAll('.team input')[key==='men'?0:1];if(f)f.focus()}
-function mScoreBar(){return `<div class="row" style="gap:8px">${MT.map((t,i)=>`<div class="spill" style="background:${t.c};${M.ti===i&&M.phase!=='over'?'border-color:#1d2340':''}">${t.e} ${mScore(i)}</div>`).join('')}</div>`}
-function mvzHTML(){
- const t=M.ti,T=MT[t],p=mPlayers(t)[M.ex[t]];
- const hdr=`<div class="top"><button class="iconbtn lt" onclick="if(confirm('Odejít do menu? Hra se uloží.')){view='home';render()}">←</button><div class="grow"><div style="font-weight:900;font-size:20px;line-height:1.1">Muži vs ženy</div><div style="font-weight:800;opacity:.6">Kolo ${M.round} z ${M.rounds}</div></div>${mScoreBar()}</div>`;
- if(M.phase==='handoff')return `<div class="full on-col" style="background:${T.c}"><div class="in">${hdr}
-  <div class="hero" style="gap:8px"><div class="discicon pop" style="font-size:90px;line-height:1">${T.e}</div><div class="discname">${T.n}</div>
-  <div style="font-weight:800;opacity:.7;font-size:18px;margin-top:10px">popisuje</div><div style="font-size:40px;font-weight:900">${esc(p)}</div>
-  <div class="card" style="margin-top:10px;font-weight:800;background:rgba(255,255,255,.7)">Hádáte ${T.what}. 60 sekund, co nejvíc slov.</div>${M.note?`<div class="note">${M.note}</div>`:''}</div>
-  <div class="bar"><button class="btn p" style="width:100%" onclick="mStart()">▶ Start · 60 s</button></div></div></div>`;
- if(M.phase==='play'){const c=M.cur,ok=c.words.filter(w=>w.ok).length;
-  return `<div class="full on-col" style="background:${T.c}"><div class="in">
-  <div class="top"><div class="tnum" data-mt>${Math.ceil(mLeft())}</div><div class="grow"><div style="height:10px;border-radius:5px;background:rgba(0,0,0,.12);overflow:hidden"><div data-mbar style="height:100%;background:#1d2340;width:${mLeft()/60*100}%;transition:width .2s linear"></div></div></div><button class="iconbtn lt" onclick="mPause()">${c.paused!=null?'▶':'⏸'}</button></div>
-  <div class="hero"><div style="font-weight:900;opacity:.55;letter-spacing:1.4px;font-size:13px">${esc(p).toUpperCase()} POPISUJE</div>
-  <div class="termcard" style="padding:40px 20px"><div class="tt" id="mword" style="font-size:clamp(34px,9vw,52px)">${esc(c.word)}</div></div>
-  <div id="mcount" class="row" style="justify-content:center;gap:22px;font-weight:900;font-size:22px"><span style="color:#0f7a4d">✓ ${ok}</span><span style="color:#b3321f">✗ ${c.words.length-ok}</span></div>
-  ${c.paused!=null?'<div class="state">Pauza</div>':''}</div>
-  <div class="bar row"><button class="btn no" style="min-height:76px" onclick="mAnswer(false)">✗ Dál <span class="op">−1</span></button><button class="btn ok" style="min-height:76px" onclick="mAnswer(true)">✓ Mám <span class="op">+1</span></button></div></div></div>`}
- if(M.phase==='review'){const c=M.cur,sum=c.words.reduce((a,w)=>a+(w.ok?1:-1),0);
-  return `<div class="full" style="background:var(--bg)"><div class="in">${hdr}
-  <div style="text-align:center;margin:6px 0 14px"><div style="font-size:15px;font-weight:800;opacity:.6">Čas! ${T.n} v tomhle kole</div><div style="font-size:64px;font-weight:900;line-height:1">${sum>0?'+':''}${sum}</div></div>
-  <div class="card list">${c.words.map((w,i)=>`<div class="it"><b class="grow">${esc(w.w)}</b><button class="iconbtn" style="background:${w.ok?'var(--ok)':'var(--no)'};color:#1d2340" onclick="M.cur.words[${i}].ok=!M.cur.words[${i}].ok;msave();render()">${w.ok?'✓':'✗'}</button></div>`).join('')||'<p class="mut">Žádné slovo.</p>'}</div>
-  <p class="mut small" style="text-align:center;margin-top:8px">Klepnutím na ✓/✗ výsledek opravíte.</p>
-  <div class="bar"><button class="btn p" style="width:100%" onclick="mReviewDone()">Potvrdit →</button></div></div></div>`}
- if(M.phase==='steal'||M.phase==='stealplay'||M.phase==='stealhand'){const r=M.log[M.log.length-1],o=1-r.team,O=MT[o],sp=mPlayers(o)[M.st[o]],sk=r.words.filter(w=>!w.ok);
-  if(M.phase==='stealhand')return `<div class="full on-col" style="background:${O.c}"><div class="in">${hdr}
-  <div class="hero" style="gap:10px"><div style="font-size:70px" class="pop">🕵️</div><div class="discname" style="font-size:44px">Krádež!</div>
-  <div style="font-weight:800;font-size:18px;opacity:.75">Předej telefon</div><div style="font-size:40px;font-weight:900">${esc(sp)}</div>
-  <div style="font-weight:700;opacity:.65;max-width:360px">${sk.length} ${sk.length===1?'slovo':sk.length<5?'slova':'slov'} na výběr. Ostatní se nedívají 🙈</div></div>
-  <div class="bar stack"><button class="btn p" onclick="M.phase='steal';msave();render()">Jsem ${esc(sp)} – ukázat slova</button><button class="btn ghost" style="color:#1d2340" onclick="M.phase='board';msave();render()">Přeskočit krádež</button></div></div></div>`;
-  if(M.phase==='steal')return `<div class="full on-col" style="background:${O.c}"><div class="in">${hdr}
-  <div class="hero" style="gap:10px"><div style="font-size:70px" class="pop">🕵️</div><div class="discname" style="font-size:44px">Krádež!</div>
-  <div style="font-weight:800;font-size:18px;opacity:.75">${O.n} – telefon dostává <b>${esc(sp)}</b></div>
-  <div style="font-weight:700;opacity:.65;max-width:360px">Vyber jedno slovo, které ${MT[r.team].n.toLowerCase()} nedali. Popiš ho svému týmu – mají jeden pokus.</div>
-  <div class="stack" style="width:100%;max-width:440px;margin-top:6px">${sk.map((w,i)=>`<button class="btn" onclick="mPickSteal(${i})">${esc(w.w)}</button>`).join('')}</div></div>
-  <div class="bar"><button class="btn ghost" style="width:100%;color:#1d2340" onclick="M.phase='board';msave();render()">Přeskočit krádež</button></div></div></div>`;
-  return `<div class="full on-col" style="background:${O.c}"><div class="in">${hdr}
-  <div class="hero"><div style="font-weight:900;opacity:.55;letter-spacing:1.4px;font-size:13px">${esc(sp).toUpperCase()} POPISUJE · JEDEN POKUS</div>
-  <div class="termcard" style="padding:40px 20px"><div class="tt" style="font-size:clamp(34px,9vw,52px)">${esc(M.stealWord)}</div></div></div>
-  <div class="bar row"><button class="btn no" onclick="mSteal(false)">✗ Nevyšlo</button><button class="btn ok" onclick="mSteal(true)">✓ Ukradeno +1</button></div></div></div>`}
- if(M.phase==='board'){const r=M.log[M.log.length-1],sum=r.words.reduce((a,w)=>a+(w.ok?1:-1),0);
-  return `<div class="full boardbg"><div class="in">${hdr}
-  <div class="hero" style="gap:14px"><div class="row" style="gap:12px;width:100%;max-width:460px">${MT.map((x,i)=>`<div class="card grow" style="text-align:center;background:${x.c};padding:22px 10px;box-shadow:0 6px 0 rgba(29,35,64,.15)"><div style="font-size:44px">${x.e}</div><div style="font-weight:900;font-size:20px">${x.n}</div><div style="font-size:56px;font-weight:900;line-height:1">${mScore(i)}</div></div>`).join('')}</div>
-  <div class="card" style="width:100%;max-width:460px;text-align:left;font-weight:700"><div>${MT[r.team].e} ${MT[r.team].n}: ${sum>0?'+':''}${sum} za kolo</div>${r.steal?`<div style="margin-top:6px">🕵️ ${MT[r.steal.team].n} ${r.steal.ok?'ukradli':'neukradli'} „${esc(r.steal.word)}“${r.steal.ok?' (+1)':''}</div>`:''}</div></div>
-  <div class="bar"><button class="btn p" style="width:100%" onclick="mNext()">${M.ti===1&&M.round>=M.rounds?'Výsledky →':'Další kolo →'}</button></div></div></div>`}
- if(M.phase==='over'){const a=mScore(0),b=mScore(1),w=a===b?null:a>b?0:1;
-  return `<div class="full teal on-col"><div class="in"><div class="hero"><div class="pop" style="font-size:90px">🏆</div><h1 style="font-size:40px">${w==null?'Remíza!':`Vyhrávají ${MT[w].n.toLowerCase()}!`}</h1>
-  <div class="row" style="gap:12px;width:100%;max-width:460px">${MT.map((x,i)=>`<div class="card grow" style="text-align:center;background:${x.c}"><div style="font-size:40px">${x.e}</div><div style="font-weight:900">${x.n}</div><div style="font-size:52px;font-weight:900">${mScore(i)}</div></div>`).join('')}</div></div>
-  <div class="bar row"><button class="btn p" onclick="mvzNew()">↻ Hrát znovu</button><button class="btn" onclick="M=null;LS.set('ukaz_mvz',null);view='home';render()">Menu</button></div></div></div>`}
- return '';
-}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='mvz'&&M&&(M.phase==='play'||M.phase==='bonusplay')){mWake(true);render()}});
 
 document.addEventListener('selectstart',e=>{if(!(e.target.closest&&e.target.closest('input')))e.preventDefault()});
 document.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('.cvbox'))e.preventDefault()},{passive:false});
