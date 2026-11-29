@@ -892,9 +892,10 @@ Pán prstenů|Popkultura|3`;
 const mParse=(raw,side)=>raw.trim().split('\n').map(l=>{const [w,cat,d]=l.split('|');return {w,cat,d:+d,side}});
 const MVZ_DB={f:mParse(MVZ_F_RAW,'f'),m:mParse(MVZ_M_RAW,'m')};
 const MT=[{n:'Muži',c:'#7ea6ff',side:'f',what:'ženské pojmy'},{n:'Ženy',c:'#ff8a6b',side:'m',what:'mužské pojmy'}];
-const MDEF={men:[],women:[],tStd:60,tBon:15,bonusGuesses:1,ptOk:1,ptSkip:-1,ptBonus:1,diff:'mix',endBy:'rounds',rounds:10,target:20,start:'random',bonus:true,sound:true,vibrate:true,custom:{f:'',m:''}};
+const MDEF={men:[],women:[],tStd:60,tBon:30,bonusGuesses:1,ptOk:1,ptSkip:-1,ptBonus:1,diff:'mix',endBy:'rounds',rounds:10,target:20,start:'random',bonus:true,sound:true,vibrate:true,custom:{f:'',m:''}};
 let MS=Object.assign({},MDEF,LS.get('ukaz_mvz_set2',{}));MS.custom=Object.assign({f:'',m:''},MS.custom||{});
-let M=LS.get('ukaz_mvz2',null),mtick=null,wakeLock=null,mStatsBack=null;
+Object.assign(MS,{bonus:true,tBon:30,bonusGuesses:1,ptBonus:1,ptSkip:-1,ptOk:1,start:'random'});
+let M=LS.get('ukaz_mvz2',null);if(M)M.st.tBon=30;let mtick=null,wakeLock=null,mStatsBack=null;
 const msave=()=>LS.set('ukaz_mvz2',M),mssave=()=>LS.set('ukaz_mvz_set2',MS);
 const mnorm=w=>w.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'');
 const mStem=w=>mnorm(w).slice(0,Math.max(4,mnorm(w).length-2));
@@ -956,11 +957,11 @@ function mConfirm(){const r=M.pending;M.turns.push(r);M.pending=null;M.ex[r.team
   if(done&&a!==b){M.phase='over';M.ended=Date.now();const hist=LS.get('ukaz_mvz_games',[]);hist.unshift({at:M.ended,score:[a,b],winner:a>b?0:1,rounds:n,men:M.order[0],women:M.order[1]});LS.set('ukaz_mvz_games',hist.slice(0,30));msave();render();return}
   if(done&&a===b)M.tiebreak=true}
  M.phase='board';msave();render()}
-function mCycle(i){const w=M.pending.words[i];w.res=w.res==='ok'?'skip':w.res==='skip'?'foul':'ok';msave();render()}
+function mCycle(i){const w=M.pending.words[i];w.res=w.res==='ok'?'skip':'ok';msave();render()}
 function mBonusToggle(){const b=M.pending.bonus;b.res=b.res==='ok'?'fail':'ok';msave();render()}
 function mReport(w){const a=LS.get('ukaz_mvz_reports',[]);if(!a.includes(w)){a.push(w);LS.set('ukaz_mvz_reports',a)}render()}
 // oprava již potvrzeného tahu (z historie tahů ve statistikách)
-function mFix(ti,wi){const r=M.turns[ti];if(wi==='b'){r.bonus.res=r.bonus.res==='ok'?'fail':'ok'}else{const w=r.words[wi];w.res=w.res==='ok'?'skip':w.res==='skip'?'foul':'ok'}
+function mFix(ti,wi){const r=M.turns[ti];if(wi==='b'){r.bonus.res=r.bonus.res==='ok'?'fail':'ok'}else{const w=r.words[wi];w.res=w.res==='ok'?'skip':'ok'}
  if(M.phase==='over'){const a=mScore(0),b=mScore(1);if(a===b){M.phase='board';M.tiebreak=true}}msave();render()}
 
 // ---------- statistiky ----------
@@ -980,12 +981,12 @@ function mStats(){
 const pct=(a,b)=>b?Math.round(a/b*100)+' %':'–';const avg=a=>a.length?(a.reduce((x,y)=>x+y,0)/a.length/1000).toFixed(1)+' s':'–';
 function mStatsHTML(){const s=mStats();
  const teamCard=i=>{const t=s.T[i],all=t.ok+t.skip+t.foul;return `<div class="card" style="background:${MT[i].c};margin-bottom:10px"><div class="row" style="margin-bottom:8px"><b style="font-size:20px" class="grow">${MT[i].n}</b><b style="font-size:28px">${mScore(i)}</b></div>
-  <div class="sgrid"><div><b>${t.ok}</b>uhodnuto</div><div><b>${t.skip}</b>přeskočeno</div><div><b>${t.foul}</b>porušení</div><div><b>${pct(t.ok,all)}</b>úspěšnost</div><div><b>${t.turns?(t.ok/t.turns).toFixed(1):'–'}</b>slov/tah</div><div><b>${t.max}</b>max za tah</div><div><b>${avg(t.ms)}</b>na slovo</div><div><b>${t.bOk}/${t.bOk+t.bFail}</b>bonusy</div></div>
+  <div class="sgrid"><div><b>${t.ok}</b>uhodnuto</div><div><b>${t.skip}</b>přeskočeno</div><div><b>${pct(t.ok,all)}</b>úspěšnost</div><div><b>${t.turns?(t.ok/t.turns).toFixed(1):'–'}</b>slov/tah</div><div><b>${t.max}</b>max za tah</div><div><b>${avg(t.ms)}</b>na slovo</div><div><b>${t.bOk}/${t.bOk+t.bFail}</b>bonusy</div></div>
   ${Object.keys(t.cats).length?`<div class="small" style="margin-top:8px;font-weight:700;opacity:.75">${Object.entries(t.cats).sort((a,b)=>b[1].n-a[1].n).map(([k,c])=>`${esc(k)} ${pct(c.ok,c.n)}`).join(' · ')}</div>`:''}</div>`};
  return `<div class="top"><button class="iconbtn" onclick="view='mvz';render()">←</button><h1 class="grow">Statistiky</h1></div>
  ${teamCard(0)}${teamCard(1)}
  ${s.best?`<div class="card" style="margin-bottom:10px">🏅 Nejlepší vysvětlující: <b>${esc(s.best.n)}</b> (${s.best.pts>0?'+':''}${s.best.pts} b.)</div>`:''}
- <h3>Hráči – standardní tahy</h3><div class="card list">${s.players.filter(p=>p.turns).map(p=>`<div class="it"><span class="dot" style="background:${MT[p.t].c}"></span><b class="grow">${esc(p.n)}</b><span class="small mut">${p.ok}✓ ${p.skip}↷ ${p.foul}⚠ · max ${p.max} · ${avg(p.ms)}</span><b style="min-width:34px;text-align:right">${p.pts}</b></div>`).join('')||'<p class="mut">Zatím nic.</p>'}</div>
+ <h3>Hráči – standardní tahy</h3><div class="card list">${s.players.filter(p=>p.turns).map(p=>`<div class="it"><span class="dot" style="background:${MT[p.t].c}"></span><b class="grow">${esc(p.n)}</b><span class="small mut">${p.ok}✓ ${p.skip}↷ · max ${p.max} · ${avg(p.ms)}</span><b style="min-width:34px;text-align:right">${p.pts}</b></div>`).join('')||'<p class="mut">Zatím nic.</p>'}</div>
  <h3>Hráči – bonusové pokusy</h3><div class="card list">${s.players.filter(p=>p.bOk+p.bFail).map(p=>`<div class="it"><span class="dot" style="background:${MT[p.t].c}"></span><b class="grow">${esc(p.n)}</b><span>${p.bOk} ✓ · ${p.bFail} ✗</span></div>`).join('')||'<p class="mut small">Zatím žádný bonus.</p>'}</div>
  <h3>Nejobtížnější slova</h3><div class="card chips">${s.miss.length||s.slow.length?[...s.miss.map(h=>`<span class="chip hw">${esc(h.w)}<small>${h.why}</small></span>`),...s.slow.map(h=>`<span class="chip hw">${esc(h.w)}<small>${(h.ms/1000).toFixed(0)} s</small></span>`)].join(' '):'<span class="mut small">Zatím nic.</span>'}</div>
  <h3>Historie tahů (klepnutím opravíš)</h3><div class="card list">${M.turns.map((r,ti)=>`<div class="it" style="flex-wrap:wrap;gap:6px"><b style="width:100%">${MT[r.team].n} · ${esc(r.player)} · kolo ${r.round}: ${mPts(Object.assign({},r,{bonus:null}),r.team)}</b>${r.words.map((w,wi)=>`<span class="chip res-${w.res}" onclick="mFix(${ti},${wi})">${esc(w.w)}</span>`).join(' ')}${r.bonus&&r.bonus.res?`<span class="chip res-${r.bonus.res==='ok'?'ok':'skip'}" onclick="mFix(${ti},'b')">bonus ${MT[r.bonus.team].n}: ${esc(r.bonus.w)}</span>`:''}</div>`).reverse().join('')||'<p class="mut small">Zatím nic.</p>'}</div>`}
@@ -1007,11 +1008,6 @@ function mvzSetupHTML(){
  <p class="mut small" style="text-align:center;margin-top:6px">${pf} ženských a ${pm} mužských pojmů</p>
  <details><summary>⚙️ Pokročilé nastavení</summary>
   <h3 style="margin-top:4px">Čas na tah</h3>${seg([45,60,90],'tStd',v=>v+' s')}
-  <h3>Bonusové pokusy</h3>${seg([true,false],'bonus',v=>v?'Zapnuté':'Vypnuté')}
-  ${MS.bonus?`<h3>Čas na bonus</h3>${seg([10,15,20,30],'tBon',v=>v+' s')}<h3>Počet bonusových odpovědí</h3>${seg([1,2,3],'bonusGuesses')}<h3>Body za bonus</h3>${seg([1,2],'ptBonus',v=>'+'+v)}`:''}
-  <h3>Penalizace za přeskočení</h3>${seg([-1,0],'ptSkip',v=>v?'−1':'Bez penalizace')}
-  <h3>Body za uhodnuté slovo</h3>${seg([1,2],'ptOk',v=>'+'+v)}
-  <h3>Začíná</h3>${seg(['random',0,1],'start',v=>v==='random'?'Náhodně':MT[v].n)}
   <h3>Zvuk a vibrace</h3><div class="row">${seg([true,false],'sound',v=>v?'🔊 Zvuk':'🔇')}${seg([true,false],'vibrate',v=>v?'📳 Vibrace':'Bez vibrací')}</div>
   <h3>Vlastní slova – pro muže (ženské pojmy)</h3><textarea class="ta" placeholder="Jedno slovo na řádek" oninput="MS.custom.f=this.value;mssave()">${esc(MS.custom.f)}</textarea>
   <h3>Vlastní slova – pro ženy (mužské pojmy)</h3><textarea class="ta" placeholder="Jedno slovo na řádek" oninput="MS.custom.m=this.value;mssave()">${esc(MS.custom.m)}</textarea>
@@ -1040,8 +1036,7 @@ function mvzHTML(){
   <div class="hero"><div style="font-weight:900;opacity:.55;letter-spacing:1.4px;font-size:13px">${esc(c.player).toUpperCase()} VYSVĚTLUJE</div>
   ${c.paused!=null?`<div class="termcard" style="padding:38px 20px"><div class="tt" style="opacity:.35">Pauza – slovo je skryté</div></div><button class="btn p" onclick="mPause()">▶ Pokračovat</button>`:mWordCard(c.word?c.word.w:'')}
   <div id="mcount" class="row" style="justify-content:center;gap:22px;font-weight:900;font-size:22px">${mCountHTML(c)}</div></div>
-  <div class="bar stack"><div class="row"><button class="btn no btn2" onclick="mAnswer('skip')" ${c.paused!=null?'disabled':''}>↷ Přeskočit <span class="op">${M.st.ptSkip||'0'}</span></button><button class="btn ok btn2" onclick="mAnswer('ok')" ${c.paused!=null?'disabled':''}>✓ Uhodnuto <span class="op">+${M.st.ptOk}</span></button></div>
-  <button class="btn ghost" style="color:#1d2340;min-height:40px" onclick="mAnswer('foul')" ${c.paused!=null?'disabled':''}>⚠ Porušení pravidel (−1)</button></div></div></div>`}
+  <div class="bar stack"><div class="row"><button class="btn no btn2" onclick="mAnswer('skip')" ${c.paused!=null?'disabled':''}>↷ Přeskočit <span class="op">${M.st.ptSkip||'0'}</span></button><button class="btn ok btn2" onclick="mAnswer('ok')" ${c.paused!=null?'disabled':''}>✓ Uhodnuto <span class="op">+${M.st.ptOk}</span></button></div></div></div></div>`}
  if(M.phase==='bonushand'){const b=M.pending.bonus,O=MT[b.team];
   return `<div class="full on-col" style="background:${O.c}"><div class="in">${hdr}
   <div class="hero" style="gap:10px"><div class="discname" style="font-size:44px" class="pop">Bonus!</div>
@@ -1055,8 +1050,7 @@ function mvzHTML(){
   <div class="hero"><div style="font-weight:900;opacity:.55;letter-spacing:1.4px;font-size:13px">BONUS · ${esc(b.player).toUpperCase()} VYSVĚTLUJE</div>
   ${c.paused!=null?`<div class="termcard" style="padding:38px 20px"><div class="tt" style="opacity:.35">Pauza – slovo je skryté</div></div>`:mWordCard(b.w)}
   <div style="font-weight:800;opacity:.7">${c.guesses===1?'Zbývá jeden pokus':'Zbývají '+c.guesses+' pokusy'}</div></div>
-  <div class="bar stack"><div class="row"><button class="btn no" onclick="mBonus('wrong')" ${c.paused!=null?'disabled':''}>✗ Špatně</button><button class="btn ok" onclick="mBonus('ok')" ${c.paused!=null?'disabled':''}>✓ ${b.team?"Uhodly":"Uhodli"} +${M.st.ptBonus}</button></div>
-  <button class="btn ghost" style="color:#1d2340;min-height:40px" onclick="mBonus('foul')">⚠ Porušení pravidel</button></div></div></div>`}
+  <div class="bar stack"><div class="row"><button class="btn no" onclick="mBonus('wrong')" ${c.paused!=null?'disabled':''}>✗ Špatně</button><button class="btn ok" onclick="mBonus('ok')" ${c.paused!=null?'disabled':''}>✓ ${b.team?"Uhodly":"Uhodli"} +${M.st.ptBonus}</button></div></div></div></div>`}
  if(M.phase==='review'){const r=M.pending,T=MT[r.team],sum=mPts(Object.assign({},r,{bonus:null}),r.team),rep=LS.get('ukaz_mvz_reports',[]);
   const lbl={ok:'✓',skip:'↷',foul:'⚠'};
   return `<div class="full" style="background:var(--bg)"><div class="in">${hdr}
@@ -1064,7 +1058,7 @@ function mvzHTML(){
   <div class="card list">${r.words.map((w,i)=>`<div class="it"><div class="grow"><b>${esc(w.w)}</b><div class="small mut">${esc(w.cat)} · ${'●'.repeat(w.d)}${rep.includes(w.w)?' · nahlášeno':''}</div></div><button class="btn ghost" style="min-height:36px;padding:0 8px;font-size:13px" onclick="mReport('${esc(w.w).replace(/'/g,'')}')" title="Nahlásit slovo">⚑</button><button class="iconbtn res-${w.res}" onclick="mCycle(${i})">${lbl[w.res]}</button></div>`).join('')||'<p class="mut">Žádné slovo.</p>'}
   ${r.open?`<div class="it"><div class="grow"><b>${esc(r.open.w)}</b><div class="small mut">nedokončeno · 0 b.</div></div></div>`:''}
   ${r.bonus&&r.bonus.res?`<div class="it"><div class="grow"><b>Bonus ${MT[r.bonus.team].n} (${esc(r.bonus.player)})</b><div class="small mut">${r.bonus.res==='ok'?'uhodnuto +'+M.st.ptBonus:r.bonus.why}</div></div><button class="iconbtn res-${r.bonus.res==='ok'?'ok':'skip'}" onclick="mBonusToggle()">${r.bonus.res==='ok'?'✓':'✗'}</button></div>`:''}</div>
-  <p class="mut small" style="text-align:center;margin-top:8px">Klepnutím přepneš ✓ uhodnuto → ↷ přeskočeno → ⚠ porušení. ⚑ nahlásí špatné slovo.</p>
+  <p class="mut small" style="text-align:center;margin-top:8px">Klepnutím přepneš ✓ uhodnuto / ↷ přeskočeno. ⚑ nahlásí špatné slovo.</p>
   <div class="bar"><button class="btn p" style="width:100%" onclick="mConfirm()">Potvrdit výsledky →</button></div></div></div>`}
  if(M.phase==='board'){const r=M.turns[M.turns.length-1],nt=mTeamNow();
   return `<div class="full boardbg"><div class="in">${hdr}
