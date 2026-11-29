@@ -1,0 +1,5156 @@
+[
+ {
+  "id": "znas_0001",
+  "otazka": "Co nejraději dělám po náročném dni?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Jdu spát"
+   },
+   {
+    "id": "b",
+    "text": "Dám si dobré jídlo"
+   },
+   {
+    "id": "c",
+    "text": "Pustím si seriál"
+   },
+   {
+    "id": "d",
+    "text": "Vyrazím ven"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference",
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "vecer"
+ },
+ {
+  "id": "znas_0002",
+  "otazka": "Co bych udělal(a) jako první, kdybych vyhrál(a) deset milionů?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Koupil(a) bydlení"
+   },
+   {
+    "id": "b",
+    "text": "Vyrazil(a) na cestu kolem světa"
+   },
+   {
+    "id": "c",
+    "text": "Dal(a) výpověď"
+   },
+   {
+    "id": "d",
+    "text": "Většinu investoval(a)"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Hypotetické situace"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "penize"
+ },
+ {
+  "id": "znas_0003",
+  "otazka": "Jakou snídani si vyberu, když můžu cokoliv?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Sladké palačinky"
+   },
+   {
+    "id": "b",
+    "text": "Vajíčka a slanina"
+   },
+   {
+    "id": "c",
+    "text": "Jen kafe"
+   },
+   {
+    "id": "d",
+    "text": "Ovoce a jogurt"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "jidlo"
+ },
+ {
+  "id": "znas_0004",
+  "otazka": "Kde bych nejradši strávil(a) dovolenou?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "U moře"
+   },
+   {
+    "id": "b",
+    "text": "Na horách"
+   },
+   {
+    "id": "c",
+    "text": "Ve velkoměstě"
+   },
+   {
+    "id": "d",
+    "text": "Doma na gauči"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "dovolena"
+ },
+ {
+  "id": "znas_0005",
+  "otazka": "Co mě nejvíc naštve v obchodě?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Pomalá fronta"
+   },
+   {
+    "id": "b",
+    "text": "Někdo mi stojí za zády"
+   },
+   {
+    "id": "c",
+    "text": "Chybí, co chci"
+   },
+   {
+    "id": "d",
+    "text": "Hlučná hudba"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "nervy"
+ },
+ {
+  "id": "znas_0006",
+  "otazka": "Jak trávím ideální neděli?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Do oběda v posteli"
+   },
+   {
+    "id": "b",
+    "text": "Výlet do přírody"
+   },
+   {
+    "id": "c",
+    "text": "Návštěva rodiny nebo přátel"
+   },
+   {
+    "id": "d",
+    "text": "Konečně uklízím"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference",
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "vikend"
+ },
+ {
+  "id": "znas_0007",
+  "otazka": "Jakou superschopnost bych si vybral(a)?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Létání"
+   },
+   {
+    "id": "b",
+    "text": "Neviditelnost"
+   },
+   {
+    "id": "c",
+    "text": "Čtení myšlenek"
+   },
+   {
+    "id": "d",
+    "text": "Teleportace"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Hypotetické situace"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "superschopnost"
+ },
+ {
+  "id": "znas_0008",
+  "otazka": "Co dělám, když se nemůžu rozhodnout?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Hodím si mincí"
+   },
+   {
+    "id": "b",
+    "text": "Zeptám se kamaráda"
+   },
+   {
+    "id": "c",
+    "text": "Udělám si tabulku"
+   },
+   {
+    "id": "d",
+    "text": "Odložím to"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "rozhodovani"
+ },
+ {
+  "id": "znas_0009",
+  "otazka": "Jaké zvíře mi je nejsympatičtější?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Pes"
+   },
+   {
+    "id": "b",
+    "text": "Kočka"
+   },
+   {
+    "id": "c",
+    "text": "Něco exotického"
+   },
+   {
+    "id": "d",
+    "text": "Žádné, děkuji"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "zvirata"
+ },
+ {
+  "id": "znas_0010",
+  "otazka": "Co je pro mě nejhorší domácí práce?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Žehlení"
+   },
+   {
+    "id": "b",
+    "text": "Mytí nádobí"
+   },
+   {
+    "id": "c",
+    "text": "Vytírání"
+   },
+   {
+    "id": "d",
+    "text": "Věšení prádla"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference",
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "domacnost"
+ },
+ {
+  "id": "znas_0011",
+  "otazka": "Kdy jsem nejproduktivnější?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Brzy ráno"
+   },
+   {
+    "id": "b",
+    "text": "Dopoledne"
+   },
+   {
+    "id": "c",
+    "text": "Odpoledne"
+   },
+   {
+    "id": "d",
+    "text": "Pozdě v noci"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "rano"
+ },
+ {
+  "id": "znas_0012",
+  "otazka": "Co bych si vzal(a) na pustý ostrov?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Nůž"
+   },
+   {
+    "id": "b",
+    "text": "Knihu"
+   },
+   {
+    "id": "c",
+    "text": "Telefon se solární nabíječkou"
+   },
+   {
+    "id": "d",
+    "text": "Zásobu jídla"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Hypotetické situace"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "ostrov"
+ },
+ {
+  "id": "znas_0013",
+  "otazka": "Jak reaguju, když mi někdo předbíhá ve frontě?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Hned ho upozorním"
+   },
+   {
+    "id": "b",
+    "text": "Nahlas si povzdechnu"
+   },
+   {
+    "id": "c",
+    "text": "Nechám to být"
+   },
+   {
+    "id": "d",
+    "text": "Zuřím potichu"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "nervy"
+ },
+ {
+  "id": "znas_0014",
+  "otazka": "Který žánr filmu si pustím nejčastěji?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Komedie"
+   },
+   {
+    "id": "b",
+    "text": "Thriller nebo horor"
+   },
+   {
+    "id": "c",
+    "text": "Romantický film"
+   },
+   {
+    "id": "d",
+    "text": "Dokument"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "film"
+ },
+ {
+  "id": "znas_0015",
+  "otazka": "Co mi nejvíc chutná na grilovačce?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Klobása"
+   },
+   {
+    "id": "b",
+    "text": "Steak"
+   },
+   {
+    "id": "c",
+    "text": "Grilovaná zelenina"
+   },
+   {
+    "id": "d",
+    "text": "Hlavně omáčky a pečivo"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "jidlo"
+ },
+ {
+  "id": "znas_0016",
+  "otazka": "Jak se chovám, když jsem nemocný(á)?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Statečně funguju dál"
+   },
+   {
+    "id": "b",
+    "text": "Umírám a potřebuji péči"
+   },
+   {
+    "id": "c",
+    "text": "Spím celý den"
+   },
+   {
+    "id": "d",
+    "text": "Googluju diagnózy"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "nemoc"
+ },
+ {
+  "id": "znas_0017",
+  "otazka": "Co mě nejspíš rozesměje?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Trapné situace"
+   },
+   {
+    "id": "b",
+    "text": "Černý humor"
+   },
+   {
+    "id": "c",
+    "text": "Slovní hříčky"
+   },
+   {
+    "id": "d",
+    "text": "Zvířecí videa"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "humor"
+ },
+ {
+  "id": "znas_0018",
+  "otazka": "Co si objednám v kavárně?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Klasické espresso"
+   },
+   {
+    "id": "b",
+    "text": "Něco s mlékem a sirupem"
+   },
+   {
+    "id": "c",
+    "text": "Čaj"
+   },
+   {
+    "id": "d",
+    "text": "Jen dort"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "kafe"
+ },
+ {
+  "id": "znas_0019",
+  "otazka": "Jaká je moje největší slabost u jídla?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Čokoláda"
+   },
+   {
+    "id": "b",
+    "text": "Chipsy"
+   },
+   {
+    "id": "c",
+    "text": "Pizza"
+   },
+   {
+    "id": "d",
+    "text": "Zmrzlina"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "jidlo"
+ },
+ {
+  "id": "znas_0020",
+  "otazka": "Jak nejčastěji přicházím na schůzky?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "S předstihem"
+   },
+   {
+    "id": "b",
+    "text": "Přesně na minutu"
+   },
+   {
+    "id": "c",
+    "text": "Pár minut pozdě"
+   },
+   {
+    "id": "d",
+    "text": "Hodně pozdě, ale s výmluvou"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "dochvilnost"
+ },
+ {
+  "id": "znas_0021",
+  "otazka": "Co dělám jako první po probuzení?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Kontroluju telefon"
+   },
+   {
+    "id": "b",
+    "text": "Jdu na kafe"
+   },
+   {
+    "id": "c",
+    "text": "Odkládám budík"
+   },
+   {
+    "id": "d",
+    "text": "Hned vstanu a jdu"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "rano"
+ },
+ {
+  "id": "znas_0022",
+  "otazka": "Jak bych strávil(a) volný den bez telefonu?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Užil(a) bych si to"
+   },
+   {
+    "id": "b",
+    "text": "Hledal(a) bych ho každých pět minut"
+   },
+   {
+    "id": "c",
+    "text": "Četl(a) bych"
+   },
+   {
+    "id": "d",
+    "text": "Nudil(a) bych se"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "telefon"
+ },
+ {
+  "id": "znas_0023",
+  "otazka": "Jakou roli bych měl(a) v hororovém filmu?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Zemře jako první"
+   },
+   {
+    "id": "b",
+    "text": "Přežije do konce"
+   },
+   {
+    "id": "c",
+    "text": "Ten, kdo ví, co se děje"
+   },
+   {
+    "id": "d",
+    "text": "Zrádce"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Hypotetické situace",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "film"
+ },
+ {
+  "id": "znas_0024",
+  "otazka": "Co bych dělal(a) při zombie apokalypse?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Vedl(a) bych skupinu"
+   },
+   {
+    "id": "b",
+    "text": "Schoval(a) se a čekal(a)"
+   },
+   {
+    "id": "c",
+    "text": "Hledal(a) zásoby"
+   },
+   {
+    "id": "d",
+    "text": "Stal(a) bych se zombie hned"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Hypotetické situace",
+   "Absurdní otázky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "apokalypsa"
+ },
+ {
+  "id": "znas_0025",
+  "otazka": "Jaký typ dárku mě nejvíc potěší?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Zážitek"
+   },
+   {
+    "id": "b",
+    "text": "Něco praktického"
+   },
+   {
+    "id": "c",
+    "text": "Ručně vyrobený dárek"
+   },
+   {
+    "id": "d",
+    "text": "Peníze nebo poukaz"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "darky"
+ },
+ {
+  "id": "znas_0026",
+  "otazka": "Jakou hudbu si pustím v autě?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Nahlas pop"
+   },
+   {
+    "id": "b",
+    "text": "Rock nebo metal"
+   },
+   {
+    "id": "c",
+    "text": "Podcast"
+   },
+   {
+    "id": "d",
+    "text": "Ticho"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "hudba"
+ },
+ {
+  "id": "znas_0027",
+  "otazka": "Kam bych šel(šla) na ideální první rande?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Kavárna"
+   },
+   {
+    "id": "b",
+    "text": "Procházka"
+   },
+   {
+    "id": "c",
+    "text": "Večeře"
+   },
+   {
+    "id": "d",
+    "text": "Něco aktivního"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Vztahy a romantika"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "rande"
+ },
+ {
+  "id": "znas_0028",
+  "otazka": "Co mě na druhém člověku zaujme jako první?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Úsměv"
+   },
+   {
+    "id": "b",
+    "text": "Humor"
+   },
+   {
+    "id": "c",
+    "text": "Oči"
+   },
+   {
+    "id": "d",
+    "text": "Styl oblékání"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Vztahy a romantika",
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "zaujeti"
+ },
+ {
+  "id": "znas_0029",
+  "otazka": "Jak nejraději vyjadřuji náklonnost?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Slovy"
+   },
+   {
+    "id": "b",
+    "text": "Dotekem"
+   },
+   {
+    "id": "c",
+    "text": "Drobnými dárky"
+   },
+   {
+    "id": "d",
+    "text": "Společně stráveným časem"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Vztahy a romantika",
+   "Hlubší poznávání"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "laska"
+ },
+ {
+  "id": "znas_0030",
+  "otazka": "Co bych nejspíš řešil(a) na prvním rande?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Kam jsme cestovali"
+   },
+   {
+    "id": "b",
+    "text": "Práci"
+   },
+   {
+    "id": "c",
+    "text": "Rodinu"
+   },
+   {
+    "id": "d",
+    "text": "Vtipné historky"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Vztahy a romantika"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "rande"
+ },
+ {
+  "id": "znas_0031",
+  "otazka": "Co je pro mě ve vztahu nejdůležitější?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Důvěra"
+   },
+   {
+    "id": "b",
+    "text": "Humor"
+   },
+   {
+    "id": "c",
+    "text": "Společné zájmy"
+   },
+   {
+    "id": "d",
+    "text": "Svoboda"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Vztahy a romantika",
+   "Hlubší poznávání"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "hloubka": 3,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "vztah"
+ },
+ {
+  "id": "znas_0032",
+  "otazka": "Jak řeším hádku?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Hned to chci vyřešit"
+   },
+   {
+    "id": "b",
+    "text": "Potřebuji vychladnout"
+   },
+   {
+    "id": "c",
+    "text": "Dělám, že se nic neděje"
+   },
+   {
+    "id": "d",
+    "text": "Omluvím se, i když nemám proč"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Vztahy a romantika",
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi",
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "hadka"
+ },
+ {
+  "id": "znas_0033",
+  "otazka": "Jak by vypadal můj vysněný večer ve dvou?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Doma s filmem a jídlem"
+   },
+   {
+    "id": "b",
+    "text": "Večeře v restauraci"
+   },
+   {
+    "id": "c",
+    "text": "Koncert nebo divadlo"
+   },
+   {
+    "id": "d",
+    "text": "Noční procházka městem"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Vztahy a romantika"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "vecer"
+ },
+ {
+  "id": "znas_0034",
+  "otazka": "Kolik zpráv denně si chci psát s někým, koho mám rád(a)?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Pořád"
+   },
+   {
+    "id": "b",
+    "text": "Pár denně"
+   },
+   {
+    "id": "c",
+    "text": "Raději volat"
+   },
+   {
+    "id": "d",
+    "text": "Raději se potkat"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Vztahy a romantika",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "komunikace"
+ },
+ {
+  "id": "znas_0035",
+  "otazka": "Co mě na seznamkách nejvíc odradí?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Fotky jen ze skupiny"
+   },
+   {
+    "id": "b",
+    "text": "Prázdný popis"
+   },
+   {
+    "id": "c",
+    "text": "Nudné první zprávy"
+   },
+   {
+    "id": "d",
+    "text": "Ghosting"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Vztahy a romantika",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "seznamka"
+ },
+ {
+  "id": "znas_0036",
+  "otazka": "Čím by mě partner nejvíc překvapil?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Výletem naslepo"
+   },
+   {
+    "id": "b",
+    "text": "Uvařenou večeří"
+   },
+   {
+    "id": "c",
+    "text": "Dopisem"
+   },
+   {
+    "id": "d",
+    "text": "Uklizeným bytem"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Vztahy a romantika"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "prekvapeni"
+ },
+ {
+  "id": "znas_0037",
+  "otazka": "Jak se chovám, když se mi někdo líbí?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Jsem nervózní"
+   },
+   {
+    "id": "b",
+    "text": "Začnu víc vtipkovat"
+   },
+   {
+    "id": "c",
+    "text": "Dělám, že ho nevidím"
+   },
+   {
+    "id": "d",
+    "text": "Jdu rovnou na věc"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Vztahy a romantika",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "zaujeti"
+ },
+ {
+  "id": "znas_0038",
+  "otazka": "Co by bylo moje ideální bydlení?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Byt v centru"
+   },
+   {
+    "id": "b",
+    "text": "Dům se zahradou"
+   },
+   {
+    "id": "c",
+    "text": "Chalupa v lesích"
+   },
+   {
+    "id": "d",
+    "text": "Cokoliv, kde je dobrá wifi"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "bydleni"
+ },
+ {
+  "id": "znas_0039",
+  "otazka": "Čeho se nejvíc bojím?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Pavouků"
+   },
+   {
+    "id": "b",
+    "text": "Výšek"
+   },
+   {
+    "id": "c",
+    "text": "Samoty"
+   },
+   {
+    "id": "d",
+    "text": "Veřejného vystupování"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky",
+   "Hlubší poznávání"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "strach"
+ },
+ {
+  "id": "znas_0040",
+  "otazka": "Jak bych chtěl(a) za deset let žít?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Ve velkém městě"
+   },
+   {
+    "id": "b",
+    "text": "Na venkově"
+   },
+   {
+    "id": "c",
+    "text": "V zahraničí"
+   },
+   {
+    "id": "d",
+    "text": "Pořád na cestách"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Hlubší poznávání",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 3,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "budoucnost"
+ },
+ {
+  "id": "znas_0041",
+  "otazka": "Co je pro mě největší luxus?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Spánek do oběda"
+   },
+   {
+    "id": "b",
+    "text": "Dobré jídlo"
+   },
+   {
+    "id": "c",
+    "text": "Cestování"
+   },
+   {
+    "id": "d",
+    "text": "Čas jen pro sebe"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference",
+   "Hlubší poznávání"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "luxus"
+ },
+ {
+  "id": "znas_0042",
+  "otazka": "Jak se nejlíp odreaguju od stresu?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Sport"
+   },
+   {
+    "id": "b",
+    "text": "Spánek"
+   },
+   {
+    "id": "c",
+    "text": "Jídlo"
+   },
+   {
+    "id": "d",
+    "text": "Popovídám si s někým"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky",
+   "Hlubší poznávání"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "stres"
+ },
+ {
+  "id": "znas_0043",
+  "otazka": "Za co nejraději utrácím?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Jídlo a restaurace"
+   },
+   {
+    "id": "b",
+    "text": "Oblečení"
+   },
+   {
+    "id": "c",
+    "text": "Cestování"
+   },
+   {
+    "id": "d",
+    "text": "Technika a hry"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "penize"
+ },
+ {
+  "id": "znas_0044",
+  "otazka": "Jaká je moje vysněná práce?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Něco kreativního"
+   },
+   {
+    "id": "b",
+    "text": "Vlastní firma"
+   },
+   {
+    "id": "c",
+    "text": "Práce s lidmi"
+   },
+   {
+    "id": "d",
+    "text": "Cokoliv z domova"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Hlubší poznávání",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "prace"
+ },
+ {
+  "id": "znas_0045",
+  "otazka": "Na co jsem v životě nejvíc hrdý(á)?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Na vzdělání"
+   },
+   {
+    "id": "b",
+    "text": "Na vztahy s lidmi"
+   },
+   {
+    "id": "c",
+    "text": "Na to, co jsem dokázal(a) v práci"
+   },
+   {
+    "id": "d",
+    "text": "Na to, jaký(á) jsem"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Hlubší poznávání"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "univerzalni"
+  ],
+  "hloubka": 3,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "hrdost"
+ },
+ {
+  "id": "znas_0046",
+  "otazka": "Co bych změnil(a), kdybych mohl(a) vrátit čas?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Víc bych cestoval(a)"
+   },
+   {
+    "id": "b",
+    "text": "Studoval(a) bych něco jiného"
+   },
+   {
+    "id": "c",
+    "text": "Byl(a) bych odvážnější"
+   },
+   {
+    "id": "d",
+    "text": "Nic"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Hlubší poznávání"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "univerzalni"
+  ],
+  "hloubka": 3,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "cas"
+ },
+ {
+  "id": "znas_0047",
+  "otazka": "Jakou vlastnost si na sobě nejvíc cením?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Upřímnost"
+   },
+   {
+    "id": "b",
+    "text": "Smysl pro humor"
+   },
+   {
+    "id": "c",
+    "text": "Spolehlivost"
+   },
+   {
+    "id": "d",
+    "text": "Kreativitu"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Hlubší poznávání",
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "vlastnosti"
+ },
+ {
+  "id": "znas_0048",
+  "otazka": "Kterou vlastnost bych na sobě nejradši změnil(a)?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Netrpělivost"
+   },
+   {
+    "id": "b",
+    "text": "Lenost"
+   },
+   {
+    "id": "c",
+    "text": "Přemýšlení nad vším"
+   },
+   {
+    "id": "d",
+    "text": "Nerozhodnost"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Hlubší poznávání",
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "univerzalni"
+  ],
+  "hloubka": 3,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "vlastnosti"
+ },
+ {
+  "id": "znas_0049",
+  "otazka": "Kde se cítím nejvíc jako doma?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Doma u rodiny"
+   },
+   {
+    "id": "b",
+    "text": "Ve vlastním bytě"
+   },
+   {
+    "id": "c",
+    "text": "Mezi kamarády"
+   },
+   {
+    "id": "d",
+    "text": "V přírodě"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Hlubší poznávání"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "domov"
+ },
+ {
+  "id": "znas_0050",
+  "otazka": "Jak trávím narozeniny?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Velká oslava"
+   },
+   {
+    "id": "b",
+    "text": "Malá večeře s nejbližšími"
+   },
+   {
+    "id": "c",
+    "text": "Ignoruju je"
+   },
+   {
+    "id": "d",
+    "text": "Výlet"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference",
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "oslavy"
+ },
+ {
+  "id": "znas_0051",
+  "otazka": "Jaký jsem typ na párty?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Tančím celou noc"
+   },
+   {
+    "id": "b",
+    "text": "Hluboké debaty v kuchyni"
+   },
+   {
+    "id": "c",
+    "text": "Odcházím nejdřív"
+   },
+   {
+    "id": "d",
+    "text": "Organizuji hry"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "party"
+ },
+ {
+  "id": "znas_0052",
+  "otazka": "Co dělám, když se nudím?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Scrolluju sociální sítě"
+   },
+   {
+    "id": "b",
+    "text": "Jím"
+   },
+   {
+    "id": "c",
+    "text": "Volám někomu"
+   },
+   {
+    "id": "d",
+    "text": "Začnu nový projekt"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "nuda"
+ },
+ {
+  "id": "znas_0053",
+  "otazka": "Jakou aplikaci otevírám nejčastěji?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Sociální sítě"
+   },
+   {
+    "id": "b",
+    "text": "Zprávy"
+   },
+   {
+    "id": "c",
+    "text": "Hudba nebo podcasty"
+   },
+   {
+    "id": "d",
+    "text": "Hry"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Generace 20–30 let",
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "telefon"
+ },
+ {
+  "id": "znas_0054",
+  "otazka": "Co bych dělal(a), kdybych byl(a) den neviditelný(á)?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Šmíroval(a) bych známé"
+   },
+   {
+    "id": "b",
+    "text": "Vyrazil(a) do zakázaných míst"
+   },
+   {
+    "id": "c",
+    "text": "Dělal(a) bych lidem vtípky"
+   },
+   {
+    "id": "d",
+    "text": "Celý den spal(a)"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Hypotetické situace",
+   "Absurdní otázky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "neviditelnost"
+ },
+ {
+  "id": "znas_0055",
+  "otazka": "Kdybych byl(a) zvíře, jaké bych byl(a)?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Lenochod"
+   },
+   {
+    "id": "b",
+    "text": "Kočka"
+   },
+   {
+    "id": "c",
+    "text": "Delfín"
+   },
+   {
+    "id": "d",
+    "text": "Orel"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Absurdní otázky",
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "zvirata"
+ },
+ {
+  "id": "znas_0056",
+  "otazka": "Kdybych byl(a) jídlo, co bych byl(a)?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Pizza"
+   },
+   {
+    "id": "b",
+    "text": "Svíčková"
+   },
+   {
+    "id": "c",
+    "text": "Sushi"
+   },
+   {
+    "id": "d",
+    "text": "Čokoládový dort"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Absurdní otázky"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "jidlo"
+ },
+ {
+  "id": "znas_0057",
+  "otazka": "Kdybych měl(a) mluvícího mazlíčka, o čem by mluvil?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Jen o jídle"
+   },
+   {
+    "id": "b",
+    "text": "Pomlouval by mě"
+   },
+   {
+    "id": "c",
+    "text": "Dával by mi rady"
+   },
+   {
+    "id": "d",
+    "text": "Stěžoval by si"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Absurdní otázky",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "zvirata"
+ },
+ {
+  "id": "znas_0058",
+  "otazka": "V jakém historickém období bych chtěl(a) žít?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Antika"
+   },
+   {
+    "id": "b",
+    "text": "Středověk"
+   },
+   {
+    "id": "c",
+    "text": "Devadesátky"
+   },
+   {
+    "id": "d",
+    "text": "Budoucnost"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Hypotetické situace"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "historie"
+ },
+ {
+  "id": "znas_0059",
+  "otazka": "Jakou bych měl(a) přezdívku ve vězení?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Profesor"
+   },
+   {
+    "id": "b",
+    "text": "Kuchař"
+   },
+   {
+    "id": "c",
+    "text": "Ten tichý"
+   },
+   {
+    "id": "d",
+    "text": "Šéf"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Absurdní otázky",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "absurdni"
+ },
+ {
+  "id": "znas_0060",
+  "otazka": "Co bych udělal(a), kdybych našel(našla) peněženku s penězi?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Odnesu ji na policii"
+   },
+   {
+    "id": "b",
+    "text": "Kontaktuji majitele"
+   },
+   {
+    "id": "c",
+    "text": "Nechám si odměnu"
+   },
+   {
+    "id": "d",
+    "text": "Nechám ji tam ležet"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Hlubší poznávání",
+   "Hypotetické situace"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "moralka"
+ },
+ {
+  "id": "znas_0061",
+  "otazka": "Jak se zachovám, když mi číšník přinese špatné jídlo?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Ozvu se"
+   },
+   {
+    "id": "b",
+    "text": "Sním to"
+   },
+   {
+    "id": "c",
+    "text": "Sním to a pak si stěžuji doma"
+   },
+   {
+    "id": "d",
+    "text": "Pošlu to zpátky s úsměvem"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "restaurace"
+ },
+ {
+  "id": "znas_0062",
+  "otazka": "Co je můj typický nákup v obchodě o půlnoci?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Chipsy"
+   },
+   {
+    "id": "b",
+    "text": "Zmrzlina"
+   },
+   {
+    "id": "c",
+    "text": "Pečivo na ráno"
+   },
+   {
+    "id": "d",
+    "text": "Něco úplně nesmyslného"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Absurdní otázky",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "jidlo"
+ },
+ {
+  "id": "znas_0063",
+  "otazka": "Jak dlouho se mi chce připravovat ráno?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Pět minut"
+   },
+   {
+    "id": "b",
+    "text": "Patnáct minut"
+   },
+   {
+    "id": "c",
+    "text": "Půl hodiny"
+   },
+   {
+    "id": "d",
+    "text": "Hodinu a víc"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "rano"
+ },
+ {
+  "id": "znas_0064",
+  "otazka": "Jaký mám vztah k plánování?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Mám plán na všechno"
+   },
+   {
+    "id": "b",
+    "text": "Plánuju jen důležité"
+   },
+   {
+    "id": "c",
+    "text": "Improvizuju"
+   },
+   {
+    "id": "d",
+    "text": "Plány ruším"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "planovani"
+ },
+ {
+  "id": "znas_0065",
+  "otazka": "Co mě nejvíc dobije energií?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Čas s lidmi"
+   },
+   {
+    "id": "b",
+    "text": "Čas o samotě"
+   },
+   {
+    "id": "c",
+    "text": "Příroda"
+   },
+   {
+    "id": "d",
+    "text": "Sport"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky",
+   "Hlubší poznávání"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "energie"
+ },
+ {
+  "id": "znas_0066",
+  "otazka": "Jak se chovám ve skupině lidí, které neznám?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Bavím celou skupinu"
+   },
+   {
+    "id": "b",
+    "text": "Hledám jednoho člověka k povídání"
+   },
+   {
+    "id": "c",
+    "text": "Držím se známých"
+   },
+   {
+    "id": "d",
+    "text": "Mlčím a pozoruju"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "lide"
+ },
+ {
+  "id": "znas_0067",
+  "otazka": "Co bych si vybral(a) k večeři ve všední den?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Něco rychlého z mrazáku"
+   },
+   {
+    "id": "b",
+    "text": "Dovážka"
+   },
+   {
+    "id": "c",
+    "text": "Vařím od základu"
+   },
+   {
+    "id": "d",
+    "text": "Chleba se vším"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "jidlo"
+ },
+ {
+  "id": "znas_0068",
+  "otazka": "Jaké počasí mám nejradši?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Slunce a horko"
+   },
+   {
+    "id": "b",
+    "text": "Déšť za oknem"
+   },
+   {
+    "id": "c",
+    "text": "Sníh"
+   },
+   {
+    "id": "d",
+    "text": "Mírný podzim"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "pocasi"
+ },
+ {
+  "id": "znas_0069",
+  "otazka": "Jak se chovám, když prohrávám ve hře?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Smiřuju se s tím"
+   },
+   {
+    "id": "b",
+    "text": "Chci odvetu"
+   },
+   {
+    "id": "c",
+    "text": "Obviňuju pravidla"
+   },
+   {
+    "id": "d",
+    "text": "Přestanu hrát"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "hry"
+ },
+ {
+  "id": "znas_0070",
+  "otazka": "Co bych dělal(a) jako první na Marsu?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Selfie"
+   },
+   {
+    "id": "b",
+    "text": "Hledal(a) bych mimozemšťany"
+   },
+   {
+    "id": "c",
+    "text": "Postavil(a) bych základnu"
+   },
+   {
+    "id": "d",
+    "text": "Chtěl(a) bych domů"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Absurdní otázky",
+   "Hypotetické situace"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "vesmir"
+ },
+ {
+  "id": "znas_0071",
+  "otazka": "Co mě nejvíc štve na sociálních sítích?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Reklamy"
+   },
+   {
+    "id": "b",
+    "text": "Dokonalé životy ostatních"
+   },
+   {
+    "id": "c",
+    "text": "Hádky v komentářích"
+   },
+   {
+    "id": "d",
+    "text": "Že na nich trávím moc času"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Generace 20–30 let",
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "site"
+ },
+ {
+  "id": "znas_0072",
+  "otazka": "Jakou zprávu pošlu po špatném dni?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Dlouhou stížnost"
+   },
+   {
+    "id": "b",
+    "text": "Jen „ach jo“"
+   },
+   {
+    "id": "c",
+    "text": "Nic nepošlu"
+   },
+   {
+    "id": "d",
+    "text": "Meme"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Generace 20–30 let",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "komunikace"
+ },
+ {
+  "id": "znas_0073",
+  "otazka": "Kdy mám nejlepší náladu?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Ráno"
+   },
+   {
+    "id": "b",
+    "text": "V pátek odpoledne"
+   },
+   {
+    "id": "c",
+    "text": "Po jídle"
+   },
+   {
+    "id": "d",
+    "text": "Pozdě večer"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "nalada"
+ },
+ {
+  "id": "znas_0074",
+  "otazka": "Jaký pokoj v domě je můj nejoblíbenější?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Ložnice"
+   },
+   {
+    "id": "b",
+    "text": "Kuchyně"
+   },
+   {
+    "id": "c",
+    "text": "Obývák"
+   },
+   {
+    "id": "d",
+    "text": "Koupelna"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Preference"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "domacnost"
+ },
+ {
+  "id": "znas_0075",
+  "otazka": "Jaký jsem typ studenta (nebo jsem byl(a))?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Šprt"
+   },
+   {
+    "id": "b",
+    "text": "Poslední noc před zkouškou"
+   },
+   {
+    "id": "c",
+    "text": "Ten, kdo opisuje"
+   },
+   {
+    "id": "d",
+    "text": "Ten, kdo baví třídu"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "skola"
+ },
+ {
+  "id": "znas_0076",
+  "otazka": "Jakou dobrou vlastnost na mně ocení kamarádi?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Že poslouchám"
+   },
+   {
+    "id": "b",
+    "text": "Že je se mnou legrace"
+   },
+   {
+    "id": "c",
+    "text": "Že vždy pomůžu"
+   },
+   {
+    "id": "d",
+    "text": "Že řeknu pravdu"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky",
+   "Hlubší poznávání"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "vlastnosti"
+ },
+ {
+  "id": "znas_0077",
+  "otazka": "Co je můj nejoblíbenější romantický okamžik?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Dlouhé objetí"
+   },
+   {
+    "id": "b",
+    "text": "Společné vaření"
+   },
+   {
+    "id": "c",
+    "text": "Procházka v dešti"
+   },
+   {
+    "id": "d",
+    "text": "Snídaně do postele"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Vztahy a romantika"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "romantika"
+ },
+ {
+  "id": "znas_0078",
+  "otazka": "Co by pro mě bylo nejromantičtější gesto?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Nečekaný výlet"
+   },
+   {
+    "id": "b",
+    "text": "Písnička věnovaná mně"
+   },
+   {
+    "id": "c",
+    "text": "Psaný dopis"
+   },
+   {
+    "id": "d",
+    "text": "Pozornost k maličkostem"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Vztahy a romantika"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "romantika"
+ },
+ {
+  "id": "znas_0079",
+  "otazka": "Čím mě nejlíp usmíříš po hádce?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Omluvou"
+   },
+   {
+    "id": "b",
+    "text": "Objetím"
+   },
+   {
+    "id": "c",
+    "text": "Jídlem"
+   },
+   {
+    "id": "d",
+    "text": "Vtipem"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Vztahy a romantika"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "hadka"
+ },
+ {
+  "id": "znas_0080",
+  "otazka": "Co bych chtěl(a) společně zažít s partnerem?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Cestu na druhý konec světa"
+   },
+   {
+    "id": "b",
+    "text": "Vlastní bydlení"
+   },
+   {
+    "id": "c",
+    "text": "Psa"
+   },
+   {
+    "id": "d",
+    "text": "Seskok padákem"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Vztahy a romantika",
+   "Hlubší poznávání"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary"
+  ],
+  "hloubka": 3,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "plany"
+ },
+ {
+  "id": "znas_0081",
+  "otazka": "Co mě na flirtování baví nejvíc?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Napětí"
+   },
+   {
+    "id": "b",
+    "text": "Vtipkování"
+   },
+   {
+    "id": "c",
+    "text": "Pohledy"
+   },
+   {
+    "id": "d",
+    "text": "Když je to nečekané"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Pikantní 18+",
+   "Vztahy a romantika"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": true,
+  "skupina": "flirt"
+ },
+ {
+  "id": "znas_0082",
+  "otazka": "Jaké místo na rande ve dvou mi přijde nejvíc romanticky odvážné?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Piknik pod hvězdami"
+   },
+   {
+    "id": "b",
+    "text": "Noční koupání"
+   },
+   {
+    "id": "c",
+    "text": "Hotel s výhledem"
+   },
+   {
+    "id": "d",
+    "text": "Doma při svíčkách"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Pikantní 18+"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": true,
+  "skupina": "rande18"
+ },
+ {
+  "id": "znas_0083",
+  "otazka": "Co na mě zabírá nejvíc?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Sebevědomí"
+   },
+   {
+    "id": "b",
+    "text": "Hlas"
+   },
+   {
+    "id": "c",
+    "text": "Vůně"
+   },
+   {
+    "id": "d",
+    "text": "Pohled"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Pikantní 18+"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": true,
+  "skupina": "pritazlivost"
+ },
+ {
+  "id": "znas_0084",
+  "otazka": "Jaký flirt mi je nejbližší?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Vtipné škádlení"
+   },
+   {
+    "id": "b",
+    "text": "Upřímné komplimenty"
+   },
+   {
+    "id": "c",
+    "text": "Tajné pohledy"
+   },
+   {
+    "id": "d",
+    "text": "Odvážné zprávy"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Pikantní 18+",
+   "Vztahy a romantika"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": true,
+  "skupina": "flirt"
+ },
+ {
+  "id": "znas_0085",
+  "otazka": "Co by pro mě bylo nejlepší ráno ve dvou?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Dlouhé mazlení"
+   },
+   {
+    "id": "b",
+    "text": "Snídaně do postele"
+   },
+   {
+    "id": "c",
+    "text": "Společná sprcha"
+   },
+   {
+    "id": "d",
+    "text": "Spát co nejdéle"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Pikantní 18+"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": true,
+  "skupina": "rano18"
+ },
+ {
+  "id": "znas_0086",
+  "otazka": "Jak nejraději dostávám komplimenty?",
+  "typ": "vyber_4",
+  "moznosti": [
+   {
+    "id": "a",
+    "text": "Šeptem"
+   },
+   {
+    "id": "b",
+    "text": "Ve zprávě"
+   },
+   {
+    "id": "c",
+    "text": "Před lidmi"
+   },
+   {
+    "id": "d",
+    "text": "Dopisem"
+   }
+  ],
+  "stupnice": null,
+  "temata": [
+   "Pikantní 18+",
+   "Vztahy a romantika"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": true,
+  "skupina": "komplimenty"
+ },
+ {
+  "id": "znas_0087",
+  "otazka": "Kdo z nás by déle přežil zombie apokalypsu?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Hypotetické situace"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kdo_preziti"
+ },
+ {
+  "id": "znas_0088",
+  "otazka": "Kdo z nás častěji přijde pozdě?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kdo_zvyky"
+ },
+ {
+  "id": "znas_0089",
+  "otazka": "Kdo z nás je lepší kuchař(ka)?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kdo_dovednosti"
+ },
+ {
+  "id": "znas_0090",
+  "otazka": "Kdo z nás by vyhrál v televizní soutěži?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Hypotetické situace"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kdo_souteze"
+ },
+ {
+  "id": "znas_0091",
+  "otazka": "Kdo z nás se rychleji rozbrečí u filmu?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kdo_emoce"
+ },
+ {
+  "id": "znas_0092",
+  "otazka": "Kdo z nás by se dřív ztratil v cizím městě?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kdo_preziti"
+ },
+ {
+  "id": "znas_0093",
+  "otazka": "Kdo z nás má horší vkus na hudbu?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kdo_vkus"
+ },
+ {
+  "id": "znas_0094",
+  "otazka": "Kdo z nás by byl lepší prezident(ka)?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Absurdní otázky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kdo_souteze"
+ },
+ {
+  "id": "znas_0095",
+  "otazka": "Kdo z nás víc utrácí za blbosti?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kdo_penize"
+ },
+ {
+  "id": "znas_0096",
+  "otazka": "Kdo z nás by dřív snědl něco ze země?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "kdo_zvyky"
+ },
+ {
+  "id": "znas_0097",
+  "otazka": "Kdo z nás je větší dramaqueen?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kdo_emoce"
+ },
+ {
+  "id": "znas_0098",
+  "otazka": "Kdo z nás by přežil týden bez internetu?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kdo_preziti"
+ },
+ {
+  "id": "znas_0099",
+  "otazka": "Kdo z nás usne dřív na večírku?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kdo_zvyky"
+ },
+ {
+  "id": "znas_0100",
+  "otazka": "Kdo z nás by se dřív stal slavným?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Hypotetické situace"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kdo_souteze"
+ },
+ {
+  "id": "znas_0101",
+  "otazka": "Kdo z nás je větší perfekcionista?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "kdo_povaha"
+ },
+ {
+  "id": "znas_0102",
+  "otazka": "Kdo z nás se líp zorientuje v mapě?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "kdo_dovednosti"
+ },
+ {
+  "id": "znas_0103",
+  "otazka": "Kdo z nás by v horoskopu věřil všemu?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Absurdní otázky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "kdo_povaha"
+ },
+ {
+  "id": "znas_0104",
+  "otazka": "Kdo z nás rychleji odpouští?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Hlubší poznávání"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kdo_povaha"
+ },
+ {
+  "id": "znas_0105",
+  "otazka": "Kdo z nás by nejspíš zapomněl na důležité výročí?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Vztahy a romantika"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kdo_vztah"
+ },
+ {
+  "id": "znas_0106",
+  "otazka": "Kdo z nás první napíše po hádce?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Vztahy a romantika"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kdo_vztah"
+ },
+ {
+  "id": "znas_0107",
+  "otazka": "Kdo z nás by byl lepší rodič hladového tamagoči?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Absurdní otázky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "kdo_povaha"
+ },
+ {
+  "id": "znas_0108",
+  "otazka": "Kdo z nás by vydržel déle mlčet?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kdo_souteze"
+ },
+ {
+  "id": "znas_0109",
+  "otazka": "Kdo z nás se víc bojí pavouků?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "kdo_emoce"
+ },
+ {
+  "id": "znas_0110",
+  "otazka": "Kdo z nás by dřív vyklopil tajemství?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kdo_povaha"
+ },
+ {
+  "id": "znas_0111",
+  "otazka": "Kdo z nás je větší noční sova?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "kdo_zvyky"
+ },
+ {
+  "id": "znas_0112",
+  "otazka": "Kdo z nás by v reality show vypadl jako první?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kdo_souteze"
+ },
+ {
+  "id": "znas_0113",
+  "otazka": "Kdo z nás má lepší smysl pro orientaci v obchodě s nábytkem?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Absurdní otázky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "kdo_dovednosti"
+ },
+ {
+  "id": "znas_0114",
+  "otazka": "Kdo z nás by zvládl uvařit večeři pro deset lidí?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "kdo_dovednosti"
+ },
+ {
+  "id": "znas_0115",
+  "otazka": "Kdo z nás začne flirtovat jako první?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Pikantní 18+"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": true,
+  "skupina": "kdo_flirt"
+ },
+ {
+  "id": "znas_0116",
+  "otazka": "Kdo z nás je odvážnější v romantických plánech?",
+  "typ": "kdo_z_nas",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Kdo z nás?",
+   "Pikantní 18+"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": true,
+  "skupina": "kdo_flirt"
+ },
+ {
+  "id": "znas_0117",
+  "otazka": "Jak moc mi vadí, když někdo přijde pozdě?",
+  "typ": "stupnice",
+  "moznosti": [],
+  "stupnice": {
+   "min": 1,
+   "max": 10,
+   "minimum": "Vůbec mi to nevadí",
+   "maximum": "Neskutečně mi to vadí"
+  },
+  "temata": [
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "s_nervy"
+ },
+ {
+  "id": "znas_0118",
+  "otazka": "Jak moc jsem ranní ptáče?",
+  "typ": "stupnice",
+  "moznosti": [],
+  "stupnice": {
+   "min": 1,
+   "max": 10,
+   "minimum": "Noční sova",
+   "maximum": "Vstávám s kohouty"
+  },
+  "temata": [
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "s_rano"
+ },
+ {
+  "id": "znas_0119",
+  "otazka": "Jak moc mám rád(a) pálivé jídlo?",
+  "typ": "stupnice",
+  "moznosti": [],
+  "stupnice": {
+   "min": 1,
+   "max": 10,
+   "minimum": "Ani trochu",
+   "maximum": "Čím pálivější, tím líp"
+  },
+  "temata": [
+   "Preference"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "s_jidlo"
+ },
+ {
+  "id": "znas_0120",
+  "otazka": "Jak moc jsem soutěživý(á)?",
+  "typ": "stupnice",
+  "moznosti": [],
+  "stupnice": {
+   "min": 1,
+   "max": 10,
+   "minimum": "Vůbec",
+   "maximum": "Musím vyhrát"
+  },
+  "temata": [
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "s_povaha"
+ },
+ {
+  "id": "znas_0121",
+  "otazka": "Jak moc mě baví plánovat dovolenou?",
+  "typ": "stupnice",
+  "moznosti": [],
+  "stupnice": {
+   "min": 1,
+   "max": 10,
+   "minimum": "Nesnáším to",
+   "maximum": "Miluju tabulky a itineráře"
+  },
+  "temata": [
+   "Preference",
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "s_planovani"
+ },
+ {
+  "id": "znas_0122",
+  "otazka": "Jak moc jsem v pohodě s výškami?",
+  "typ": "stupnice",
+  "moznosti": [],
+  "stupnice": {
+   "min": 1,
+   "max": 10,
+   "minimum": "Panika",
+   "maximum": "Klidně bungee"
+  },
+  "temata": [
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "s_strach"
+ },
+ {
+  "id": "znas_0123",
+  "otazka": "Jak moc potřebuji čas o samotě?",
+  "typ": "stupnice",
+  "moznosti": [],
+  "stupnice": {
+   "min": 1,
+   "max": 10,
+   "minimum": "Vůbec",
+   "maximum": "Bez něj nepřežiju"
+  },
+  "temata": [
+   "Osobnost a zvyky",
+   "Hlubší poznávání"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "s_energie"
+ },
+ {
+  "id": "znas_0124",
+  "otazka": "Jak moc jsem pořádný(á)?",
+  "typ": "stupnice",
+  "moznosti": [],
+  "stupnice": {
+   "min": 1,
+   "max": 10,
+   "minimum": "Kreativní chaos",
+   "maximum": "Všechno má své místo"
+  },
+  "temata": [
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "s_poradek"
+ },
+ {
+  "id": "znas_0125",
+  "otazka": "Jak moc rád(a) tančím?",
+  "typ": "stupnice",
+  "moznosti": [],
+  "stupnice": {
+   "min": 1,
+   "max": 10,
+   "minimum": "Za žádnou cenu",
+   "maximum": "Vždy první na parketu"
+  },
+  "temata": [
+   "Preference",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "s_party"
+ },
+ {
+  "id": "znas_0126",
+  "otazka": "Jak moc věřím na osud?",
+  "typ": "stupnice",
+  "moznosti": [],
+  "stupnice": {
+   "min": 1,
+   "max": 10,
+   "minimum": "Vůbec",
+   "maximum": "Všechno se děje z nějakého důvodu"
+  },
+  "temata": [
+   "Hlubší poznávání"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 3,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "s_hodnoty"
+ },
+ {
+  "id": "znas_0127",
+  "otazka": "Jak důležitá je pro mě kariéra?",
+  "typ": "stupnice",
+  "moznosti": [],
+  "stupnice": {
+   "min": 1,
+   "max": 10,
+   "minimum": "Práce je jen práce",
+   "maximum": "Je pro mě vším"
+  },
+  "temata": [
+   "Hlubší poznávání",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 3,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "s_hodnoty"
+ },
+ {
+  "id": "znas_0128",
+  "otazka": "Jak moc jsem romantik?",
+  "typ": "stupnice",
+  "moznosti": [],
+  "stupnice": {
+   "min": 1,
+   "max": 10,
+   "minimum": "Vůbec",
+   "maximum": "Nevyléčitelný romantik"
+  },
+  "temata": [
+   "Vztahy a romantika"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "s_romantika"
+ },
+ {
+  "id": "znas_0129",
+  "otazka": "Jak moc žárlím?",
+  "typ": "stupnice",
+  "moznosti": [],
+  "stupnice": {
+   "min": 1,
+   "max": 10,
+   "minimum": "Vůbec",
+   "maximum": "Hodně"
+  },
+  "temata": [
+   "Vztahy a romantika",
+   "Hlubší poznávání"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary"
+  ],
+  "hloubka": 3,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "s_romantika"
+ },
+ {
+  "id": "znas_0130",
+  "otazka": "Jak moc jsem závislý(á) na telefonu?",
+  "typ": "stupnice",
+  "moznosti": [],
+  "stupnice": {
+   "min": 1,
+   "max": 10,
+   "minimum": "Klidně ho zapomenu",
+   "maximum": "Je to moje třetí ruka"
+  },
+  "temata": [
+   "Generace 20–30 let",
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "s_telefon"
+ },
+ {
+  "id": "znas_0131",
+  "otazka": "Jak moc mě baví vařit?",
+  "typ": "stupnice",
+  "moznosti": [],
+  "stupnice": {
+   "min": 1,
+   "max": 10,
+   "minimum": "Radši hladovím",
+   "maximum": "Kuchyně je moje království"
+  },
+  "temata": [
+   "Preference"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "s_jidlo"
+ },
+ {
+  "id": "znas_0132",
+  "otazka": "Jak moc se bojím hororů?",
+  "typ": "stupnice",
+  "moznosti": [],
+  "stupnice": {
+   "min": 1,
+   "max": 10,
+   "minimum": "Usnu u nich",
+   "maximum": "Nepodívám se ani na trailer"
+  },
+  "temata": [
+   "Preference"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "s_strach"
+ },
+ {
+  "id": "znas_0133",
+  "otazka": "Jak moc rád(a) dostávám pozornost na veřejnosti?",
+  "typ": "stupnice",
+  "moznosti": [],
+  "stupnice": {
+   "min": 1,
+   "max": 10,
+   "minimum": "Chci se schovat",
+   "maximum": "Miluju být středem pozornosti"
+  },
+  "temata": [
+   "Osobnost a zvyky"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "s_povaha"
+ },
+ {
+  "id": "znas_0134",
+  "otazka": "Jak moc rád(a) zkouším nové věci?",
+  "typ": "stupnice",
+  "moznosti": [],
+  "stupnice": {
+   "min": 1,
+   "max": 10,
+   "minimum": "Mám rád(a) jistotu",
+   "maximum": "Vyzkouším cokoliv"
+  },
+  "temata": [
+   "Osobnost a zvyky",
+   "Hlubší poznávání"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "s_povaha"
+ },
+ {
+  "id": "znas_0135",
+  "otazka": "Jak moc mi jde flirtování?",
+  "typ": "stupnice",
+  "moznosti": [],
+  "stupnice": {
+   "min": 1,
+   "max": 10,
+   "minimum": "Vůbec",
+   "maximum": "Jsem profík"
+  },
+  "temata": [
+   "Pikantní 18+",
+   "Vztahy a romantika"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": true,
+  "skupina": "s_flirt"
+ },
+ {
+  "id": "znas_0136",
+  "otazka": "Jakou superschopnost bych si vybral(a)?",
+  "typ": "otevrena",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Hypotetické situace"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "superschopnost"
+ },
+ {
+  "id": "znas_0137",
+  "otazka": "Jaké je moje nejoblíbenější jídlo?",
+  "typ": "otevrena",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Preference"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "o_jidlo"
+ },
+ {
+  "id": "znas_0138",
+  "otazka": "Jakou písničku bych si zazpíval(a) na karaoke?",
+  "typ": "otevrena",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Preference",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "o_hudba"
+ },
+ {
+  "id": "znas_0139",
+  "otazka": "Kam bych hned odjel(a), kdybych mohl(a)?",
+  "typ": "otevrena",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Preference",
+   "Hypotetické situace"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "o_cestovani"
+ },
+ {
+  "id": "znas_0140",
+  "otazka": "Jakou slavnou osobnost bych pozval(a) na večeři?",
+  "typ": "otevrena",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Hypotetické situace",
+   "Preference"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "o_osobnost"
+ },
+ {
+  "id": "znas_0141",
+  "otazka": "Jaké slovo nejčastěji říkám?",
+  "typ": "otevrena",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Osobnost a zvyky",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "o_zvyky"
+ },
+ {
+  "id": "znas_0142",
+  "otazka": "Jaký je můj největší zbytečný talent?",
+  "typ": "otevrena",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Absurdní otázky",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "o_talent"
+ },
+ {
+  "id": "znas_0143",
+  "otazka": "Jakou věc bych zachránil(a) z hořícího domu?",
+  "typ": "otevrena",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Hypotetické situace",
+   "Hlubší poznávání"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "o_veci"
+ },
+ {
+  "id": "znas_0144",
+  "otazka": "Jaký film bych viděl(a) klidně desetkrát?",
+  "typ": "otevrena",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Preference"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "o_film"
+ },
+ {
+  "id": "znas_0145",
+  "otazka": "Čím bych chtěl(a) být, kdybych mohl(a) začít znovu?",
+  "typ": "otevrena",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Hlubší poznávání"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 3,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "o_prace"
+ },
+ {
+  "id": "znas_0146",
+  "otazka": "Co bych dělal(a) jako první po výhře v loterii?",
+  "typ": "otevrena",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Hypotetické situace"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "penize"
+ },
+ {
+  "id": "znas_0147",
+  "otazka": "Jaký byl můj nejtrapnější okamžik, o kterém víš?",
+  "typ": "otevrena",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "o_trapas"
+ },
+ {
+  "id": "znas_0148",
+  "otazka": "Jaké je moje největší přání na příští rok?",
+  "typ": "otevrena",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Hlubší poznávání"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 3,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "o_prani"
+ },
+ {
+  "id": "znas_0149",
+  "otazka": "Jaký by byl název mé autobiografie?",
+  "typ": "otevrena",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Absurdní otázky",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "o_kniha"
+ },
+ {
+  "id": "znas_0150",
+  "otazka": "Co mi nejvíc pomůže, když je mi smutno?",
+  "typ": "otevrena",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Hlubší poznávání",
+   "Vztahy a romantika"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "univerzalni"
+  ],
+  "hloubka": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "o_smutek"
+ },
+ {
+  "id": "znas_0151",
+  "otazka": "Jaké zvíře by mě nejlíp vystihlo?",
+  "typ": "otevrena",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Absurdní otázky"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "univerzalni"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "zvirata"
+ },
+ {
+  "id": "znas_0152",
+  "otazka": "Na jaké rande bych tě vzal(a), kdybych měl(a) neomezený rozpočet?",
+  "typ": "otevrena",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Vztahy a romantika",
+   "Hypotetické situace"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "o_rande"
+ },
+ {
+  "id": "znas_0153",
+  "otazka": "Jaké oslovení mi zní nejroztomileji?",
+  "typ": "otevrena",
+  "moznosti": [],
+  "stupnice": null,
+  "temata": [
+   "Pikantní 18+",
+   "Vztahy a romantika"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary"
+  ],
+  "hloubka": 1,
+  "herni_potencial": 4,
+  "adult_only": true,
+  "skupina": "o_oslovovani"
+ }
+]
