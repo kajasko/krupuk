@@ -178,6 +178,9 @@ input[type=text]:focus{border-color:var(--navy)}input::placeholder{color:#a8a6b6
 .spill{padding:7px 12px;border-radius:999px;font-weight:900;border:3px solid rgba(255,255,255,.8);white-space:nowrap}
 .boardbg .board svg{max-height:62vh}
 .sheet .board svg{max-height:60vh}.sheet>div{background:#4fd3d3}
+html,body,#app,.drawwrap,.drawwrap *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input[type=text]{-webkit-user-select:text;user-select:text}
+.drawwrap{-webkit-user-drag:none}
 </style>
 </head>
 <body>
@@ -691,6 +694,9 @@ function historyHTML(){
 
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='game'&&G&&G.phase==='play')render()});
 let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(view==='game'&&G&&G.phase==='play'&&G.cur.disc==='draw')setupCanvas()},150)});
+document.addEventListener('selectstart',e=>{if(!(e.target.closest&&e.target.closest('input')))e.preventDefault()});
+document.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('.cvbox'))e.preventDefault()},{passive:false});
+document.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.drawwrap'))e.preventDefault()});
 render();
 </script>
 </body>
