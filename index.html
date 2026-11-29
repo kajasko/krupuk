@@ -709,187 +709,572 @@ let rz;window.addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>
 // ======================= REŽIM MUŽI VS ŽENY =======================
 // F = pojmy „ženského světa“ (vysvětlují muži), M = pojmy „mužského světa“ (vysvětlují ženy)
 // formát: slovo|kategorie|obtížnost (1 lehká, 2 střední, 3 těžká)
-const MVZ_F_RAW=`rtěnka|Kosmetika|1
-řasenka|Kosmetika|1
-lak na nehty|Kosmetika|1
-odlakovač|Kosmetika|1
-make-up|Kosmetika|1
-parfém|Kosmetika|1
-kabelka|Móda|1
-lodičky|Móda|1
-punčocháče|Móda|1
-legíny|Móda|1
-náušnice|Móda|1
-podprsenka|Móda|1
-svatební šaty|Móda|1
-gumička do vlasů|Vlasy|1
-kulma|Vlasy|1
-žehlička na vlasy|Vlasy|1
-kadeřnice|Vlasy|1
-drdol|Vlasy|1
-cop|Vlasy|1
-melír|Vlasy|1
-pinzeta|Péče o tělo|1
-manikúra|Péče o tělo|1
-pedikúra|Péče o tělo|1
-depilace|Péče o tělo|1
-pleťová maska|Péče o tělo|1
-vonná svíčka|Domácnost|1
-polštářky na gauči|Domácnost|1
-pilates|Sport|1
-jóga|Sport|1
-rozlučka se svobodou|Popkultura|1
-highlighter|Kosmetika|2
-korektor|Kosmetika|2
-tvářenka|Kosmetika|2
-bronzer|Kosmetika|2
-oční linky|Kosmetika|2
-gelové nehty|Kosmetika|2
-umělé řasy|Kosmetika|2
-micelární voda|Péče o tělo|2
-pleťové sérum|Péče o tělo|2
-samoopalovací krém|Péče o tělo|2
-epilátor|Péče o tělo|2
-aromaterapie|Péče o tělo|2
-suchý šampon|Vlasy|2
-kondicionér|Vlasy|2
-natáčky|Vlasy|2
-balerínky|Móda|2
-psaníčko|Móda|2
-crop top|Móda|2
-kardigan|Móda|2
-mom jeans|Móda|2
-šperkovnice|Móda|2
-aperol spritz|Jídlo a pití|2
-prosecco|Jídlo a pití|2
-matcha latte|Jídlo a pití|2
-avokádový toast|Jídlo a pití|2
-baby shower|Popkultura|2
-gender reveal|Popkultura|2
-instagramový příběh|Technologie|2
-influencerka|Technologie|2
-zumba|Sport|2
-primer|Kosmetika|3
-konturování|Kosmetika|3
-shellac|Kosmetika|3
-fixační sprej|Kosmetika|3
-beauty blender|Kosmetika|3
-mikroblading|Kosmetika|3
-laminace obočí|Kosmetika|3
-prodlužování řas|Kosmetika|3
-francouzská manikúra|Kosmetika|3
-balayage|Vlasy|3
-ombré|Vlasy|3
-keratinové narovnání|Vlasy|3
-scrunchie|Vlasy|3
-peeling|Péče o tělo|3
-dermaroller|Péče o tělo|3
-kyselina hyaluronová|Péče o tělo|3
-retinol|Péče o tělo|3
-gua sha|Péče o tělo|3
-suché kartáčování|Péče o tělo|3
-bralette|Móda|3
-kapsulový šatník|Móda|3
-saténové šaty na ramínka|Móda|3
-espadrilky|Móda|3
-mules|Móda|3
-korzet|Móda|3
-kimono|Móda|3
-Bridgerton|Popkultura|3
-Sex ve městě|Popkultura|3
-hygge|Domácnost|3
-kombucha|Jídlo a pití|3`;
-const MVZ_M_RAW=`šroubovák|Nářadí|1
-vrtačka|Nářadí|1
-kladivo|Nářadí|1
-sekačka na trávu|Nářadí|1
-metr|Nářadí|1
-lepicí páska|Nářadí|1
-motorka|Auto|1
-pneumatika|Auto|1
-autoservis|Auto|1
-garáž|Auto|1
-startovací kabely|Auto|1
-klíče od auta|Auto|1
-hokejka|Sport|1
-penalta|Sport|1
-rozhodčí|Sport|1
-Formule 1|Sport|1
-montérky|Móda|1
-kšiltovka|Móda|1
-gril|Jídlo a pití|1
-pivní půllitr|Jídlo a pití|1
-holicí strojek|Péče o tělo|1
-vousy|Péče o tělo|1
-herní ovladač|Gaming|1
-posilovna|Fitness|1
-protein|Fitness|1
-rybářský prut|Záliby|1
-šipky|Záliby|1
-kulečník|Záliby|1
-poker|Záliby|1
-sázková kancelář|Záliby|1
-karburátor|Auto|2
-převodovka|Auto|2
-spojka|Auto|2
-výměna oleje|Auto|2
-tažné zařízení|Auto|2
-přezouvání pneumatik|Auto|2
-kanystr|Auto|2
-hmoždinka|Nářadí|2
-vodováha|Nářadí|2
-kombinačky|Nářadí|2
-svěrák|Nářadí|2
-cirkulárka|Nářadí|2
-páječka|Nářadí|2
-motorová pila|Nářadí|2
-ofsajd|Sport|2
-hattrick|Sport|2
-přesilovka|Sport|2
-pit stop|Sport|2
-bench press|Fitness|2
-kreatin|Fitness|2
-udírna|Jídlo a pití|2
-tatarák|Jídlo a pití|2
-headset|Gaming|2
-grafická karta|Technologie|2
-powerbanka|Technologie|2
-chytré hodinky|Technologie|2
-zastřihovač vousů|Péče o tělo|2
-voda po holení|Péče o tělo|2
-flanelová košile|Móda|2
-rybářská návnada|Záliby|2
-diferenciál|Auto|3
-silentblok|Auto|3
-alternátor|Auto|3
-turbodmychadlo|Auto|3
-vačkový hřídel|Auto|3
-katalyzátor|Auto|3
-brzdové destičky|Auto|3
-offroad|Auto|3
-momentový klíč|Nářadí|3
-imbusový klíč|Nářadí|3
-ráčna|Nářadí|3
-úhlová bruska|Nářadí|3
-sádrokarton|Nářadí|3
-přetaktování|Technologie|3
-mechanická klávesnice|Gaming|3
-battle royale|Gaming|3
-lag|Gaming|3
-speedrun|Gaming|3
-mrtvý tah|Fitness|3
-předtréninkovka|Fitness|3
-sixpack|Fitness|3
-zakázané uvolnění|Sport|3
-vhazování|Sport|3
-MMA|Sport|3
-barbershop|Péče o tělo|3
-fade střih|Péče o tělo|3
-brisket|Jídlo a pití|3
-IPA|Jídlo a pití|3
-Star Wars|Popkultura|3
-Pán prstenů|Popkultura|3`;
-const mParse=(raw,side)=>raw.trim().split('\n').map(l=>{const [w,cat,d]=l.split('|');return {w,cat,d:+d,side}});
+const MVZ_F_RAW=`Highlighter|Líčení|2|Kosmetický přípravek, který pomocí odrazu světla zvýrazňuje vybrané části obličeje.|5
+Primer|Líčení|2|Podkladová báze nanášená před make-upem, aby se lépe nanášel nebo déle vydržel.|5
+Beauty blender|Líčení|2|Kosmetická houbička používaná k nanášení a zapracování make-upu. Název Beautyblender původně označuje konkrétní značku.|5
+Bronzer|Líčení|2|Kosmetika dodávající obličeji dojem teplejšího, opáleného tónu.|5
+Korektor|Líčení|1|Kosmetický přípravek pro lokální zakrytí kruhů pod očima, pupínků nebo jiných nedokonalostí.|5
+Konturování|Líčení|2|Technika líčení, při níž se tmavšími a světlejšími odstíny opticky upravuje tvar obličeje.|5
+Tvářenka|Líčení|1|Přípravek dodávající tvářím barevný nádech.|5
+Řasenka|Líčení|1|Kosmetika nanášená na řasy pro zvýraznění barvy, délky či objemu.|4
+Kleštičky na řasy|Líčení|2|Pomůcka, která mechanicky natáčí řasy vzhůru.|5
+Fixační sprej|Líčení|2|Sprej nanášený na hotové líčení, který pomáhá prodloužit jeho výdrž.|5
+Lip gloss|Líčení|1|Lesklý kosmetický přípravek nanášený na rty.|5
+Lip tint|Líčení|2|Lehký barvicí přípravek na rty, který často zanechává barevný nádech i po setření.|5
+Lip oil|Líčení|2|Olejový kosmetický přípravek pečující o rty a často dodávající lesk.|5
+Konturovací tužka na rty|Líčení|1|Tužka sloužící k vykreslení okrajů rtů před nanesením rtěnky.|5
+BB krém|Líčení|2|Tónovaný kosmetický krém kombinující lehké krytí a péči o pleť.|5
+CC krém|Líčení|3|Tónovaný krém zaměřený zejména na optické sjednocení barevných nerovností pleti.|4
+Transparentní pudr|Líčení|2|Pudr bez výrazného barevného krytí používaný například k fixaci líčení.|4
+Kompaktní pudr|Líčení|2|Pudr slisovaný do pevné formy, který se obvykle nanáší štětcem nebo houbičkou.|4
+Minerální make-up|Líčení|3|Líčidlo založené zejména na minerálních pigmentech, často v sypké formě.|4
+Krycí make-up|Líčení|1|Podkladové líčidlo určené k výraznějšímu sjednocení vzhledu pleti.|4
+Kouřové líčení|Líčení|2|Líčení očí s tmavými stíny rozmazanými do jemného přechodu.|5
+Cut crease|Líčení|3|Technika líčení, která ostrou hranicí stínu zvýrazňuje záhyb horního víčka.|5
+Baking|Líčení|3|Technika fixace líčení, při níž se vrstva sypkého pudru nechá chvíli působit a poté odstraní.|5
+Kočičí linky|Líčení|2|Oční linky protažené vzhůru za vnější koutek oka.|5
+Umělé řasy|Líčení|1|Umělé svazky nebo proužky řas připevňované k víčkům pro dočasné zvýraznění očí.|5
+Paletka očních stínů|Líčení|1|Sada několika barev stínů v jednom pouzdře určená k líčení víček.|5
+Umělé pihy|Líčení|1|Drobné tečky namalované na obličeji tak, aby připomínaly přirozené pihy.|5
+Nude rtěnka|Líčení|2|Rtěnka v přirozeně působícím odstínu blízkém barvě rtů nebo pleti.|5
+Dewy make-up|Líčení|3|Líčení s vlhkým, svěžím a jemně lesklým vzhledem pleti.|4
+Vodní linka oka|Líčení|3|Vnitřní okraj víčka u kořínků řas, na který se někdy nanáší oční tužka.|5
+Micelární voda|Péče o pleť|2|Čisticí kosmetická voda s micelami, která pomáhá odstraňovat líčení a nečistoty.|5
+Pimple patch|Péče o pleť|2|Malá náplast určená k překrytí pupínku, často z hydrokoloidního materiálu.|5
+Gua sha|Péče o pleť|2|Masážní technika, při níž se po pokožce přejíždí hladkým tvarovaným nástrojem; název označuje také tento nástroj.|5
+Jade roller|Péče o pleť|2|Masážní váleček na obličej, tradičně vyrobený z jadeitu.|5
+Tonikum|Péče o pleť|2|Tekutý kosmetický přípravek používaný po čištění pleti.|5
+Sérum|Péče o pleť|1|V kosmetice lehký koncentrovaný přípravek nanášený na pleť.|4
+Peeling|Péče o pleť|1|Postup nebo přípravek pomáhající odstranit odumřelé buňky z povrchu kůže.|5
+Retinol|Péče o pleť|2|Forma vitaminu A používaná v kosmetice například v péči o vzhled pleti.|5
+Niacinamid|Péče o pleť|3|Forma vitaminu B3 používaná v přípravcích na pleť.|5
+Kyselina hyaluronová|Péče o pleť|2|Látka přirozeně se vyskytující v těle, která váže vodu a používá se v hydratační kosmetice.|5
+SPF|Péče o pleť|2|Číselný faktor vyjadřující míru ochrany kosmetického přípravku proti UVB záření.|5
+Ceramidy|Péče o pleť|3|Lipidy, které jsou přirozenou součástí ochranné bariéry pokožky.|4
+Kyselina salicylová|Péče o pleť|3|Látka ze skupiny BHA používaná v kosmetice k exfoliaci a v péči o problematickou pleť.|4
+Sheet mask|Péče o pleť|2|Textilní či obdobná pleťová maska napuštěná kosmetickým přípravkem.|5
+Hydrogelové polštářky|Péče o pleť|2|Gelové kosmetické polštářky určené typicky na oblast pod očima.|4
+Double cleansing|Péče o pleť|3|Dvoukrokové čištění pleti, obvykle nejprve olejovým a poté vodním čisticím přípravkem.|5
+Slugging|Péče o pleť|3|Kosmetický postup, při němž se na konec péče nanáší okluzivní vrstva, například vazelína, aby omezila ztrátu vody.|5
+Skin barrier|Péče o pleť|3|Ochranná funkce vnější vrstvy pokožky, která pomáhá bránit ztrátě vody a průniku dráždivých látek.|4
+Čisticí balzám|Péče o pleť|2|Polotuhý mastný kosmetický přípravek určený k rozpouštění líčidel a nečistot.|4
+Slupovací maska|Péče o pleť|2|Pleťová maska, která na pokožce zaschne do vrstvy a následně se odloupne.|5
+Černá tečka|Péče o pleť|1|Otevřený komedon, který má tmavý povrch v důsledku oxidace jeho obsahu.|5
+Samoopalovací pěna|Péče o pleť|2|Kosmetický přípravek v pěnové formě, který dočasně zabarvuje pokožku bez opalování.|5
+Termální voda|Péče o pleť|2|Voda z termálního pramene prodávaná v kosmetice například jako osvěžující sprej na pleť.|4
+Tělové máslo|Péče o pleť|1|Hustý kosmetický přípravek pro promaštění a péči o pokožku těla.|5
+Korejská kosmetika|Péče o pleť|2|Kosmetické výrobky a přístupy k péči o pleť pocházející z Jižní Koreje.|4
+Balayage|Vlasy|2|Technika barvení vlasů, při níž se barva nebo zesvětlovač nanáší volnou rukou pro přirozené přechody.|5
+Ombré|Vlasy|2|Barvení s viditelným postupným přechodem mezi tmavším a světlejším odstínem vlasů.|5
+Melír|Vlasy|1|Zesvětlení nebo obarvení vybraných pramenů vlasů.|5
+Babylights|Vlasy|3|Velmi jemné světlé pramínky napodobující přirozené prosvětlení vlasů.|4
+Money piece|Vlasy|3|Výrazně zesvětlené nebo jinak obarvené přední prameny vlasů rámující obličej.|5
+Přeliv|Vlasy|2|Barvení vlasů s postupně se vymývajícím barevným efektem.|5
+Suchý šampon|Vlasy|1|Přípravek ve spreji nebo prášku pohlcující mastnotu u kořínků vlasů bez jejich mytí vodou.|5
+Kondicionér|Vlasy|1|Přípravek usnadňující rozčesávání a zlepšující pocit z umytých vlasů.|4
+Heatless curls|Vlasy|2|Vytváření vln či kudrlin bez použití horkých stylingových nástrojů.|5
+Kulma|Vlasy|1|Přístroj s nahřívanou částí určený k natáčení vlasů.|5
+Krepovačka|Vlasy|2|Nahřívaný přístroj vytvářející na vlasech drobné pravidelné vlnky.|5
+Difuzér na fén|Vlasy|2|Nástavec rozptylující proud vzduchu z fénu, často využívaný při sušení kudrnatých vlasů.|5
+Natáčky na suchý zip|Vlasy|2|Válečky zachytávající vlasy pomocí drsného povrchu při tvarování účesu.|4
+Foukaná|Vlasy|2|Úprava vlasů pomocí fénu a obvykle kulatého kartáče za účelem vytvoření tvaru a objemu.|5
+Tupírování|Vlasy|2|Rozčesávání pramenů proti směru růstu ke kořínkům, aby účes získal objem.|5
+Curtain bangs|Vlasy|2|Ofina rozdělená přibližně uprostřed, která rámuje obličej po stranách.|5
+Slick back|Vlasy|2|Účes s vlasy hladce učesanými a zafixovanými směrem dozadu.|5
+Messy bun|Vlasy|1|Volně vytvořený drdol se záměrně nedbalým vzhledem.|5
+Francouzský cop|Vlasy|1|Cop postupně splétaný s přidáváním pramenů z obou stran hlavy.|5
+Rybí cop|Vlasy|2|Cop pletený překládáním tenkých pramínků z vnějších stran dvou hlavních částí vlasů.|5
+Scrunchie|Vlasy|1|Objemnější gumička do vlasů potažená nařasenou látkou.|5
+Claw clip|Vlasy|1|Vlasový skřipec se zuby a pružinou, který drží sepnuté vlasy.|5
+Clip-in vlasy|Vlasy|2|Příčesky nebo prodlužovací prameny připevňované malými sponkami.|5
+Keratinové narovnání|Vlasy|3|Salonní úprava, která pomocí přípravků a tepla dočasně vyhlazuje vlasy.|4
+Olaplex|Vlasy|2|Značka vlasové kosmetiky známá produkty zaměřenými na obnovu poškozených vazeb ve vlasech.|4
+Trvalá ondulace|Vlasy|2|Chemická úprava, která na delší dobu mění tvar vlasů na vlny nebo kudrliny.|5
+Pěnové tužidlo|Vlasy|1|Stylingová pěna pomáhající tvarovat a fixovat účes.|4
+Bezoplachový kondicionér|Vlasy|2|Kondicionér, který se po nanesení z vlasů nesmývá.|4
+Vlasový pudr|Vlasy|2|Práškový stylingový přípravek používaný zejména pro objem vlasů u kořínků.|5
+Wolf cut|Vlasy|2|Vrstvený střih s výrazným objemem nahoře a nepravidelně prostříhanými délkami.|5
+Gelové nehty|Nehty|1|Nehtová modeláž nebo zpevnění využívající gel vytvrzovaný pod vhodnou lampou.|5
+Gel lak|Nehty|2|Barevný lak na nehty vytvrzovaný UV nebo LED lampou.|5
+Akrylové nehty|Nehty|2|Nehtová modeláž tvořená směsí akrylového prášku a kapaliny, která tuhne bez vytvrzovací lampy.|5
+Francouzská manikúra|Nehty|1|Úprava nehtů s přirozeně působícím základem a typicky bílými špičkami.|5
+Baby boomer nehty|Nehty|2|Manikúra s plynulým přechodem od růžového nebo tělového odstínu k bílé špičce.|5
+Chrome nails|Nehty|2|Nehty se zrcadlovým nebo kovovým efektem vytvořeným například speciálním pigmentem.|5
+Press-on nehty|Nehty|2|Hotové umělé nehty připevňované lepidlem nebo lepicími polštářky.|5
+BIAB|Nehty|3|Označení typu stavěcího gelu v lahvičce, používaného ke zpevnění či modeláži nehtů.|4
+Shellac|Nehty|2|Značkový systém dlouhotrvajícího lakování nehtů vytvrzovaný lampou.|5
+Nail art|Nehty|2|Dekorativní zdobení nehtů různými motivy, barvami nebo ozdobami.|4
+Mandlové nehty|Nehty|2|Tvar nehtů se zužujícími se stranami a zakulacenou špičkou připomínající mandli.|5
+Balerína nehty|Nehty|2|Tvar nehtů se zužujícími se stranami a rovnou špičkou připomínající baletní obuv.|5
+Stiletto nehty|Nehty|2|Dlouhé nehty vypilované do výrazné ostré špičky.|5
+Cat eye nehty|Nehty|2|Manikúra s pohyblivým světelným efektem vytvořeným magnetickými pigmenty.|5
+Nehtová kůžička|Nehty|1|Tenká vrstva tkáně při kořeni nehtu, která pomáhá chránit jeho okolí.|4
+Olej na nehtovou kůžičku|Nehty|2|Olejový přípravek pečující o pokožku kolem nehtů.|4
+Odlakovač|Nehty|1|Přípravek rozpouštějící běžný lak na nehty.|5
+Leštička nehtů|Nehty|2|Pomůcka s jemným brusným povrchem pro vyhlazení a vyleštění nehtu.|4
+Pedikúra|Nehty|1|Kosmetická péče o chodidla a nehty na nohou.|5
+Nehtové tipy|Nehty|3|Předtvarované umělé části připojované k nehtu pro jeho prodloužení.|4
+Laminace obočí|Kosmetický salon|2|Kosmetická úprava, která pomáhá zafixovat chloupky obočí v požadovaném směru.|5
+Lash lifting|Kosmetický salon|2|Úprava přirozených řas, při níž se dosáhne jejich výraznějšího natočení.|5
+Prodlužování řas|Kosmetický salon|1|Přidávání umělých vláken k přirozeným řasám pro výraznější délku nebo objem.|5
+Microblading|Kosmetický salon|3|Forma permanentní úpravy obočí, při níž se ručním nástrojem vytvářejí tenké tahy pigmentu připomínající chloupky.|5
+Pudrové obočí|Kosmetický salon|2|Forma permanentního make-upu obočí s jemným stínovaným efektem.|5
+Permanentní make-up|Kosmetický salon|2|Dlouhodobá kosmetická pigmentace pokožky, například v oblasti rtů či obočí.|5
+Henna na obočí|Kosmetický salon|2|Barvení obočí přípravkem na bázi henny, které může obarvit i pokožku pod chloupky.|4
+Threading|Kosmetický salon|3|Odstraňování chloupků, zejména v oblasti obočí, pomocí zkroucené nitě.|5
+Cukrová pasta|Kosmetický salon|2|Lepivá směs používaná v kosmetice k vytrhávání nežádoucích chloupků.|5
+Epilátor|Kosmetický salon|2|Přístroj odstraňující chloupky jejich vytrháváním u kořínku.|5
+IPL epilace|Kosmetický salon|3|Metoda využívající intenzivní pulzní světlo ke snížení růstu chloupků.|4
+Microneedling|Kosmetický salon|3|Kosmetický či dermatologický zákrok využívající drobné vpichy do pokožky.|4
+Dermaplaning|Kosmetický salon|3|Povrchové mechanické odstranění jemných chloupků a odumřelých buněk pokožky speciální čepelí.|4
+Chemický peeling|Kosmetický salon|2|Procedura využívající chemické látky k řízenému odloučení povrchových vrstev pokožky.|4
+Sprejové opálení|Kosmetický salon|2|Kosmetické zabarvení pokožky nanesením samoopalovacího přípravku v podobě jemného nástřiku.|5
+Crop top|Oblečení a střihy|1|Krátký horní díl oděvu, který obvykle odhaluje část břicha.|5
+Bodýčko|Oblečení a střihy|1|Jednodílný přiléhavý oděv zakrývající trup, často se zapínáním v rozkroku.|5
+Top s odhalenými zády|Oblečení a střihy|1|Horní díl oděvu se střihem odhalujícím značnou část zad.|4
+Korzet|Oblečení a střihy|1|Pevněji konstruovaný oděv obepínající trup a formující jeho siluetu.|5
+Peplum|Oblečení a střihy|3|Ozdobný rozšířený lem nebo volán v oblasti pasu na horním dílu oděvu.|4
+Skort|Oblečení a střihy|2|Oděv, který vypadá jako sukně, ale má konstrukci kraťasů nebo všité šortky.|5
+Culottes|Oblečení a střihy|3|Volné široké kalhoty zkrácené typicky do oblasti pod kolena nebo lýtek.|5
+Mom jeans|Oblečení a střihy|2|Džíny s vysokým pasem a volnějším střihem zejména v oblasti boků a stehen.|5
+Skinny jeans|Oblečení a střihy|2|Džíny s úzkými nohavicemi těsně kopírujícími nohy.|5
+Baggy jeans|Oblečení a střihy|2|Džíny s velmi volným, objemným střihem.|5
+Bootcut džíny|Oblečení a střihy|2|Džíny, jejichž nohavice se mírně rozšiřují od kolen ke kotníkům.|5
+Wide leg|Oblečení a střihy|2|Střih kalhot s širokými nohavicemi po značné části jejich délky.|4
+Paperbag pas|Oblečení a střihy|3|Vysoký nařasený pas kalhot či sukně, často stažený páskem.|5
+Legíny|Oblečení a střihy|1|Pružné přiléhavé kalhoty bez klasického zapínání.|4
+Cyklistické šortky|Oblečení a střihy|1|Přiléhavé elastické kraťasy sahající obvykle do poloviny stehen či nad kolena.|5
+Midi sukně|Oblečení a střihy|2|Sukně s délkou typicky mezi kolenem a kotníkem.|5
+Maxi šaty|Oblečení a střihy|1|Dlouhé šaty sahající přibližně ke kotníkům nebo na zem.|4
+Pouzdrové šaty|Oblečení a střihy|2|Přiléhavé šaty s úzkou jednoduchou siluetou.|5
+Zavinovací šaty|Oblečení a střihy|2|Šaty, jejichž přední díly se přes sebe překládají a obvykle zavazují.|5
+Slip dress|Oblečení a střihy|2|Lehké šaty na tenká ramínka inspirované spodní kombiné.|5
+Áčková sukně|Oblečení a střihy|2|Sukně úzká v pase a postupně se rozšiřující směrem k lemu.|5
+Plisovaná sukně|Oblečení a střihy|2|Sukně s pravidelnými úzkými záhyby.|5
+Balonový rukáv|Oblečení a střihy|2|Objemný rukáv nařasený nebo stažený tak, že vytváří zaoblený tvar.|5
+Volán|Oblečení a střihy|1|Nařasený nebo zvlněný pruh látky používaný jako ozdoba oděvu.|4
+Halenka|Oblečení a střihy|1|Lehký horní oděv podobný košili, často s ozdobnými detaily.|4
+Blejzr|Oblečení a střihy|2|Sako nositelné i samostatně bez odpovídajících oblekových kalhot.|5
+Trenčkot|Oblečení a střihy|2|Delší kabát typicky s páskem, klopami a často dvouřadým zapínáním.|5
+Kardigan|Oblečení a střihy|2|Pletený svetr otevřený vpředu, případně se zapínáním.|5
+Bolero|Oblečení a střihy|2|Krátký kabátek nebo vrchní oděv končící nad pasem.|5
+Kimono|Oblečení a střihy|2|Tradiční japonský zavinovací oděv; v módě také volný přehoz podobného střihu.|4
+Halter top|Oblečení a střihy|2|Top s uchycením ramínek nebo zavazováním za krkem.|5
+Bandeau top|Oblečení a střihy|2|Přiléhavý horní díl ve tvaru pásu bez ramínek.|5
+Bardot výstřih|Oblečení a střihy|3|Výstřih odhalující obě ramena, pojmenovaný podle Brigitte Bardot.|4
+Overal|Oblečení a střihy|1|Jednodílný oděv spojující horní část a kalhoty.|5
+Vysoký pas|Oblečení a střihy|1|Střih spodního dílu oblečení, jehož horní okraj leží výše na trupu než u běžného nízkého sedu.|5
+Lodičky|Obuv|1|Elegantní uzavřenější boty s podpatkem a bez šněrování.|5
+Jehlové podpatky|Obuv|1|Velmi tenké a zpravidla vysoké podpatky.|5
+Klínový podpatek|Obuv|2|Podpatek tvořený souvislým klínem mezi podešví a patou.|5
+Platformy|Obuv|1|Obuv se silnou zvýšenou podešví pod značnou částí chodidla.|5
+Baleríny|Obuv|1|Lehké nízké boty bez podpatku nebo s velmi nízkým podpatkem inspirované baletními střevíci.|5
+Mokasíny|Obuv|1|Nazouvací boty tradičně s charakteristickým švem kolem přední části svršku.|4
+Loafers|Obuv|2|Elegantní nazouvací nízké boty bez šněrování, často s mírným podpatkem.|4
+Espadrilky|Obuv|2|Lehká obuv typicky s podešví nebo jejím okrajem z pletené juty.|5
+Mules|Obuv|2|Boty s otevřenou patou, do kterých se noha zasouvá bez zapínání za patou.|5
+Slingback|Obuv|3|Obuv s volnou patou a páskem vedeným za patou.|4
+Kozačky nad kolena|Obuv|1|Vysoké boty, jejichž svršek sahá výše než koleno.|5
+Kotníčkové boty|Obuv|1|Boty se svrškem dosahujícím přibližně ke kotníku.|4
+Chelsea boots|Obuv|2|Kotníkové nazouvací boty s elastickými bočními panely.|5
+Gladiátorky|Obuv|2|Sandály s více pásky kolem nártu a často také kolem kotníku či lýtka.|5
+Mary Jane boty|Obuv|2|Boty typicky s uzavřenou špičkou a páskem přes nárt.|5
+Kitten heels|Obuv|3|Nízké úzké podpatky působící jako zkrácená varianta jehlového podpatku.|5
+Špalíkový podpatek|Obuv|2|Širší hranatý nebo blokový podpatek poskytující větší opěrnou plochu.|5
+Brogue|Obuv|3|Obuv zdobená charakteristickými perforacemi, tedy pravidelnými drobnými otvory ve svršku.|4
+Dřeváky|Obuv|1|Obuv s tvrdou, tradičně dřevěnou podešví nebo celodřevěným tělem.|5
+Gelové vložky do lodiček|Obuv|1|Měkké gelové podložky vkládané do elegantní obuvi pro pohodlnější došlap.|4
+Psaníčko|Kabelky, šperky a doplňky|1|Malá společenská kabelka připomínající obálku, často bez dlouhého popruhu.|5
+Crossbody kabelka|Kabelky, šperky a doplňky|1|Kabelka s delším popruhem nošená křížem přes tělo.|5
+Tote bag|Kabelky, šperky a doplňky|2|Prostorná taška s dvěma uchy, zpravidla bez složitého členění.|5
+Bucket bag|Kabelky, šperky a doplňky|3|Kabelka připomínající tvarem malý kbelík, často se stahovacím uzávěrem.|4
+Bag charm|Kabelky, šperky a doplňky|2|Ozdobný přívěsek připevněný na kabelce či tašce.|5
+Ledvinka|Kabelky, šperky a doplňky|1|Malá taška nošená na popruhu kolem pasu nebo šikmo přes trup.|5
+Choker|Kabelky, šperky a doplňky|2|Krátký náhrdelník těsně obepínající krk.|5
+Ear cuff|Kabelky, šperky a doplňky|2|Náušnicová ozdoba upevněná kolem okraje ucha, často bez propíchnutí.|5
+Pecky|Kabelky, šperky a doplňky|1|Malé náušnice těsně přiléhající k ušnímu lalůčku.|5
+Kruhové náušnice|Kabelky, šperky a doplňky|1|Náušnice ve tvaru kruhů nebo kroužků.|5
+Brož|Kabelky, šperky a doplňky|1|Ozdobný šperk připevňovaný špendlíkem na oděv.|5
+Přezka|Kabelky, šperky a doplňky|1|Prvek pro zapínání nebo zdobení pásku, řemínku či boty.|4
+Diadém|Kabelky, šperky a doplňky|2|Ozdoba hlavy připomínající nízkou korunku.|5
+Čelenka|Kabelky, šperky a doplňky|1|Pás nebo obroučka nošená kolem hlavy či přes vlasy.|4
+Hedvábný šátek|Kabelky, šperky a doplňky|1|Lehký šátek vyrobený z hedvábí, nošený například kolem krku nebo ve vlasech.|4
+Korálkový náramek|Kabelky, šperky a doplňky|1|Náramek tvořený navlečenými korálky.|4
+Přívěsek na náramek|Kabelky, šperky a doplňky|2|Malá samostatná ozdoba přidávaná na náramek.|5
+Prsten s halo osazením|Kabelky, šperky a doplňky|3|Prsten, jehož hlavní kámen je obklopen kroužkem menších kamenů.|4
+Solitaire prsten|Kabelky, šperky a doplňky|2|Prsten s jedním dominantním samostatně osazeným drahokamem.|4
+Kubická zirkonie|Kabelky, šperky a doplňky|3|Syntetický krystal často využívaný ve špercích jako vzhledová alternativa diamantu.|4
+Perleť|Kabelky, šperky a doplňky|2|Lesklá vnitřní vrstva některých lastur používaná také k dekoraci a výrobě šperků.|4
+Růžové zlato|Kabelky, šperky a doplňky|2|Slitina zlata, jejíž načervenalý odstín vzniká především přídavkem mědi.|5
+Náhrdelník s medailonkem|Kabelky, šperky a doplňky|1|Řetízek s přívěskem, který lze často otevřít a vložit do něj drobnou fotografii.|4
+Kabelkový organizér|Kabelky, šperky a doplňky|2|Vložka s přihrádkami pro uspořádání věcí uvnitř kabelky.|4
+Fascinátor|Kabelky, šperky a doplňky|3|Drobná ozdobná pokrývka hlavy připevněná obvykle sponou nebo čelenkou.|4
+Silonky|Spodní prádlo a materiály|1|Jemné pružné punčochové kalhoty, často vyrobené ze syntetických vláken.|5
+Samodržící punčochy|Spodní prádlo a materiály|2|Punčochy držící na stehnech díky pružnému nebo přilnavému hornímu lemu.|5
+Krajka|Spodní prádlo a materiály|1|Dekorativní textilie tvořená vzorem s otvory mezi nitěmi.|5
+Tyl|Spodní prádlo a materiály|2|Lehká průsvitná síťovaná látka používaná například na sukně a závoje.|5
+Eau de parfum|Vůně a péče o tělo|2|Parfémová voda, tedy označení vůně s obvykle vyšší koncentrací vonných složek než toaletní voda.|5
+Eau de toilette|Vůně a péče o tělo|2|Toaletní voda, tedy druh vůně zpravidla s nižší koncentrací vonných složek než parfémová voda.|5
+Parfémový tester|Vůně a péče o tělo|1|Vzorek nebo zkušební balení vůně určené k vyzkoušení jejího charakteru.|5
+Parfémový atomizér|Vůně a péče o tělo|2|Malý rozprašovač nebo plnitelná cestovní nádobka na parfém.|5
+Tělový mist|Vůně a péče o tělo|2|Lehký parfémovaný sprej určený na tělo.|5
+Niche parfém|Vůně a péče o tělo|2|Vůně z užšího segmentu parfumerie, často od značek zaměřených na specifické či neobvyklé kompozice.|5
+Vonná pyramida|Vůně a péče o tělo|3|Popis struktury parfému pomocí úvodních, středních a základních tónů.|5
+Hlava parfému|Vůně a péče o tělo|3|První vonné tóny, které jsou obvykle nejvýraznější bezprostředně po aplikaci.|4
+Parfémový layering|Vůně a péče o tělo|3|Vrstvení více vůní nebo vonných přípravků za účelem vytvoření osobité kombinace.|5
+Pižmo|Vůně a péče o tělo|2|Tradiční označení vonné složky s charakteristickým teplým tónem, dnes často synteticky vyráběné.|5
+Suché kartáčování|Vůně a péče o tělo|2|Masáž a mechanická exfoliace pokožky těla kartáčem bez použití vody.|5
+Sprchový olej|Vůně a péče o tělo|2|Olejový mycí přípravek používaný při sprchování.|4
+Koupelová bomba|Vůně a péče o tělo|1|Lisovaná směs, která po vhození do vody šumí a může uvolňovat vůni či barvu.|5
+Bytový difuzér|Vůně a péče o tělo|2|Zařízení nebo nádoba postupně rozptylující vůni do místnosti.|5
+Vonný vosk|Vůně a péče o tělo|2|Parfémovaný vosk určený k zahřívání v aromalampě za účelem provonění místnosti.|4
+Termofor|Zdraví a hygiena|2|Nádoba nebo vak naplněný teplou vodou, používaný k zahřívání těla, například při menstruačních křečích.|5
+Háčkování|Ruční tvorba a dekorace|1|Tvorba textilie z příze pomocí háčku, který propojuje jednotlivá oka.|5
+Pletení|Ruční tvorba a dekorace|1|Vytváření textilie propojováním oček příze, obvykle pomocí pletacích jehlic.|5
+Makramé|Ruční tvorba a dekorace|2|Technika ruční tvorby dekorací vázáním uzlů ze šňůr.|5
+Vyšívací kruh|Ruční tvorba a dekorace|2|Dvě obruče udržující látku napnutou při vyšívání.|5
+Křížkový steh|Ruční tvorba a dekorace|2|Vyšívací technika, při níž jednotlivé stehy vytvářejí tvar písmene X.|5
+Patchwork|Ruční tvorba a dekorace|2|Textilní technika spojující menší kusy látek do většího vzoru.|5
+Scrapbooking|Ruční tvorba a dekorace|2|Tvořivá technika zdobení alb, fotografií a papírových stránek pomocí různých dekorací.|5
+Washi páska|Ruční tvorba a dekorace|2|Dekorativní papírová lepicí páska inspirovaná japonským papírem washi.|5
+Decoupage|Ruční tvorba a dekorace|3|Zdobení předmětů nalepováním vystřižených papírových motivů a jejich přelakováním.|4
+Ketlování|Ruční tvorba a dekorace|3|Výroba šperků spojováním korálků a dalších dílů drátěnými očky nebo nýty.|5
+Krejčovská panna|Ruční tvorba a dekorace|2|Figurína trupu používaná při zkoušení, šití a tvarování oděvů.|5
+Náprstek|Ruční tvorba a dekorace|1|Malá ochranná pomůcka nasazovaná na prst při ručním šití.|5
+Šicí střih|Ruční tvorba a dekorace|2|Šablona určující tvar jednotlivých dílů budoucího oděvu.|5
+Lemovka|Ruční tvorba a dekorace|3|Pruh materiálu používaný k začištění nebo ozdobení okrajů textilie.|4
+Páráček|Ruční tvorba a dekorace|2|Malý nástroj s čepelkou určený k rozpárání nežádoucích stehů.|5
+Overlock|Ruční tvorba a dekorace|3|Šicí stroj nebo typ stehu, který současně začišťuje okraj látky a brání třepení.|5
+Aranžovací hmota|Ruční tvorba a dekorace|2|Porézní materiál používaný k upevnění stonků při tvorbě květinových aranžmá.|5
+Vázaná kytice|Ruční tvorba a dekorace|1|Květiny seskupené do aranžmá, jehož stonky jsou svázány k sobě.|4
+Lisované květiny|Ruční tvorba a dekorace|1|Květiny usušené tlakem do plochého tvaru pro dekorativní použití.|4
+Diamantové malování|Ruční tvorba a dekorace|2|Tvoření obrázku přikládáním drobných lesklých kamínků na předtištěnou lepicí plochu.|5
+Družička|Svatby a společenské příležitosti|1|Osoba doprovázející nevěstu a pomáhající při svatebním obřadu či přípravách.|5
+Svatební závoj|Svatby a společenské příležitosti|1|Lehká průsvitná ozdoba hlavy nevěsty, často z tylu.|5
+Vlečka|Svatby a společenské příležitosti|2|Prodloužená zadní část šatů, která může splývat po zemi.|5
+Korsáž|Svatby a společenské příležitosti|3|Malá květinová ozdoba nošená na zápěstí nebo oděvu, například při svatbě.|5
+Klopová vývazka|Svatby a společenské příležitosti|3|Drobná ozdoba připevněná na oděv svatebčanů, často vytvořená ze stuhy nebo zeleně.|5
+Házení svatební kytice|Svatby a společenské příležitosti|1|Svatební zvyk, při kterém nevěsta hodí kytici směrem k vybraným hostům.|5
+Rozlučka se svobodou|Svatby a společenské příležitosti|1|Oslava s přáteli pořádaná před svatbou.|5
+Zásnubní prsten|Svatby a společenské příležitosti|1|Prsten darovaný jako symbol zasnoubení.|5
+Svatební jmenovka|Svatby a společenské příležitosti|1|Kartička se jménem hosta označující jeho místo u svatebního stolu.|4
+Zasedací pořádek|Svatby a společenské příležitosti|1|Předem připravené rozdělení hostů na konkrétní místa u stolů.|5
+Candy bar|Svatby a společenské příležitosti|2|Sladký bufet se zákusky, bonbony a jinými dezerty.|5
+Fotokoutek|Svatby a společenské příležitosti|1|Připravené místo na akci určené k fotografování hostů, často s rekvizitami.|5
+Baby shower|Svatby a společenské příležitosti|2|Oslava na počest očekávaného narození dítěte.|5
+Clean girl|Lifestyle a módní styly|2|Estetika založená na upraveném minimalistickém vzhledu, hladkých vlasech a přirozeném líčení.|5
+Coquette|Lifestyle a módní styly|3|Romantická módní estetika využívající jemné barvy, mašle, krajky a působení hravé elegance.|5
+Balletcore|Lifestyle a módní styly|3|Módní styl inspirovaný baletními oděvy, například balerínami, legínami a zavinovacími svetry.|5
+Quiet luxury|Lifestyle a módní styly|2|Nenápadný luxusní styl založený na kvalitě, jednoduchosti a absenci výrazných log.|5
+Kapsulový šatník|Lifestyle a módní styly|2|Menší sada vzájemně kombinovatelných oděvů použitelných v mnoha situacích.|5
+Color analysis|Lifestyle a módní styly|2|Určování barevných odstínů oblečení a líčení, které ladí s přirozenými barvami člověka.|5
+Moodboard|Lifestyle a módní styly|2|Koláž obrazů, barev a materiálů vyjadřující zamýšlenou atmosféru nebo styl.|5
+GRWM|Lifestyle a módní styly|2|Formát videa, v němž se autor připravuje a obléká před kamerou.|5
+Sephora haul|Lifestyle a módní styly|2|Video nebo příspěvek představující nákup kosmetických výrobků ze Sephory.|5
+Reformer pilates|Lifestyle a módní styly|2|Varianta pilates využívající pohyblivou plošinu a pružiny speciálního cvičebního stroje.|5
+Barre|Lifestyle a módní styly|3|Cvičení inspirované baletem, často využívající oporu u baletní tyče.|4
+Vision board|Lifestyle a módní styly|2|Koláž obrazů a slov zobrazujících osobní cíle či představy o budoucnosti.|5
+Self-care|Lifestyle a módní styly|2|Vědomá péče o vlastní fyzickou a psychickou pohodu.|4
+Hot girl walk|Lifestyle a módní styly|2|Internetové označení pro procházku spojenou s pohybem a pozitivním přístupem k sobě.|5
+Outfit check|Lifestyle a módní styly|2|Krátké předvedení nebo zhodnocení toho, co má člověk právě na sobě.|5`;
+const MVZ_M_RAW=`Diferenciál|Automobily a motor|2|Mechanismus umožňující hnaným kolům otáčet se různou rychlostí, například při průjezdu zatáčkou.|5
+Karburátor|Automobily a motor|2|Zařízení připravující směs paliva a vzduchu pro starší typy spalovacích motorů.|5
+Turbodmychadlo|Automobily a motor|2|Zařízení využívající energii výfukových plynů ke stlačování vzduchu přiváděného do motoru.|5
+Alternátor|Automobily a motor|2|Generátor vyrábějící za chodu motoru elektřinu pro automobil a dobíjení akumulátoru.|5
+Silentblok|Automobily a motor|3|Pružný konstrukční prvek, obvykle z gumy a kovu, který omezuje přenos vibrací mezi součástmi.|5
+Spojka|Automobily a motor|1|Mechanismus umožňující dočasné spojení či rozpojení motoru a převodovky.|5
+Rozvodový řemen|Automobily a motor|2|Ozubený řemen synchronizující otáčení klikového a vačkového hřídele motoru.|5
+Svíčka motoru|Automobily a motor|2|Součást zážehového motoru vytvářející jiskru pro zapálení směsi.|5
+Kliková hřídel|Automobily a motor|3|Součást motoru převádějící přímočarý pohyb pístů na otáčivý pohyb.|5
+Vačková hřídel|Automobily a motor|3|Hřídel s výstupky, které v motoru ovládají otevírání a zavírání ventilů.|4
+Píst|Automobily a motor|2|Pohyblivý díl ve válci motoru, který přenáší sílu tlaku plynů na další součásti.|5
+Vstřikovač|Automobily a motor|2|Zařízení dávkující palivo do motoru ve formě vstřiku.|4
+Katalyzátor|Automobily a motor|2|Součást výfukové soustavy podporující chemickou přeměnu některých škodlivých látek na méně škodlivé.|5
+Filtr pevných částic|Automobily a motor|3|Filtr zachycující pevné částice ve výfukových plynech motoru.|5
+EGR ventil|Automobily a motor|3|Ventil umožňující návrat části výfukových plynů do sání motoru za účelem omezení emisí oxidů dusíku.|4
+Setrvačník|Automobily a motor|2|Rotující součást motoru, která díky své setrvačnosti pomáhá vyrovnávat nepravidelnosti jeho chodu.|4
+Brzdový třmen|Automobily a motor|2|Součást kotoučové brzdy, která přitlačuje brzdové destičky na kotouč.|5
+Brzdový kotouč|Automobily a motor|2|Otáčející se kovový disk, na který při brzdění působí destičky.|5
+Geometrie kol|Automobily a motor|2|Nastavení úhlů kol vozidla ovlivňujících jeho jízdní vlastnosti a opotřebení pneumatik.|5
+Homokinetický kloub|Automobily a motor|3|Kloub umožňující přenos otáčivého pohybu při proměnném úhlu mezi hřídeli.|4
+Tlumič pérování|Automobily a motor|2|Součást podvozku omezující rozkmitání odpružení a kol po přejezdu nerovnosti.|4
+Spoiler|Automobily a motor|1|Aerodynamický prvek vozidla upravující proudění vzduchu kolem karoserie.|5
+Intercooler|Automobily a motor|3|Chladič stlačeného vzduchu přiváděného například z turbodmychadla do motoru.|5
+Chladič motoru|Automobily a motor|1|Výměník tepla odvádějící energii z chladicí kapaliny motoru do okolního vzduchu.|4
+Startér|Automobily a motor|2|Elektromotor uvádějící spalovací motor do pohybu při startování.|4
+Oktanové číslo|Automobily a motor|3|Údaj popisující odolnost benzinu vůči nežádoucímu detonačnímu spalování.|5
+Koňská síla|Automobily a motor|2|Tradiční jednotka výkonu používaná například u motorů.|5
+Točivý moment|Automobily a motor|2|Fyzikální veličina vyjadřující otáčivý účinek síly, například na hřídeli motoru.|5
+Pohon všech kol|Automobily a motor|1|Uspořádání vozidla, při němž může být hnací síla přiváděna na přední i zadní nápravu.|4
+Meziplyn|Řízení a motorsport|2|Krátké zvýšení otáček motoru při změně převodu, typicky při podřazování.|5
+Drift|Řízení a motorsport|1|Kontrolovaný průjezd zatáčkou ve smyku.|5
+Pálení gum|Řízení a motorsport|2|Protáčení poháněných kol stojícího nebo téměř stojícího vozidla, často doprovázené kouřem z pneumatik.|5
+Aquaplaning|Řízení a motorsport|2|Ztráta kontaktu pneumatik s vozovkou kvůli vrstvě vody mezi nimi.|5
+Nedotáčivost|Řízení a motorsport|3|Chování vozidla, které v zatáčce zatáčí méně, než odpovídá natočení volantu.|4
+Přetáčivost|Řízení a motorsport|3|Chování vozidla, při němž zadní část v zatáčce vybočuje a auto se stáčí více, než řidič zamýšlí.|5
+Tempomat|Řízení a motorsport|1|Systém udržující zvolenou rychlost vozidla bez stálého sešlapování plynu.|5
+Otáčkoměr|Řízení a motorsport|1|Přístroj zobrazující počet otáček motoru za jednotku času.|4
+Podřazení|Řízení a motorsport|1|Přeřazení převodovky na nižší rychlostní stupeň.|4
+Ruční brzda|Řízení a motorsport|1|Brzda určená zejména k zajištění stojícího vozidla.|5
+ABS|Řízení a motorsport|2|Systém omezující zablokování kol při intenzivním brzdění.|5
+ESP|Řízení a motorsport|3|Elektronický systém pomáhající stabilizovat automobil při ztrátě směrové stability.|5
+Dvojspojková převodovka|Řízení a motorsport|3|Převodovka využívající dvě spojky pro předvolbu a rychlé střídání převodových stupňů.|5
+Pádla pod volantem|Řízení a motorsport|2|Ovládací prvky za volantem umožňující manuálně měnit převodové stupně.|4
+Launch control|Řízení a motorsport|3|Systém pomáhající optimalizovat rozjezd automobilu z místa s využitím dostupné trakce.|4
+Pit stop|Řízení a motorsport|1|Krátká zastávka závodního vozidla v boxech kvůli servisu, například výměně pneumatik.|5
+Pole position|Řízení a motorsport|2|První startovní pozice v motoristickém závodě, zpravidla získaná v kvalifikaci.|5
+Safety car|Řízení a motorsport|2|Vozidlo vyjíždějící na závodní trať, aby za nebezpečné situace zpomalilo a usměrnilo závodní pole.|5
+DRS|Řízení a motorsport|3|Systém snižování aerodynamického odporu otevřením části zadního křídla, známý z dřívějších sezon Formule 1.|5
+Šachovnicová vlajka|Řízení a motorsport|1|Černobílá kostkovaná vlajka signalizující konec motoristického závodu.|5
+Slicky|Řízení a motorsport|2|Závodní pneumatiky s hladkým povrchem bez běžného vzorku, určené především pro suchou trať.|5
+Rallye|Řízení a motorsport|1|Automobilová soutěž obvykle s měřenými rychlostními zkouškami na oddělených úsecích tratě.|5
+Šikana na trati|Řízení a motorsport|2|Série ostrých zatáček vytvořená zejména ke zpomalení závodních vozidel.|4
+Boxová ulička|Řízení a motorsport|2|Oddělená část závodního okruhu, kudy auta přijíždějí k servisním stanovištím týmů.|5
+Ofsajd|Fotbal a týmové sporty|2|Ve fotbale přestupek, když se hráč aktivně zapojí do hry z nedovoleného postavení v okamžiku, kdy jeho spoluhráč zahraje míč. Samotné postavení mimo hru není přestupkem.|5
+Hat-trick|Fotbal a týmové sporty|1|V týmových sportech nejčastěji vstřelení tří gólů jedním hráčem v jediném zápase.|5
+Penalta|Fotbal a týmové sporty|1|Pokutový kop ve fotbale na branku ze značky pokutového kopu.|5
+VAR|Fotbal a týmové sporty|2|Systém videorozhodčího pomáhající hlavnímu rozhodčímu přezkoumat vybraná zásadní rozhodnutí ve fotbale.|5
+Vlastňák|Fotbal a týmové sporty|1|Gól, kterým hráč nešťastně dopraví míč či puk do vlastní branky; přesné započítání závisí na pravidlech sportu.|5
+Přímý kop|Fotbal a týmové sporty|2|Volný kop ve fotbale, z něhož je možné vstřelit gól přímo do soupeřovy branky.|4
+Rohový kop|Fotbal a týmové sporty|1|Rozehrání míče z rohu hřiště po jeho přechodu přes brankovou čáru vinou bránícího týmu bez gólu.|4
+Šlapák|Fotbal a týmové sporty|2|Hovorové označení nebezpečného fotbalového zákroku s chodidlem či podrážkou směřující proti soupeři.|4
+Jesličky|Fotbal a týmové sporty|2|Fotbalový trik, při němž hráč prostrčí míč mezi nohama soupeře.|5
+Panenka|Fotbal a týmové sporty|2|Způsob kopnutí penalty jemným obloučkem do středu branky, pojmenovaný podle Antonína Panenky.|5
+Pressing|Fotbal a týmové sporty|2|Taktika aktivního napadání soupeře, jejímž cílem je omezit jeho prostor a získat míč.|5
+Tiki-taka|Fotbal a týmové sporty|3|Fotbalový styl založený na krátkých přihrávkách, pohybu hráčů a dlouhém držení míče.|5
+Červená karta|Fotbal a týmové sporty|1|Signál vyloučení hráče ze zápasu za závažný přestupek nebo určité opakované prohřešky.|5
+Čisté konto|Fotbal a týmové sporty|2|Zápas, ve kterém brankář či tým neobdrží žádný gól.|5
+Derby|Fotbal a týmové sporty|2|Sportovní utkání tradičních rivalů, často týmů z jednoho města či regionu.|4
+Zlatý míč|Fotbal a týmové sporty|2|Prestižní individuální ocenění pro fotbalisty a fotbalistky.|5
+Zakázané uvolnění|Fotbal a týmové sporty|3|Hokejové pravidlo omezující vyhození puku z vlastní poloviny za soupeřovu brankovou čáru za stanovených podmínek.|5
+Vhazování|Fotbal a týmové sporty|1|Zahájení či obnovení hokejové hry vhozením puku mezi dva protihráče.|5
+Přesilovka|Fotbal a týmové sporty|1|Herní situace, kdy má tým kvůli vyloučení soupeře početní výhodu.|5
+Trestné střílení|Fotbal a týmové sporty|2|Samostatná hokejová šance hráče proti brankáři nařízená za určitý přestupek.|5
+Bodyček|Fotbal a týmové sporty|2|Hokejový kontakt tělem, kterým se hráč snaží oddělit soupeře od puku.|5
+Hra bez brankáře|Fotbal a týmové sporty|2|Taktika nahrazení brankáře dalším hráčem v poli, často ve snaze vyrovnat skóre.|4
+Lapačka|Fotbal a týmové sporty|1|Speciální rukavice hokejového brankáře sloužící k chytání puku.|5
+Vyrážečka|Fotbal a týmové sporty|2|Plochá ochranná rukavice hokejového brankáře používaná na ruce držící hůl k odrážení puků.|4
+Teč|Fotbal a týmové sporty|2|Změna směru míče nebo puku po dotyku s hráčem či jeho vybavením.|4
+Smeč|Fotbal a týmové sporty|1|Prudký útočný úder míče směrem do soupeřova pole, například ve volejbale.|5
+Libero|Fotbal a týmové sporty|2|Specializovaný obranný hráč ve volejbale s odlišným dresem a určitými herními omezeními.|4
+Trojka v basketbalu|Fotbal a týmové sporty|1|Úspěšný koš z prostoru za tříbodovou čárou.|4
+Alley-oop|Fotbal a týmové sporty|3|Basketbalová akce, kdy hráč přihrává míč vzduchem u koše a spoluhráč jej ve výskoku zakončuje.|5
+Knockout|Sporty a outdoor|1|Ukončení zápasu v bojovém sportu, když soupeř není po zásahu schopen pokračovat podle pravidel.|5
+Submission|Sporty a outdoor|2|Ukončení zápasu poté, co se zápasník vzdá například kvůli škrcení nebo páce.|5
+Oktagon|Sporty a outdoor|1|Osmiboký prostor využívaný při některých zápasech smíšených bojových umění.|5
+Ground and pound|Sporty a outdoor|3|Taktika v MMA zahrnující údery na soupeře při boji na zemi.|4
+Jab|Sporty a outdoor|2|Rychlý přímý úder přední rukou v boxu.|4
+Hák|Sporty a outdoor|1|V boxu úder vedený obloukem ze strany.|4
+MMA|Sporty a outdoor|1|Bojový sport kombinující techniky úderů, kopů, zápasu a boje na zemi.|5
+Kopačky|Sporty a outdoor|1|Sportovní obuv s výstupky na podrážce určená například pro fotbal.|5
+Chránič zubů|Sporty a outdoor|1|Pomůcka vkládaná do úst za účelem ochrany chrupu při sportu.|4
+Tiebreak|Sporty a outdoor|2|Zkrácená rozhodující část setu v tenise při vyrovnaném skóre podle pravidel soutěže.|5
+Eso v tenise|Sporty a outdoor|1|Podání, kterého se soupeř nedotkne raketou a kterým podávající přímo získá bod.|5
+Forhend|Sporty a outdoor|2|Úder raketou prováděný na straně dominantní ruky s dlaní směřující ve směru úderu.|4
+Bekhend|Sporty a outdoor|2|Úder raketou vedený zpravidla ze strany opačné k dominantní ruce.|4
+Hole in one|Sporty a outdoor|2|V golfu zahrání míčku do jamky jediným úderem z odpaliště.|5
+Birdie|Sporty a outdoor|3|Golfový výsledek na jamce o jednu ránu lepší, než je stanovený par.|5
+Bouldering|Sporty a outdoor|2|Lezení na nízkých skalách nebo stěnách bez lana, s dopadovými matracemi nebo jištěním dopadu.|5
+Via ferrata|Sporty a outdoor|2|Zajištěná skalní cesta vybavená například ocelovým lanem, stupy a žebříky.|5
+Karabina|Sporty a outdoor|1|Kovový spojovací prvek s otevíracím uzávěrem používaný například při lezení.|5
+Mačky|Sporty a outdoor|2|Kovové nástavce s hroty připevňované na boty pro pohyb na sněhu či ledu.|4
+Longboard|Sporty a outdoor|2|Delší prkno na kolečkách určené například k jízdě a sjíždění zatáček.|5
+Ollie|Sporty a outdoor|3|Skateboardový trik, při němž jezdec vyskočí s prknem bez uchopení rukou.|5
+Kickflip|Sporty a outdoor|3|Skateboardový trik, při němž se prkno během skoku otočí kolem své podélné osy.|5
+BMX|Sporty a outdoor|2|Typ cyklistiky a kola určeného zejména pro závody na krátkých tratích či provádění triků.|5
+Mrtvý tah|Fitness a posilovna|2|Silový cvik, při kterém se zátěž zvedá ze země do vzpřímeného postoje.|5
+Bench press|Fitness a posilovna|2|Silový cvik spočívající v tlaku činky vzhůru z polohy vleže na lavici.|5
+Kettlebell|Fitness a posilovna|2|Závaží ve tvaru koule s madlem určené k posilování.|5
+Kreatin|Fitness a posilovna|2|Látka přirozeně se vyskytující v těle, která se používá také jako sportovní doplněk pro výkon při krátké intenzivní zátěži.|5
+Proteinový shaker|Fitness a posilovna|1|Uzavíratelná nádoba určená k rozmíchání práškových sportovních nápojů.|5
+Pre-workout|Fitness a posilovna|2|Označení doplňku stravy určeného k užití před tréninkem.|5
+Dropset|Fitness a posilovna|3|Tréninková série, v níž se po části opakování sníží zátěž a pokračuje se dalšími opakováními.|5
+Superset|Fitness a posilovna|2|Provedení dvou různých cviků za sebou bez běžné delší pauzy.|5
+Leg day|Fitness a posilovna|1|Tréninkový den věnovaný zejména posilování dolní části těla.|5
+Leg press|Fitness a posilovna|2|Cvik nebo posilovací stroj, při němž se nohama odtlačuje zátěž od těla.|4
+Muscle-up|Fitness a posilovna|3|Cvik na hrazdě či kruzích kombinující přítah a přechod do vzporu nad náčiním.|5
+Kalistenika|Fitness a posilovna|2|Cvičení využívající převážně odpor vlastní tělesné hmotnosti.|5
+Shyb|Fitness a posilovna|1|Cvik, při kterém se člověk přitahuje vzhůru z visu na hrazdě.|5
+Dipy|Fitness a posilovna|2|Silový cvik na bradlech či jiné opoře, při kterém se tělo spouští a vytlačuje pažemi.|5
+Plank|Fitness a posilovna|1|Výdrž ve zpevněné poloze těla s oporou například o předloktí a špičky chodidel.|5
+Bulharský dřep|Fitness a posilovna|2|Jednostranný dřep s jednou nohou opřenou za tělem o vyvýšenou podložku.|5
+Hip thrust|Fitness a posilovna|2|Cvik na zvedání pánve se zády obvykle opřenými o lavici, zaměřený zejména na hýždě.|5
+Bicepsový zdvih|Fitness a posilovna|1|Cvik spočívající v ohýbání paže v lokti proti odporu.|4
+Triceps|Fitness a posilovna|2|Trojhlavý sval pažní, který se podílí hlavně na natahování lokte.|5
+Trapézy|Fitness a posilovna|2|Hovorové označení trapézových svalů v horní části zad a krku.|4
+Trhačky|Fitness a posilovna|2|Popruhy kolem zápěstí a osy činky usnadňující udržení zátěže při některých cvicích.|5
+Posilovací opasek|Fitness a posilovna|1|Pevný pás používaný při některých silových cvicích jako opora pro zpevnění trupu.|4
+Jedno opakování maximum|Fitness a posilovna|3|Nejvyšší zátěž, kterou člověk dokáže zvládnout v jednom opakování určitého cviku.|4
+Hypertrofie|Fitness a posilovna|3|Zvětšování objemu tkáně, v posilování zejména růst svalových vláken.|5
+Deload|Fitness a posilovna|3|Plánované období snížené tréninkové zátěže pro omezení nahromaděné únavy.|4
+Silový trojboj|Fitness a posilovna|2|Soutěžní disciplína kombinující dřep, bench press a mrtvý tah.|5
+Intervalový trénink|Fitness a posilovna|2|Trénink střídající úseky vyššího úsilí s lehčími úseky nebo odpočinkem.|4
+Respawn|Videohry|2|Opětovné objevení postavy či hráče ve videohře, často po vyřazení.|5
+Headshot|Videohry|2|Zásah hlavy postavy ve videohře, často se zvýšeným poškozením.|5
+Rage quit|Videohry|2|Rozčilené a náhlé opuštění hry nebo rozehraného zápasu.|5
+Battle royale|Videohry|2|Herní režim, ve kterém mnoho hráčů soupeří, dokud nezůstane poslední hráč nebo tým.|5
+Battle pass|Videohry|2|Systém herních odměn odemykaných postupným hraním a plněním úkolů.|5
+Loot|Videohry|2|Předměty či odměny získané při hraní, například po otevření truhly nebo porážce nepřítele.|5
+Skin|Videohry|1|Kosmetický vzhled herní postavy, zbraně nebo jiného předmětu, často bez vlivu na výkon.|5
+Noob|Videohry|1|Hovorové označení nezkušeného nebo nešikovného hráče.|5
+NPC|Videohry|2|Postava ve hře, kterou neovládá lidský hráč.|5
+Boss fight|Videohry|2|Souboj se zvlášť významným a obvykle obtížným herním protivníkem.|5
+Hitbox|Videohry|3|Virtuální oblast kolem herního objektu určující, zda je zasažen nebo se s něčím střetne.|5
+Cooldown|Videohry|2|Časový interval, po který herní schopnost po použití nelze znovu aktivovat.|5
+Nerf|Videohry|2|Změna herního prvku, která snižuje jeho účinnost, typicky kvůli vyvážení hry.|5
+Buff|Videohry|2|Posílení vlastnosti, schopnosti nebo herního prvku, dočasné či zavedené aktualizací.|5
+Clutch|Videohry|2|Zvládnutí rozhodující obtížné herní situace, často proti velké převaze soupeřů.|5
+Ranked|Videohry|2|Herní režim, v němž výsledky zápasů ovlivňují hráčovo hodnocení či pořadí.|5
+Matchmaking|Videohry|3|Systém automatického hledání a párování hráčů do online zápasů.|5
+Grind|Videohry|2|Opakované hraní stejných nebo podobných aktivit za účelem získávání odměn či zkušeností.|5
+Pay-to-win|Videohry|2|Herní model, v němž skutečné platby mohou poskytovat významnou soutěžní výhodu.|5
+Campení|Videohry|2|Taktika dlouhodobého vyčkávání na vhodném místě s cílem překvapit soupeře.|5
+Lag|Videohry|1|Zpoždění herní odezvy nebo přenosu dat, které se může projevit trháním či opožděnou akcí.|5
+Ping|Videohry|2|Údaj o době odezvy mezi počítačem a vzdáleným serverem, často zobrazovaný ve hře.|5
+Speedrun|Videohry|2|Pokus dokončit hru nebo její část co nejrychleji podle stanovených pravidel.|5
+Checkpoint|Videohry|1|Místo ve hře, od kterého je možné po neúspěchu pokračovat.|5
+Crafting|Videohry|2|Vyrábění herních předmětů kombinováním získaných surovin či dílů.|5
+Open world|Videohry|2|Herní prostředí umožňující relativně volný pohyb a průzkum rozsáhlého světa.|5
+RPG|Videohry|2|Herní žánr založený na hraní role, rozvoji postavy a často příběhových volbách.|5
+FPS hra|Videohry|2|Herní žánr stříleček zobrazovaných z pohledu vlastní postavy.|5
+Quest|Videohry|1|Úkol nebo mise zadaná hráči ve videohře.|5
+Easter egg|Videohry|2|Skrytý vtip, odkaz nebo překvapení úmyslně vložené do hry či jiného díla.|5
+AFK|Videohry|2|Zkratka pro nepřítomnost hráče u zařízení, přestože je například stále připojen do hry.|5
+Smurf|Videohry|3|Zkušený hráč používající jiný, zpravidla níže hodnocený účet pro hraní proti slabším hráčům.|5
+Co-op|Videohry|2|Herní režim, ve kterém hráči spolupracují na společném cíli.|4
+Achievement|Videohry|2|Digitální odznak či ocenění získané splněním podmínky ve hře.|4
+Sandbox|Videohry|2|Typ hry umožňující hráči volně experimentovat, stavět či tvořit bez pevné posloupnosti úkolů.|4
+Minecraft|Herní kultura a vybavení|1|Videohra s blokovým světem, ve kterém lze těžit suroviny, stavět a přežívat.|5
+Fortnite|Herní kultura a vybavení|1|Online videohra známá zejména režimem battle royale a různými komunitními herními zážitky.|5
+Roblox|Herní kultura a vybavení|1|Online platforma umožňující vytvářet a hrát hry a virtuální zážitky ostatních uživatelů.|5
+Counter-Strike|Herní kultura a vybavení|1|Série týmových taktických stříleček založených na soupeření dvou týmů v jednotlivých kolech.|5
+League of Legends|Herní kultura a vybavení|1|Týmová online hra žánru MOBA, v níž proti sobě bojují týmy šampionů.|5
+GTA|Herní kultura a vybavení|1|Série akčních videoher s otevřeným světem, vozidly a kriminálně laděnými příběhy.|5
+Rocket League|Herní kultura a vybavení|1|Videohra připomínající fotbal, v němž hráči ovládají raketově poháněná auta.|5
+Brawl Stars|Herní kultura a vybavení|1|Mobilní týmová akční hra s různými postavami a krátkými zápasy.|5
+Clash Royale|Herní kultura a vybavení|1|Mobilní strategická hra kombinující karty a souboje s cílem zničit soupeřovy věže.|4
+Valorant|Herní kultura a vybavení|2|Týmová taktická střílečka, v níž mají jednotlivé postavy speciální schopnosti.|4
+PlayStation|Herní kultura a vybavení|1|Značka herních konzolí a služeb společnosti Sony.|5
+Xbox|Herní kultura a vybavení|1|Značka herních konzolí a služeb společnosti Microsoft.|4
+Nintendo Switch|Herní kultura a vybavení|1|Herní konzole známá možností hraní na cestách a u televize u podporovaných modelů.|5
+Herní ovladač|Herní kultura a vybavení|1|Ruční zařízení s tlačítky a často páčkami pro ovládání videohry.|5
+Mechanická klávesnice|Herní kultura a vybavení|2|Klávesnice, jejíž klávesy mají jednotlivé mechanické spínače.|5
+RGB osvětlení|Herní kultura a vybavení|2|Osvětlení využívající kombinaci červeného, zeleného a modrého světla k vytváření barev.|5
+Herní headset|Herní kultura a vybavení|1|Sluchátka s mikrofonem určená například pro komunikaci při hraní.|4
+Joystick|Herní kultura a vybavení|1|Ovladač s pohyblivou pákou používaný například při leteckých simulátorech.|4
+Sim racing|Herní kultura a vybavení|2|Simulované automobilové závodění ve videohrách s důrazem na realistickou jízdu.|5
+VR headset|Herní kultura a vybavení|2|Zařízení nasazené na hlavě umožňující sledování a interakci s virtuálním prostředím.|5
+Grafická karta|Počítače a technika|2|Součást počítače zpracovávající grafiku a další výpočetní úlohy.|5
+Procesor|Počítače a technika|1|Výpočetní jednotka vykonávající instrukce programů v počítači.|4
+RAM|Počítače a technika|2|Operační paměť počítače používaná k dočasnému ukládání právě potřebných dat.|5
+SSD|Počítače a technika|2|Datové úložiště bez pohyblivých mechanických částí, obvykle založené na flash paměti.|5
+Základní deska|Počítače a technika|2|Hlavní deska počítače propojující a umožňující komunikaci jeho jednotlivých součástí.|4
+Vodní chlazení|Počítače a technika|2|Systém odvádějící teplo z počítačových součástí pomocí cirkulující kapaliny.|5
+Overclocking|Počítače a technika|3|Provoz počítačové součásti na frekvenci vyšší, než je její běžné výchozí nastavení.|5
+Ray tracing|Počítače a technika|3|Technika výpočtu obrazu simulující šíření paprsků světla a jejich interakce se scénou.|5
+Obnovovací frekvence|Počítače a technika|2|Počet obnovení obrazu displeje za sekundu, obvykle udávaný v hertzech.|5
+4K rozlišení|Počítače a technika|2|Označení obrazového rozlišení s přibližně čtyřmi tisíci obrazovými body na šířku, u běžných televizí 3840 × 2160.|4
+Ultrawide monitor|Počítače a technika|2|Monitor s poměrem stran výrazně širším než běžných 16:9.|4
+Dead pixel|Počítače a technika|2|Vadný obrazový bod na displeji, který nezobrazuje správný obraz.|5
+Router|Počítače a technika|2|Síťové zařízení směrující data mezi různými počítačovými sítěmi.|5
+Ethernet|Počítače a technika|2|Soubor technologií pro kabelové propojování zařízení v počítačových sítích.|4
+Optický kabel|Počítače a technika|2|Kabel přenášející data pomocí světelných signálů vedených optickými vlákny.|4
+Mesh Wi-Fi|Počítače a technika|3|Bezdrátová síť s několika spolupracujícími zařízeními rozšiřujícími pokrytí prostoru.|4
+NAS|Počítače a technika|3|Datové úložiště připojené k síti, umožňující více zařízením sdílet soubory.|4
+BIOS|Počítače a technika|3|Firmware počítače zajišťující základní inicializaci hardwaru a zahájení spouštění systému.|5
+Linux|Počítače a technika|2|Rodina operačních systémů založených na linuxovém jádře a různých softwarových distribucích.|5
+Virtuální stroj|Počítače a technika|3|Softwarově vytvořené prostředí napodobující samostatný počítač s vlastním systémem.|5
+USB-C|Počítače a technika|1|Typ malého oboustranného konektoru používaného k přenosu dat, napájení a dalším funkcím.|4
+HDMI|Počítače a technika|2|Digitální rozhraní pro přenos obrazu a zvuku mezi zařízeními.|4
+Powerbanka|Počítače a technika|1|Přenosný akumulátor pro dobíjení elektronických zařízení.|5
+3D tiskárna|Počítače a technika|1|Zařízení vytvářející trojrozměrné předměty podle digitálního modelu, obvykle postupným přidáváním materiálu.|5
+Imbus|Nářadí a dílna|1|Klíč se šestihranným průřezem určený pro šrouby s vnitřním šestihranem.|5
+Gola sada|Nářadí a dílna|2|Sada ráčny, nástrčných hlavic a příslušenství pro povolování a utahování spojů.|5
+Ráčna|Nářadí a dílna|2|Nástroj s mechanismem umožňujícím otáčet spojem jedním směrem a vracet rukojeť bez otáčení spoje.|5
+Momentový klíč|Nářadí a dílna|2|Klíč umožňující utáhnout spoj na předepsaný utahovací moment.|5
+Francouzský klíč|Nářadí a dílna|2|Klíč s nastavitelnou roztečí čelistí pro různé velikosti matic či hlav šroubů.|4
+Sikovky|Nářadí a dílna|2|Nastavitelné kleště s ozubenými čelistmi umožňující uchopování trubek a dalších předmětů.|5
+Kombinačky|Nářadí a dílna|1|Univerzální kleště sloužící k uchopení, ohýbání a často také ke stříhání drátu.|5
+Štípací kleště|Nářadí a dílna|1|Kleště se střižnými břity určené k dělení drátu nebo podobného materiálu.|4
+Svěrák|Nářadí a dílna|1|Dílenské zařízení s čelistmi držícími obráběný předmět pevně na místě.|5
+Stahovák|Nářadí a dílna|3|Nástroj určený ke stahování nalisovaných dílů, například ložisek nebo řemenic.|4
+Vodováha|Nářadí a dílna|1|Měřicí pomůcka k určení vodorovnosti nebo svislosti pomocí bubliny či elektronického snímače.|5
+Posuvné měřítko|Nářadí a dílna|2|Měřicí nástroj s posuvnými čelistmi pro přesné měření rozměrů a hloubek.|5
+Hmoždinka|Nářadí a dílna|1|Vložka umisťovaná do vyvrtaného otvoru, která pomáhá upevnit šroub v podkladu.|5
+Závitník|Nářadí a dílna|3|Nástroj pro vytváření nebo obnovu vnitřního závitu v otvoru.|5
+Závitové očko|Nářadí a dílna|3|Nástroj sloužící k vytvoření vnějšího závitu na tyči.|4
+Vrut|Nářadí a dílna|1|Spojovací prvek se závitem určený zejména k zašroubování do dřeva nebo podobného materiálu.|4
+Torx|Nářadí a dílna|2|Profil hlavy spojovacího prvku nebo nástroje ve tvaru šesticípé zaoblené hvězdy.|4
+Příklepová vrtačka|Nářadí a dílna|2|Vrtačka doplňující otáčení vrtáku rychlými údery pro vrtání například do zdiva.|5
+Aku šroubovák|Nářadí a dílna|1|Akumulátorový nástroj určený zejména k utahování a povolování šroubů.|4
+Úhlová bruska|Nářadí a dílna|2|Ruční elektrický nástroj s rotujícím kotoučem pro řezání a broušení materiálu.|5
+Přímočará pila|Nářadí a dílna|2|Elektrická pila s úzkým listem vykonávajícím vratný pohyb, vhodná i pro zakřivené řezy.|4
+Okružní pila|Nářadí a dílna|1|Pila s otáčejícím se ozubeným kotoučem.|5
+Motorová pila|Nářadí a dílna|1|Pila s motorovým pohonem a řezacím řetězem obíhajícím po vodicí liště.|5
+Páječka|Nářadí a dílna|2|Nástroj vytvářející teplo pro spojování materiálů roztavenou pájkou.|5
+Horkovzdušná pistole|Nářadí a dílna|2|Nástroj vytvářející horký proud vzduchu, například pro odstraňování nátěrů.|4
+Nýtovací kleště|Nářadí a dílna|2|Kleště určené k upevňování trhacích nýtů pro spojení dílů.|4
+Vrtací korunka|Nářadí a dílna|2|Nástroj s kruhovou řeznou částí používaný k vytváření větších otvorů.|4
+Aku rázový utahovák|Nářadí a dílna|3|Akumulátorový nástroj využívající rotační rázy k utahování nebo povolování spojů.|4
+Multimetr|Nářadí a dílna|2|Měřicí přístroj pro více elektrických veličin, například napětí, odpor a proud.|4
+Šmirgl|Nářadí a dílna|1|Hovorový název pro brusný papír s povrchem pokrytým brusnými zrny.|5
+Sádrokarton|Stavba a domácí kutilství|1|Stavební deska se sádrovým jádrem a kartonovým povrchem používaná například na příčky.|4
+Perlinka|Stavba a domácí kutilství|3|Výztužná síťovina, často ze skelných vláken, používaná ve stavebních stěrkách a omítkových systémech.|5
+Penetrace|Stavba a domácí kutilství|2|Přípravná stavební vrstva upravující savost podkladu a přilnavost následujících vrstev.|5
+Montážní pěna|Stavba a domácí kutilství|1|Rozpínající se pěnový materiál používaný například k vyplňování spár kolem rámů.|4
+Spárovací hmota|Stavba a domácí kutilství|2|Materiál určený k vyplnění mezer mezi obklady nebo dlaždicemi.|5
+Silikonový tmel|Stavba a domácí kutilství|2|Pružná těsnicí hmota používaná například ve spojích kolem sanitárního vybavení.|4
+Fasáda|Stavba a domácí kutilství|1|Vnější pohledová část budovy.|4
+Husí krk|Stavba a domácí kutilství|2|Ohebná vlnitá ochranná trubka používaná například pro vedení elektrických kabelů.|5
+Jistič|Stavba a domácí kutilství|2|Elektrický ochranný prvek automaticky přerušující obvod při nadměrném proudu.|5
+Proudový chránič|Stavba a domácí kutilství|3|Ochranný prvek, který odpojí elektrický obvod při zjištění určitého rozdílu mezi přitékajícím a odtékajícím proudem.|5
+Sifon|Stavba a domácí kutilství|2|Část odpadního potrubí zadržující vodu, která pomáhá bránit pronikání zápachu z kanalizace.|5
+Hasák|Stavba a domácí kutilství|2|Nastavitelný klíč s ozubenými čelistmi používaný zejména k uchopování trubek.|5
+Tepelné čerpadlo|Stavba a domácí kutilství|2|Zařízení přesouvající teplo z chladnějšího prostředí do teplejšího s využitím dodané energie.|5
+Fotovoltaika|Stavba a domácí kutilství|2|Technologie přeměňující sluneční záření přímo na elektrickou energii.|5
+Hromosvod|Stavba a domácí kutilství|1|Součást ochrany stavby před bleskem, která pomáhá odvést jeho proud do země.|5
+Dilatační spára|Stavba a domácí kutilství|3|Mezera ve stavební konstrukci umožňující omezený pohyb materiálu, například při změnách teploty.|4
+Boilies|Rybaření, cyklistika a koníčky|2|Tvrdší kulatá nástraha používaná při rybaření, zejména při lovu kaprů.|5
+Wobler|Rybaření, cyklistika a koníčky|2|Umělá rybářská nástraha, jejíž tvar a pohyb napodobují malou rybu nebo jinou kořist.|5
+Přívlač|Rybaření, cyklistika a koníčky|2|Způsob rybolovu založený na nahazování a aktivním přitahování nástrahy.|5
+Feeder|Rybaření, cyklistika a koníčky|3|Rybářská technika využívající krmítko a citlivou špičku prutu k signalizaci záběru.|4
+Bivak|Rybaření, cyklistika a koníčky|2|Provizorní přístřešek nebo přenocování venku, například v horách nebo při rybaření.|5
+Echolot|Rybaření, cyklistika a koníčky|3|Zařízení využívající zvukové vlny k odhadu hloubky a zobrazení objektů pod vodou.|5
+Podběrák|Rybaření, cyklistika a koníčky|1|Síť na rukojeti používaná k vytažení ulovené ryby z vody.|5
+Trojháček|Rybaření, cyklistika a koníčky|2|Rybářský háček se třemi hroty vycházejícími z jednoho těla.|4
+Teleskopická sedlovka|Rybaření, cyklistika a koníčky|3|Cyklistická sedlovka s možností měnit výšku sedla, často za jízdy pomocí páčky.|5
+Přehazovačka|Rybaření, cyklistika a koníčky|1|Cyklistická součást přesouvající řetěz mezi zadními pastorky pro změnu převodu.|5
+Přesmykač|Rybaření, cyklistika a koníčky|2|Cyklistická součást přesouvající řetěz mezi předními převodníky.|4
+Tubeless plášť|Rybaření, cyklistika a koníčky|2|Plášť kola fungující v bezdušovém systému s utěsněným ráfkem.|4
+Gravel kolo|Rybaření, cyklistika a koníčky|2|Jízdní kolo kombinující vlastnosti silničního kola s možností jízdy po šotolinových cestách.|5
+Full suspension|Rybaření, cyklistika a koníčky|2|Horské kolo s odpruženou přední i zadní částí.|5
+Hardtail|Rybaření, cyklistika a koníčky|2|Horské kolo s pevným zadním rámem, zpravidla s odpruženou přední vidlicí.|4
+Cvakací pedály|Rybaření, cyklistika a koníčky|2|Cyklistické pedály, k nimž se obuv připojuje speciálními zámky.|5
+Dron|Rybaření, cyklistika a koníčky|1|Bezpilotní letadlo ovládané na dálku nebo létající částečně autonomně.|5
+RC model|Rybaření, cyklistika a koníčky|2|Model vozidla, lodi nebo letadla ovládaný prostřednictvím rádiového vysílače.|4
+Fade|Pánský styl a další záliby|2|Střih vlasů s postupným přechodem od velmi krátké délky k delším vlasům.|5
+Buzz cut|Pánský styl a další záliby|2|Velmi krátký střih vlasů vytvořený převážně strojkem.|5
+Pomáda na vlasy|Pánský styl a další záliby|2|Stylingový přípravek pomáhající tvarovat účes, často s hladkým vzhledem.|4
+Břitva|Pánský styl a další záliby|1|Nástroj s dlouhou ostrou čepelí používaný k holení.|5
+Safety razor|Pánský styl a další záliby|2|Holicí strojek s ochrannou konstrukcí kolem vyměnitelné žiletky.|5
+Štětka na holení|Pánský styl a další záliby|1|Kartáček používaný k vytvoření a nanášení pěny na holení.|4
+Olej na vousy|Pánský styl a další záliby|2|Olejový přípravek pro péči o vousy a pokožku pod nimi.|4
+Manžetové knoflíčky|Pánský styl a další záliby|2|Ozdobné spojovací prvky pro zapnutí speciálních košilových manžet.|5
+Uzel Windsor|Pánský styl a další záliby|3|Široký symetrický uzel používaný při vázání kravaty.|5
+Motýlek|Pánský styl a další záliby|1|Společenská ozdoba kolem krku ve tvaru mašle, nošená například s košilí.|5
+Smoking|Pánský styl a další záliby|2|Večerní společenský oblek, typicky se saténovými klopami a motýlkem.|5
+Kapesníček do saka|Pánský styl a další záliby|2|Ozdobný látkový čtverec vložený do náprsní kapsy saka.|4
+Oxfordky|Pánský styl a další záliby|2|Společenské boty charakteristické uzavřeným systémem šněrování.|4
+Automatické hodinky|Pánský styl a další záliby|2|Mechanické hodinky natahované pohybem zápěstí prostřednictvím rotoru.|5
+Chronograf|Pánský styl a další záliby|3|Hodinky s funkcí měření vymezeného časového úseku podobně jako stopky.|4
+Luneta|Pánský styl a další záliby|3|Obroučka kolem ciferníku hodinek, která může být pevná nebo otočná.|5
+Kamado gril|Pánský styl a další záliby|2|Gril vejčitého tvaru, často s keramickým tělem zadržujícím teplo.|5
+Sous-vide|Pánský styl a další záliby|3|Vaření potravin v uzavřeném obalu při přesně kontrolované teplotě vodní lázně.|5
+Udírna|Pánský styl a další záliby|1|Zařízení využívající kouř k dodání chuti a případně úpravě potravin.|5
+Steak medium rare|Pánský styl a další záliby|2|Stupeň propečení steaku s teplým výrazně růžovým až červeným středem.|5
+Litinová pánev|Pánský styl a další záliby|1|Pánev z litiny, která dobře akumuluje teplo a hodí se například k prudkému opékání.|4
+Burger press|Pánský styl a další záliby|2|Forma či lis vytvářející pravidelně tvarované burgerové placky.|4`;
+const mParse=(raw,side)=>raw.trim().split('\n').map(l=>{const [w,cat,d,def,gp]=l.split('|');return {w,cat,d:+d,def:def||'',gp:+gp||5,side}});
 const MVZ_DB={f:mParse(MVZ_F_RAW,'f'),m:mParse(MVZ_M_RAW,'m')};
 const MT=[{n:'Muži',c:'#7ea6ff',side:'f',what:'ženské pojmy'},{n:'Ženy',c:'#ff8a6b',side:'m',what:'mužské pojmy'}];
 const MDEF={men:[],women:[],tStd:60,tBon:30,bonusGuesses:1,ptOk:1,ptSkip:-1,ptBonus:1,diff:'mix',endBy:'rounds',rounds:10,target:20,start:'random',bonus:true,sound:true,vibrate:true,custom:{f:'',m:''}};
@@ -904,7 +1289,8 @@ const mStem=w=>mnorm(w).slice(0,Math.max(4,mnorm(w).length-2));
 function mPool(side,st){
  const base=MVZ_DB[side].filter(e=>st.diff==='mix'||e.d===+st.diff);
  const cust=(st.custom[side]||'').split('\n').map(x=>x.trim()).filter(Boolean).map(w=>({w,cat:'Vlastní',d:2,side,custom:1}));
- const seen=new Set(),out=[];[...base,...cust].forEach(e=>{const k=mStem(e.w);if(!seen.has(k)){seen.add(k);out.push(e)}});return out}
+ const seen=new Set(),out=[];[...base,...cust].forEach(e=>{const k=e.custom?mStem(e.w):mnorm(e.w);if(!seen.has(k)){seen.add(k);out.push(e)}});return out}
+const mDeck=p=>p.map(e=>[Math.random()+(e.gp===4?.35:0),e]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 function mDraw(side){const hk='ukaz_mvz_hist_'+side,h=new Set(LS.get(hk,[]));
  const left=M.decks[side].filter(e=>!M.used.includes(e.w));if(!left.length)return null;
  const fresh=left.filter(e=>!h.has(e.w)),e=(fresh.length?fresh:left)[0];
@@ -922,7 +1308,7 @@ function mvzNew(rematch){
  const st=JSON.parse(JSON.stringify(rematch&&M?M.st:MS));
  const order=rematch&&M?[shuffle(M.order[0]),shuffle(M.order[1])]:[shuffle(st.men),shuffle(st.women)];
  const ft=st.start==='random'?(Math.random()<.5?0:1):+st.start;
- M={st,order,ft,ex:[0,0],bx:[order[0].length>1?1:0,order[1].length>1?1:0],turns:[],used:[],decks:{f:shuffle(mPool('f',st)),m:shuffle(mPool('m',st))},phase:'handoff',cur:null,started:Date.now()};
+ M={st,order,ft,ex:[0,0],bx:[order[0].length>1?1:0,order[1].length>1?1:0],turns:[],used:[],decks:{f:mDeck(mPool('f',st)),m:mDeck(mPool('m',st))},phase:'handoff',cur:null,started:Date.now()};
  LS.set('ukaz_last','mvz');msave();view='mvz';render()}
 const mTeamNow=()=>(M.ft+M.turns.length)%2;
 const mRound=()=>Math.floor(M.turns.length/2)+1;
@@ -935,10 +1321,10 @@ function mStart(){const t=mTeamNow();M.cur={team:t,player:M.order[t][M.ex[t]],wo
 function mNextWord(){const c=M.cur,e=mDraw(MT[c.team].side);if(!e){c.word=null;c.exhausted=true;return false}c.word=Object.assign({},e,{shown:Date.now()-(c.paused!=null?0:0)});return true}
 function mLeft(){const c=M.cur;return c.paused!=null?c.paused:Math.max(0,(c.endAt-Date.now())/1000)}
 function mAnswer(res){if(M.phase!=='play')return;const c=M.cur;if(!c.word||c.paused!=null)return;if(mLeft()<=0){mTimeUp();return}
- c.words.push({w:c.word.w,cat:c.word.cat,d:c.word.d,res,ms:Date.now()-c.word.shown});mvib(res==='ok'?30:[20,40,20]);
+ c.words.push({w:c.word.w,cat:c.word.cat,d:c.word.d,def:c.word.def||'',res,ms:Date.now()-c.word.shown});mvib(res==='ok'?30:[20,40,20]);
  if(!mNextWord()){mTimeUp(true);return}msave();mRenderPlay()}
 function mTimeUp(exhausted){clearInterval(mtick);const c=M.cur;mbeep('end');mvib([200,100,200]);
- const open=!exhausted&&c.word?{w:c.word.w,cat:c.word.cat,d:c.word.d}:null;c.word=null;
+ const open=!exhausted&&c.word?{w:c.word.w,cat:c.word.cat,d:c.word.d,def:c.word.def||''}:null;c.word=null;
  const r={team:c.team,player:c.player,round:c.round,words:c.words,open,bonus:null,exhausted:!!exhausted||!!c.exhausted};M.pending=r;
  if(open&&M.st.bonus){const o=1-c.team,n=M.order[o].length;let bi=M.bx[o]%n;if(n>1&&bi===M.ex[o])bi=(bi+1)%n;r.bonus={team:o,player:M.order[o][bi],bi,w:open.w,cat:open.cat,res:null};M.phase='bonushand'}else M.phase='review';
  mWake(false);msave();render()}
@@ -1055,7 +1441,7 @@ function mvzHTML(){
   const lbl={ok:'✓',skip:'↷',foul:'⚠'};
   return `<div class="full" style="background:var(--bg)"><div class="in">${hdr}
   <div style="text-align:center;margin:4px 0 12px"><div style="font-size:15px;font-weight:800;opacity:.6">${T.n} · ${esc(r.player)}</div><div style="font-size:60px;font-weight:900;line-height:1">${sum>0?'+':''}${sum}</div>${r.exhausted?'<div class="note" style="margin-top:8px">Došla slova – tah skončil bez penalizace.</div>':''}</div>
-  <div class="card list">${r.words.map((w,i)=>`<div class="it"><div class="grow"><b>${esc(w.w)}</b><div class="small mut">${esc(w.cat)} · ${'●'.repeat(w.d)}${rep.includes(w.w)?' · nahlášeno':''}</div></div><button class="btn ghost" style="min-height:36px;padding:0 8px;font-size:13px" onclick="mReport('${esc(w.w).replace(/'/g,'')}')" title="Nahlásit slovo">⚑</button><button class="iconbtn res-${w.res}" onclick="mCycle(${i})">${lbl[w.res]}</button></div>`).join('')||'<p class="mut">Žádné slovo.</p>'}
+  <div class="card list">${r.words.map((w,i)=>`<div class="it"><div class="grow"><b>${esc(w.w)}</b><div class="small mut">${esc(w.cat)} · ${'●'.repeat(w.d)}${rep.includes(w.w)?' · nahlášeno':''}</div>${w.def?`<div class="small mut" style="margin-top:2px">${esc(w.def)}</div>`:''}</div><button class="btn ghost" style="min-height:36px;padding:0 8px;font-size:13px" onclick="mReport('${esc(w.w).replace(/'/g,'')}')" title="Nahlásit slovo">⚑</button><button class="iconbtn res-${w.res}" onclick="mCycle(${i})">${lbl[w.res]}</button></div>`).join('')||'<p class="mut">Žádné slovo.</p>'}
   ${r.open?`<div class="it"><div class="grow"><b>${esc(r.open.w)}</b><div class="small mut">nedokončeno · 0 b.</div></div></div>`:''}
   ${r.bonus&&r.bonus.res?`<div class="it"><div class="grow"><b>Bonus ${MT[r.bonus.team].n} (${esc(r.bonus.player)})</b><div class="small mut">${r.bonus.res==='ok'?'uhodnuto +'+M.st.ptBonus:r.bonus.why}</div></div><button class="iconbtn res-${r.bonus.res==='ok'?'ok':'skip'}" onclick="mBonusToggle()">${r.bonus.res==='ok'?'✓':'✗'}</button></div>`:''}</div>
   <p class="mut small" style="text-align:center;margin-top:8px">Klepnutím přepneš ✓ uhodnuto / ↷ přeskočeno. ⚑ nahlásí špatné slovo.</p>
