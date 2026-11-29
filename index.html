@@ -258,6 +258,17 @@ img,svg,canvas{max-width:100%}
 .dlg.out{animation:dlgfade .18s ease-in reverse forwards}.dlg.out .dlgbox{animation:dlgup .18s ease-in reverse forwards}
 @keyframes dlgfade{from{opacity:0}to{opacity:1}}@keyframes dlgup{from{transform:translateY(40px) scale(.96);opacity:0}to{transform:none;opacity:1}}
 @media (min-width:600px){.dlg{align-items:center}}
+.msheet{background:rgba(29,35,64,.35);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.msheet>div{background:#b3e9f8;border-radius:32px 32px 0 0;padding:12px 18px calc(env(safe-area-inset-bottom) + 14px)}
+.mhandle{width:56px;height:6px;border-radius:3px;background:rgba(29,35,64,.35);margin:2px auto 16px}
+.mstack{display:flex;flex-direction:column;gap:12px}
+.mrow{display:flex;align-items:center;gap:16px;width:100%;min-height:72px;padding:14px 20px;border-radius:24px;background:rgba(255,255,255,.88);box-shadow:0 4px 0 rgba(29,35,64,.06);text-align:left;color:#1d2340;transition:transform .08s}
+.mrow:active{transform:scale(.98)}.mrow>svg:first-child{flex:none}
+.mtx{flex:1;display:flex;flex-direction:column;gap:2px}.mtx b{font-size:20px;font-weight:900}.mtx small{font-size:14px;font-weight:700;color:#6d7088}
+.mchev{flex:none}
+.tgl{flex:none;width:58px;height:34px;border-radius:17px;background:#cfd3db;position:relative;transition:background .2s}.tgl i{position:absolute;top:3px;left:3px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.2);transition:left .2s}
+.tgl.on{background:#3ccf8e}.tgl.on i{left:27px}
+.mclose{background:none;font-weight:800;font-size:19px;color:#2d6aa0;padding:16px 0 6px}
 </style>
 </head>
 <body>
@@ -2396,8 +2407,13 @@ function dsvg(d,sz){const a=`width="${sz}" height="${sz}" viewBox="0 0 100 100" 
 function peek(on){const el=document.getElementById('peek');if(el)el.style.display=on?'flex':'none'}
 function sheetHTML(){let c='';
  if(sheet==='board')c=`<div class="board">${boardSVG()}</div>${pills()}`;
- if(sheet==='menu')c=`<div class="stack"><button class="btn" onclick="sheet=null;view='history';render()">📜 Historie a opravy</button><button class="btn" onclick="G.st.sound=!G.st.sound;save();render()">${G.st.sound?'🔊 Zvuk zapnutý':'🔇 Zvuk vypnutý'}</button><button class="btn" onclick="sheet=null;view='home';render()">🏠 Menu (hra se uloží)</button></div>`;
- return `<div class="sheet" onclick="if(event.target===this){sheet=null;render()}"><div>${c}<button class="btn ghost" style="width:100%;margin-top:8px" onclick="sheet=null;render()">Zavřít</button></div></div>`}
+ if(sheet==='menu'){const ic=d=>`<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d2340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const chev='<svg class="mchev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6d7088" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+  c=`<div class="mstack">
+  <button class="mrow" onclick="sheet=null;view='history';render()">${ic('<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/>')}<span class="mtx"><b>Historie a opravy</b></span>${chev}</button>
+  <button class="mrow" role="switch" aria-checked="${G.st.sound}" onclick="G.st.sound=!G.st.sound;save();render()">${ic(G.st.sound?'<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>':'<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/>')}<span class="mtx"><b>Zvuk</b></span><span class="tgl ${G.st.sound?'on':''}"><i></i></span></button>
+  <button class="mrow" onclick="sheet=null;view='home';render()">${ic('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>')}<span class="mtx"><b>Hlavní menu</b><small>Hra se automaticky uloží</small></span>${chev}</button></div>`}
+ return `<div class="sheet ${sheet==='menu'?'msheet':''}" onclick="if(event.target===this){sheet=null;render()}"><div>${sheet==='menu'?'<div class="mhandle"></div>':''}${c}<button class="${sheet==='menu'?'mclose':'btn ghost'}" style="width:100%;margin-top:8px" onclick="sheet=null;render()">Zavřít</button></div></div>`}
 function historyHTML(){
  return `<div class="top"><button class="iconbtn" onclick="view='game';render()">‹</button><h1 class="grow">Historie</h1></div>
  <div class="card list">${G.turns.map((x,i)=>{const t=G.teams[x.team];return `<div class="it"><span class="emo" style="background:${t.color};width:36px;height:36px;font-size:18px">${t.emoji}</span><div class="grow"><b>${esc(byId(x.id).term)}</b><div class="mut small">${ICON[x.disc]} ${esc(t.players[x.player].name)} · +${x.diff}${x.corrected?' · opraveno':''}</div></div><button class="iconbtn" style="background:${x.ok?'var(--ok)':'var(--no)'};border:0;color:#1b1535" onclick="correct(${i})">${x.ok?'✓':'✗'}</button></div>`}).reverse().join('')||'<p class="mut">Zatím nic.</p>'}</div>
@@ -3606,7 +3622,7 @@ const askClear=what=>({icon:'🧹',tint:'#ffd3c6',title:'Vymazat historii '+what
 
 
 // ======================= Automatická aktualizace =======================
-const APP_BUILD='b12';
+const APP_BUILD='b13';
 let updAsked=false;
 async function checkUpdate(){try{if(typeof location==='undefined'||location.protocol==='file:'||updAsked||navigator.onLine===false)return;
  const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/APP_BUILD='([^']+)'/);if(!m||m[1]===APP_BUILD)return;
