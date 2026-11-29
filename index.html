@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <title>Krupuk</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#16122b;--bg2:#221c40;--surf:#2c2552;--surf2:#3a3169;--line:rgba(255,255,255,.09);--tx:#f6f3ff;--mut:#a59fc4;--acc:#ff8a5c;--ok:#3ddc97;--no:#ff5c7a;--draw:#ffc94d;--mime:#ff6fb5;--expl:#4fd8d0}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
@@ -230,11 +230,11 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .blob{position:absolute}.blob.b1{top:max(6px,env(safe-area-inset-top));left:0;width:min(52vw,300px)}.blob.b2{top:15%;right:0;width:min(28vw,170px)}.blob.b3{bottom:0;right:0;width:min(60vw,340px)}
 .home .homelogo{width:min(76vw,330px);height:auto;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 78%,transparent 100%)}
 .wordmark{margin:6px 0 0;line-height:0}.wordmark img{width:min(72vw,320px);height:auto}
-.hometag{font-family:Fredoka,Nunito,ui-rounded,sans-serif;font-weight:600;font-size:20px;line-height:1.35;color:#1d2340;margin-top:14px;max-width:340px}
+.hometag{font-family:Nunito,ui-rounded,sans-serif;font-weight:800;font-size:20px;line-height:1.35;color:#1d2340;margin-top:14px;max-width:340px}
 .squiggle{margin-top:14px}
 .bar.home .btn.p{background:#01543f;color:#fff;box-shadow:0 6px 0 rgba(1,84,63,.22)}
 .bar.home .btn.out{border-color:#01543f;color:#01543f;background:rgba(255,255,255,.55)}
-.bar.home .btn{font-family:Fredoka,Nunito,sans-serif;font-weight:600}
+.bar.home .btn{font-weight:900}
 /* proti posouvání do strany na mobilu */
 html,body{max-width:100%;overflow-x:hidden}
 @supports (overflow:clip){html,body{overflow-x:clip}}
@@ -2275,7 +2275,7 @@ function render(){stopTick();if(view==='game'&&!G)view='home';
  if((view==='mvz'||view==='mvzstats')&&!M)view='home';if(view==='vlna'&&!V)view='home';stopV();if(view==='znas'&&!Z)view='home';stopZ();clearInterval(mtick);let h=view==='home'?homeHTML():view==='mode'?modeHTML():view==='mvzsetup'?mvzSetupHTML():view==='mvz'||view==='mvzstats'?mvzHTML():view==='znassetup'?znasSetupHTML():view==='znas'?znasHTML():view==='vlnasetup'?vlnaSetupHTML():view==='vlna'?vlnaHTML():view==='setup'?setupHTML():view==='history'?historyHTML():gameHTML();
  if(sheet)h+=sheetHTML();$('#app').innerHTML=h;
  if(view==='mvz'&&(M.phase==='play'||M.phase==='bonusplay'))mTickStart();if(view==='vlna'&&(V.phase==='secret'||V.phase==='guess'))vTickStart();if(view==='znas'&&(Z.phase==='answerA'||Z.phase==='guessB'))zTickStart();if(view==='game'){if(G.phase==='play'){startTick();if(G.cur.disc==='draw')setupCanvas()}if(G.phase==='move')animateMove()}
- const inp=document.getElementById('nm');if(inp&&step===0)inp.focus({preventScroll:true});if(step===0&&(view==='vlnasetup'||view==='znassetup')){const f=document.getElementById(view==='vlnasetup'?'vnm':'znm');if(f)f.focus({preventScroll:true})}
+ const inp=document.getElementById('nm');if(inp&&step===0)inp.focus({preventScroll:true});if(typeof syncThemeColor==='function')syncThemeColor();if(step===0&&(view==='vlnasetup'||view==='znassetup')){const f=document.getElementById(view==='vlnasetup'?'vnm':'znm');if(f)f.focus({preventScroll:true})}
 }
 function homeHTML(){const can=(G&&G.phase!=='over')||(M&&M.phase!=='over')||(V&&V.phase!=='over')||(Z&&Z.phase!=='over');
  return `<div class="homebg" aria-hidden="true"><svg class="blob b1" viewBox="0 0 200 200"><path d="M0 34C22 14 70 6 118 12c46 6 76 30 72 62-4 30-34 42-60 50-30 9-44 32-64 56-18 22-42 30-66 26z" fill="#acecdf"/></svg><svg class="blob b2" viewBox="0 0 200 200"><path d="M200 20c-40 0-70 20-74 56-4 34 26 52 30 84 3 24 22 40 44 40z" fill="#e9cdfd"/></svg><svg class="blob b3" viewBox="0 0 200 200"><path d="M200 60c-40-8-80 6-100 40-16 28-60 40-100 100h200z" fill="#fde395"/></svg></div>
@@ -3606,7 +3606,7 @@ const askClear=what=>({icon:'🧹',tint:'#ffd3c6',title:'Vymazat historii '+what
 
 
 // ======================= Automatická aktualizace =======================
-const APP_BUILD='b11';
+const APP_BUILD='b12';
 let updAsked=false;
 async function checkUpdate(){try{if(typeof location==='undefined'||location.protocol==='file:'||updAsked||navigator.onLine===false)return;
  const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/APP_BUILD='([^']+)'/);if(!m||m[1]===APP_BUILD)return;
@@ -3617,6 +3617,12 @@ async function checkUpdate(){try{if(typeof location==='undefined'||location.prot
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
 addEventListener('online',checkUpdate);
 setTimeout(checkUpdate,4000);setInterval(checkUpdate,5*60*1000);
+
+// ======================= Barva horní lišty podle obrazovky =======================
+function syncThemeColor(){try{const m=document.querySelector('meta[name="theme-color"]');if(!m)return;
+ let col='#f6efe4';const f=document.querySelector('#app .full');
+ if(view==='home')col='#fdf6ed';else if(f){const c=getComputedStyle(f).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')col=c}
+ if(m.content!==col)m.content=col;document.documentElement.style.backgroundColor=col}catch(e){}}
 // ======================= Aplikace na ploše (PWA) =======================
 const isStandalone=()=>(typeof matchMedia==='function'&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
