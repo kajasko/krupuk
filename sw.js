@@ -1,5 +1,5 @@
 // Offline režim: aplikace se načte i bez internetu.
-const VER='krupuk-v8';
+const VER='krupuk-v10';
 const CORE=['./','index.html','manifest.webmanifest','na-stejne-vlne.json','jak-dobre-me-znas.json','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/icon-maskable-512.png','icons/home-art.jpg','icons/wordmark.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VER).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VER).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

@@ -3604,6 +3604,19 @@ const uiAlert=(o,cb)=>uiDialog(Object.assign({alert:true,yes:'Rozumím'},o),cb);
 const ASK_EXIT={icon:'🚪',tint:'#63dcd2',title:'Odejít do menu?',text:'Hra se uloží a můžeš v ní kdykoliv pokračovat.',yes:'Odejít',no:'Zůstat'};
 const askClear=what=>({icon:'🧹',tint:'#ffd3c6',title:'Vymazat historii '+what+'?',text:'Hra pak může znovu nabízet i to, co už jste hráli.',yes:'Vymazat',no:'Nechat',danger:true});
 
+
+// ======================= Automatická aktualizace =======================
+const APP_BUILD='b10';
+let updAsked=false;
+async function checkUpdate(){if(location.protocol==='file:'||updAsked||!navigator.onLine)return;
+ try{const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/APP_BUILD='([^']+)'/);if(!m||m[1]===APP_BUILD)return;
+  const reg=navigator.serviceWorker&&await navigator.serviceWorker.getRegistration();if(reg)reg.update().catch(()=>{});
+  const calm=['home','mode','setup','mvzsetup','vlnasetup','znassetup','history'].includes(view)&&!document.getElementById('uidlg');
+  if(calm){location.reload();return}
+  updAsked=true;uiConfirm({icon:'✨',tint:'#acecdf',title:'Je tu nová verze',text:'Rozehraná hra zůstane uložená, po aktualizaci v ní můžete pokračovat.',yes:'Aktualizovat',no:'Později'},()=>location.reload())}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpdate()});
+addEventListener('online',checkUpdate);
+setTimeout(checkUpdate,4000);setInterval(checkUpdate,5*60*1000);
 // ======================= Aplikace na ploše (PWA) =======================
 const isStandalone=()=>(typeof matchMedia==='function'&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
 const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
