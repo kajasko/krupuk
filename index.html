@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <title>Krupuk</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#16122b;--bg2:#221c40;--surf:#2c2552;--surf2:#3a3169;--line:rgba(255,255,255,.09);--tx:#f6f3ff;--mut:#a59fc4;--acc:#ff8a5c;--ok:#3ddc97;--no:#ff5c7a;--draw:#ffc94d;--mime:#ff6fb5;--expl:#4fd8d0}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0}
@@ -225,8 +225,16 @@ input,textarea{-webkit-user-select:text;user-select:text}
 @media (display-mode: standalone){body{overscroll-behavior-y:none}}
 .installhint{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;padding:12px 14px;border-radius:18px;background:#fffaf2;font-weight:800;font-size:15px;color:#1d2340;box-shadow:0 0 0 2px rgba(29,35,64,.08)}
 .installhint b{font-size:22px}
-.homelogo{width:min(78vw,330px);height:auto;mix-blend-mode:multiply;margin-bottom:-6px;filter:contrast(1.08) brightness(1.03);-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
-.wordmark{font-family:Nunito,ui-rounded,system-ui,sans-serif;font-weight:900;font-size:clamp(64px,19vw,92px);line-height:1;letter-spacing:-2px;color:#0a4f80;text-shadow:0 5px 0 rgba(10,79,128,.15)}
+.hero.home,.bar.home{position:relative;z-index:1}
+.homebg{position:fixed;inset:0;z-index:0;background:#fdf6ed;pointer-events:none;overflow:hidden}
+.blob{position:absolute}.blob.b1{top:0;left:0;width:min(52vw,300px)}.blob.b2{top:15%;right:0;width:min(28vw,170px)}.blob.b3{bottom:0;right:0;width:min(60vw,340px)}
+.home .homelogo{width:min(76vw,330px);height:auto;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 78%,transparent 100%)}
+.wordmark{font-family:Fredoka,Nunito,ui-rounded,system-ui,sans-serif;font-weight:700;font-size:clamp(72px,21vw,104px);line-height:1;letter-spacing:-1px;color:#01543f;margin-top:4px}
+.hometag{font-family:Fredoka,Nunito,ui-rounded,sans-serif;font-weight:600;font-size:20px;line-height:1.35;color:#1d2340;margin-top:14px;max-width:340px}
+.squiggle{margin-top:14px}
+.bar.home .btn.p{background:#01543f;color:#fff;box-shadow:0 6px 0 rgba(1,84,63,.22)}
+.bar.home .btn.out{border-color:#01543f;color:#01543f;background:rgba(255,255,255,.55)}
+.bar.home .btn{font-family:Fredoka,Nunito,sans-serif;font-weight:600}
 </style>
 </head>
 <body>
@@ -2247,10 +2255,12 @@ function render(){stopTick();if(view==='game'&&!G)view='home';
  const inp=document.getElementById('nm');if(inp&&step===0)inp.focus({preventScroll:true});if(step===0&&(view==='vlnasetup'||view==='znassetup')){const f=document.getElementById(view==='vlnasetup'?'vnm':'znm');if(f)f.focus({preventScroll:true})}
 }
 function homeHTML(){const can=(G&&G.phase!=='over')||(M&&M.phase!=='over')||(V&&V.phase!=='over')||(Z&&Z.phase!=='over');
- return `<div class="hero" style="gap:4px"><img class="homelogo pop" src="icons/logo-art.jpg" alt="" width="600" height="545">
+ return `<div class="homebg" aria-hidden="true"><svg class="blob b1" viewBox="0 0 200 200"><path d="M0 0h190c6 40-20 62-52 70-30 8-40 34-58 60-20 28-52 40-80 30z" fill="#acecdf"/></svg><svg class="blob b2" viewBox="0 0 200 200"><path d="M200 20c-40 0-70 20-74 56-4 34 26 52 30 84 3 24 22 40 44 40z" fill="#e9cdfd"/></svg><svg class="blob b3" viewBox="0 0 200 200"><path d="M200 60c-40-8-80 6-100 40-16 28-60 40-100 100h200z" fill="#fde395"/></svg></div>
+ <div class="hero home" style="gap:2px"><img class="homelogo pop" src="icons/home-art.jpg" alt="" width="572" height="515">
  <div class="wordmark">krupuk</div>
- <p style="font-size:19px;font-weight:700;max-width:330px;margin-top:6px;color:#3a3f5c">Párty hry na jeden telefon.<br>Kreslete, hádejte, poznávejte se.</p></div>
- <div class="bar">${can?`<div class="row"><button class="btn p" onclick="contGame()">Pokračovat →</button><button class="btn out" onclick="view='mode';render()">Nová hra</button></div>`:`<button class="btn p" style="width:100%" onclick="view='mode';render()">▶ Hrát</button>`}${installHintHTML()}</div>${installSheet?installSheetHTML():''}`}
+ <p class="hometag">Párty hry na jeden telefon.<br>Kreslete, hádejte, poznávejte se.</p>
+ <svg class="squiggle" width="140" height="20" viewBox="0 0 140 20"><path d="M4 12q16-12 32 0t32 0 32 0 32 0" stroke="#fcc204" stroke-width="6" fill="none" stroke-linecap="round"/></svg></div>
+ <div class="bar home">${can?`<div class="row"><button class="btn p" onclick="contGame()">Pokračovat →</button><button class="btn out" onclick="view='mode';render()">Nová hra</button></div>`:`<button class="btn p" style="width:100%" onclick="view='mode';render()">▶ Hrát</button>`}${installHintHTML()}</div>${installSheet?installSheetHTML():''}`}
 function contGame(){if(LS.get('ukaz_last')==='znas'&&Z&&Z.phase!=='over'){view='znas';render();return}if(!(G&&G.phase!=='over')&&!(M&&M.phase!=='over')&&!(V&&V.phase!=='over')&&Z&&Z.phase!=='over'){view='znas';render();return}if(LS.get('ukaz_last')==='vlna'&&V&&V.phase!=='over'){view='vlna';render();return}if(!(G&&G.phase!=='over')&&!(M&&M.phase!=='over')&&V&&V.phase!=='over'){view='vlna';render();return}view=(LS.get('ukaz_last')==='mvz'&&M&&M.phase!=='over')||!(G&&G.phase!=='over')?'mvz':'game';render()}
 function newSetup(){step=0;sel=null;view='setup';render()}
 
