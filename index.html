@@ -2206,7 +2206,7 @@ function correct(i){const t=G.turns[i];uiConfirm({icon:'✏️',tint:'#ffd04d',t
 let tick=null,actx=null;const R=88,CIRC=2*Math.PI*R;
 // ---------- zvukové efekty ----------
 let AX=null,AXo=null;
-function sndOn(){try{return /^mvz/.test(view)?(M?M.st.sound:MS.sound):(G?G.st.sound:S.sound)}catch(e){return true}}
+function sndOn(){try{if(/^vlna/.test(view))return !V||V.st.sound!==false;if(/^znas/.test(view))return !Z||Z.st.sound!==false;return /^mvz/.test(view)?(M?M.st.sound:MS.sound):(G?G.st.sound:S.sound)}catch(e){return true}}
 function ax(){if(!AX){AX=new(window.AudioContext||window.webkitAudioContext)();const comp=AX.createDynamicsCompressor();comp.connect(AX.destination);AXo=AX.createGain();AXo.gain.value=.55;AXo.connect(comp);
  const d=AX.createDelay();d.delayTime.value=.13;const fb=AX.createGain();fb.gain.value=.22;const lp=AX.createBiquadFilter();lp.frequency.value=2600;AXo.connect(d);d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(comp)}
  if(AX.state==='suspended')AX.resume();return AX}
@@ -2405,15 +2405,21 @@ function dsvg(d,sz){const a=`width="${sz}" height="${sz}" viewBox="0 0 100 100" 
  if(d==='mime')return `<svg ${a}><path d="M18 22q32-12 64 0l-4 38q-6 32-28 32t-28-32z" fill="#3f5fd8" stroke="none"/><path d="M33 46q6-7 12 0M55 46q6-7 12 0M38 66q12 14 24 0" stroke="#1d2340" stroke-width="5.5"/></svg>`;
  return `<svg ${a}><path d="M14 22q0-8 8-8h56q8 0 8 8v38q0 8-8 8H44l-18 16 3-16h-7q-8 0-8-8z" fill="#ff6b57" stroke="none"/><circle cx="34" cy="41" r="5" fill="#1d2340" stroke="none"/><circle cx="50" cy="41" r="5" fill="#1d2340" stroke="none"/><circle cx="66" cy="41" r="5" fill="#1d2340" stroke="none"/></svg>`}
 function peek(on){const el=document.getElementById('peek');if(el)el.style.display=on?'flex':'none'}
+const MI={hist:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/>',home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>',stats:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',flag:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',vib:'<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M4 8v8M20 8v8"/>',snd:'<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>',mute:'<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/>'};
+const mIc=d=>`<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d2340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const mChev='<svg class="mchev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6d7088" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+const menuRows=rows=>`<div class="mstack">${rows.join('')}</div>`;
+const mRowNav=(icon,title,sub,act)=>`<button class="mrow" onclick="${act}">${mIc(icon)}<span class="mtx"><b>${title}</b>${sub?`<small>${sub}</small>`:''}</span>${mChev}</button>`;
+const mRowSound=(on,act,icon,title)=>`<button class="mrow" role="switch" aria-checked="${!!on}" onclick="${act}">${mIc(icon||(on?MI.snd:MI.mute))}<span class="mtx"><b>${title||'Zvuk'}</b></span><span class="tgl ${on?'on':''}"><i></i></span></button>`;
+const menuBtn=s=>`<button class="iconbtn lt" aria-label="Menu" onclick="sheet='${s}';render()">☰</button>`;
 function sheetHTML(){let c='';
  if(sheet==='board')c=`<div class="board">${boardSVG()}</div>${pills()}`;
- if(sheet==='menu'){const ic=d=>`<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1d2340" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
-  const chev='<svg class="mchev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6d7088" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
-  c=`<div class="mstack">
-  <button class="mrow" onclick="sheet=null;view='history';render()">${ic('<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v4h4"/><path d="M12 7v5l3 2"/>')}<span class="mtx"><b>Historie a opravy</b></span>${chev}</button>
-  <button class="mrow" role="switch" aria-checked="${G.st.sound}" onclick="G.st.sound=!G.st.sound;save();render()">${ic(G.st.sound?'<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>':'<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M16 9l5 6M21 9l-5 6"/>')}<span class="mtx"><b>Zvuk</b></span><span class="tgl ${G.st.sound?'on':''}"><i></i></span></button>
-  <button class="mrow" onclick="sheet=null;view='home';render()">${ic('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>')}<span class="mtx"><b>Hlavní menu</b><small>Hra se automaticky uloží</small></span>${chev}</button></div>`}
- return `<div class="sheet ${sheet==='menu'?'msheet':''}" onclick="if(event.target===this){sheet=null;render()}"><div>${sheet==='menu'?'<div class="mhandle"></div>':''}${c}<button class="${sheet==='menu'?'mclose':'btn ghost'}" style="width:100%;margin-top:8px" onclick="sheet=null;render()">Zavřít</button></div></div>`}
+ if(sheet==='menu')c=menuRows([mRowNav(MI.hist,'Historie a opravy',null,"sheet=null;view='history';render()"),mRowSound(G.st.sound,'G.st.sound=!G.st.sound;save();render()'),mRowNav(MI.home,'Hlavní menu','Hra se automaticky uloží',"sheet=null;view='home';render()")]);
+ if(sheet==='mmenu'&&M)c=menuRows([mRowNav(MI.stats,'Statistiky a opravy',null,"sheet=null;view='mvzstats';render()"),mRowSound(M.st.sound,'M.st.sound=!M.st.sound;msave();render()'),mRowSound(M.st.vibrate,'M.st.vibrate=!M.st.vibrate;msave();render()',MI.vib,'Vibrace'),mRowNav(MI.home,'Hlavní menu','Hra se automaticky uloží',"sheet=null;view='home';render()")]);
+ if(sheet==='vmenu'&&V)c=menuRows([mRowSound(V.st.sound!==false,'V.st.sound=V.st.sound===false;vsave();render()'),...(V.phase!=='over'?[mRowNav(MI.flag,'Ukončit hru','Ukáže výsledky odehraných tahů',"uiConfirm({icon:'🏁',tint:'#ffd04d',title:'Ukončit hru?',text:'Uvidíte výsledky dosud odehraných tahů.',yes:'Ukončit',no:'Hrát dál'},()=>{sheet=null;vOver()})")]:[]),mRowNav(MI.home,'Hlavní menu','Hra se automaticky uloží',"sheet=null;stopV();view='home';render()")]);
+ if(sheet==='zmenu'&&Z)c=menuRows([mRowSound(Z.st.sound!==false,'Z.st.sound=Z.st.sound===false;zsave();render()'),...(Z.phase!=='over'?[mRowNav(MI.flag,'Ukončit hru','Ukáže výsledky odehraných otázek',"uiConfirm({icon:'🏁',tint:'#ffd04d',title:'Ukončit hru?',text:'Uvidíte výsledky dosud odehraných otázek.',yes:'Ukončit',no:'Hrát dál'},()=>{sheet=null;zOver()})")]:[]),mRowNav(MI.home,'Hlavní menu','Hra se automaticky uloží',"sheet=null;stopZ();view='home';render()")]);
+ const mm=sheet!=='board';
+ return `<div class="sheet ${mm?'msheet':''}" onclick="if(event.target===this){sheet=null;render()}"><div>${mm?'<div class="mhandle"></div>':''}${c}<button class="${mm?'mclose':'btn ghost'}" style="width:100%;margin-top:8px" onclick="sheet=null;render()">Zavřít</button></div></div>`}
 function historyHTML(){
  return `<div class="top"><button class="iconbtn" onclick="view='game';render()">‹</button><h1 class="grow">Historie</h1></div>
  <div class="card list">${G.turns.map((x,i)=>{const t=G.teams[x.team];return `<div class="it"><span class="emo" style="background:${t.color};width:36px;height:36px;font-size:18px">${t.emoji}</span><div class="grow"><b>${esc(byId(x.id).term)}</b><div class="mut small">${ICON[x.disc]} ${esc(t.players[x.player].name)} · +${x.diff}${x.corrected?' · opraveno':''}</div></div><button class="iconbtn" style="background:${x.ok?'var(--ok)':'var(--no)'};border:0;color:#1b1535" onclick="correct(${i})">${x.ok?'✓':'✗'}</button></div>`}).reverse().join('')||'<p class="mut">Zatím nic.</p>'}</div>
@@ -3126,7 +3132,7 @@ function mvzSetupHTML(){
  <div class="bar"><button class="btn p" style="width:100%" ${ok?'':'disabled'} onclick="mvzNew()">🎲 Hrajeme!</button></div>`}
 function mAdd(key,inp){const v=inp.value.trim();if(v&&!MS[key].includes(v)){MS[key].push(v);mssave()}render();const f=document.querySelectorAll('.team input')[key==='men'?0:1];if(f)f.focus()}
 function mScoreBar(){const t=M.phase==='over'?-1:M.pending?M.pending.team:mTeamNow();return `<div class="row" style="gap:6px">${MT.map((x,i)=>`<div class="spill" style="background:${x.c};${t===i?'border-color:#1d2340':''}">${x.n[0]} ${mScore(i)}</div>`).join('')}</div>`}
-function mHdr(){return `<div class="top"><button class="iconbtn lt" onclick="uiConfirm(ASK_EXIT,()=>{view='home';render()})">←</button><div class="grow"><div style="font-weight:900;font-size:19px;line-height:1.1">Muži vs. ženy</div><div style="font-weight:800;opacity:.6">${M.tiebreak?'Rozstřel · ':''}Kolo ${mRound()}${M.st.endBy==='rounds'?' z '+M.st.rounds:' · do '+M.st.target+' b.'}</div></div>${mScoreBar()}</div>`}
+function mHdr(){return `<div class="top">${menuBtn('mmenu')}<div class="grow"><div style="font-weight:900;font-size:19px;line-height:1.1">Muži vs. ženy</div><div style="font-weight:800;opacity:.6">${M.tiebreak?'Rozstřel · ':''}Kolo ${mRound()}${M.st.endBy==='rounds'?' z '+M.st.rounds:' · do '+M.st.target+' b.'}</div></div>${mScoreBar()}</div>`}
 const mWordCard=(w,sz)=>`<div class="termcard" style="padding:38px 20px"><div class="tt" id="mword" style="font-size:clamp(32px,9vw,${sz||52}px)">${esc(w)}</div></div>`;
 function mvzHTML(){
  if(view==='mvzstats')return mStatsHTML();
@@ -3307,7 +3313,7 @@ function vBar(c,{target=null,guess=null,zones=false,input=false,tag=false}={}){
  <div class="vends"><span><i class="dot" style="background:#63dcd2"></i><b>${esc(c.leva_hodnota)}</b></span><span style="text-align:right"><b>${esc(c.prava_hodnota)}</b><i class="dot" style="background:#ff8a6b"></i></span></div>
  ${zones?'<div class="vleg small mut">Čísla v pásmech = body za odhad</div>':''}</div>`}
 function vHdr(){const fin=V.total!==Infinity;const sc=V.st.mode==='free'?'':V.st.mode==='duel'?`<div class="row" style="gap:6px">${vPairScores().map((s,i)=>`<div class="spill" style="background:${VPC[i]};${V.cur&&V.cur.pair===i&&V.phase!=='over'?'border-color:#1d2340':''}">${i+1}: ${s}</div>`).join('')}</div>`:`<div class="spill" style="background:#fffaf2">⭐ ${vScore()}</div>`;
- return `<div class="top"><button class="iconbtn lt" onclick="uiConfirm(ASK_EXIT,()=>{stopV();view='home';render()})">←</button><div class="grow"><div style="font-weight:900;font-size:19px;line-height:1.1">Na stejné vlně</div><div style="font-weight:800;opacity:.6">${VMODE[V.st.mode]} · tah ${Math.max(1,Math.min(vDone()+(['over','result','tie'].includes(V.phase)?0:1),fin?V.total:1e9))}${fin?' z '+V.total:''}</div></div>${sc}</div>`}
+ return `<div class="top">${menuBtn('vmenu')}<div class="grow"><div style="font-weight:900;font-size:19px;line-height:1.1">Na stejné vlně</div><div style="font-weight:800;opacity:.6">${VMODE[V.st.mode]} · tah ${Math.max(1,Math.min(vDone()+(['over','result','tie'].includes(V.phase)?0:1),fin?V.total:1e9))}${fin?' z '+V.total:''}</div></div>${sc}</div>`}
 const VPC=['#63dcd2','#ffd04d','#ff8a6b','#b3a6ff'];
 const vWave=(sz,col)=>`<svg width="${sz}" height="${sz*.6}" viewBox="0 0 100 60" fill="none" stroke="${col||'#1d2340'}" stroke-width="7" stroke-linecap="round"><path d="M6 34q11-22 22 0t22 0 22 0 22 0"/><path d="M6 50q11-14 22 0t22 0 22 0 22 0" opacity=".35"/></svg>`;
 function vGuessersTxt(c){return V.st.mode==='duel'?esc(c.guessers[0]):c.guessers.length===1?esc(c.guessers[0]):'ostatní ('+c.guessers.map(esc).join(', ')+')'}
@@ -3513,7 +3519,7 @@ function zAnsText(c,card,v){if(v==null)return '–';if(card.typ==='vyber_4'){con
 function zHdr(){const comp=['duel','pairs','circle'].includes(Z.st.mode),free=Z.st.mode==='free',fin=Z.total!==Infinity;
  const sc=free?'':comp?`<div class="row" style="gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:52%">${zUnitScores().map((s,i)=>`<div class="spill" style="background:${Z.st.mode==='pairs'?VPC[i]:'#fffaf2'};padding:5px 9px;font-size:14px">${Z.st.mode==='pairs'?'D'+(i+1):esc(s.label.slice(0,8))} ${s.pts}</div>`).join('')}</div>`:`<div class="spill" style="background:#fffaf2">⭐ ${zScore()}</div>`;
  const n=Math.max(1,Math.min(Z.turns.length+(zScored()||['over','tie'].includes(Z.phase)?0:1),fin?Z.total:1e9));
- return `<div class="top"><button class="iconbtn lt" onclick="uiConfirm(ASK_EXIT,()=>{stopZ();view='home';render()})">←</button><div class="grow"><div style="font-weight:900;font-size:18px;line-height:1.1">Jak dobře mě znáš?</div><div style="font-weight:800;opacity:.6">${ZMODE[Z.st.mode]} · ${n}${fin?' z '+Z.total:''}</div></div>${sc}</div>`}
+ return `<div class="top">${menuBtn('zmenu')}<div class="grow"><div style="font-weight:900;font-size:18px;line-height:1.1">Jak dobře mě znáš?</div><div style="font-weight:800;opacity:.6">${ZMODE[Z.st.mode]} · ${n}${fin?' z '+Z.total:''}</div></div>${sc}</div>`}
 const zIcon=sz=>`<svg width="${sz}" height="${sz}" viewBox="0 0 60 60" fill="none" stroke="#1d2340" stroke-width="4" stroke-linejoin="round"><circle cx="22" cy="24" r="12" fill="#fffaf2"/><circle cx="40" cy="30" r="12" fill="#ffd04d"/><path d="M18 22h.1M26 22h.1M36 28h.1M44 28h.1" stroke-width="5" stroke-linecap="round"/><path d="M18 29q4 3 8 0M36 35q4 3 8 0" stroke-linecap="round"/></svg>`;
 function zInput(card,c,who){const sel=c.sel;
  if(card.typ==='vyber_4')return `<div class="stack">${c.opts.map((id,i)=>{const m=card.moznosti.find(x=>x.id===id);return `<button class="zopt ${sel===id?'on':''}" onclick="zSel('${id}')"><span class="zl">${'ABCD'[i]}</span><span class="grow">${esc(m.text)}</span></button>`}).join('')}</div>`;
@@ -3622,7 +3628,7 @@ const askClear=what=>({icon:'🧹',tint:'#ffd3c6',title:'Vymazat historii '+what
 
 
 // ======================= Automatická aktualizace =======================
-const APP_BUILD='b13';
+const APP_BUILD='b14';
 let updAsked=false;
 async function checkUpdate(){try{if(typeof location==='undefined'||location.protocol==='file:'||updAsked||navigator.onLine===false)return;
  const r=await fetch('index.html?v='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/APP_BUILD='([^']+)'/);if(!m||m[1]===APP_BUILD)return;
