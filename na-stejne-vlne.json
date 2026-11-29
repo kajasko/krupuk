@@ -1,0 +1,3738 @@
+[
+ {
+  "id": "V001",
+  "otazka": "Jak trapná je situace?",
+  "leva_hodnota": "Vůbec netrapné",
+  "prava_hodnota": "Totální trapas",
+  "temata": [
+   "Humor a trapasy",
+   "Každodenní život"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "trapas"
+ },
+ {
+  "id": "V002",
+  "otazka": "Jak trapné je to na prvním rande?",
+  "leva_hodnota": "V pohodě",
+  "prava_hodnota": "Chci se propadnout",
+  "temata": [
+   "Vztahy a randění",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "trapas"
+ },
+ {
+  "id": "V003",
+  "otazka": "Jak trapné je to před rodiči partnera?",
+  "leva_hodnota": "Nikdo si nevšimne",
+  "prava_hodnota": "Zapamatují si to navždy",
+  "temata": [
+   "Vztahy a randění",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "trapas"
+ },
+ {
+  "id": "V004",
+  "otazka": "Jak trapné je to v práci?",
+  "leva_hodnota": "Nikoho to nezajímá",
+  "prava_hodnota": "Budou o tom mluvit roky",
+  "temata": [
+   "Humor a trapasy",
+   "Každodenní život"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "trapas"
+ },
+ {
+  "id": "V005",
+  "otazka": "Jak dobrý je to nápad na první rande?",
+  "leva_hodnota": "Katastrofa",
+  "prava_hodnota": "Ideální první rande",
+  "temata": [
+   "Vztahy a randění"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "rande"
+ },
+ {
+  "id": "V006",
+  "otazka": "Jak romantické to je?",
+  "leva_hodnota": "Vůbec",
+  "prava_hodnota": "Jak z filmu",
+  "temata": [
+   "Vztahy a randění"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "romantika"
+ },
+ {
+  "id": "V007",
+  "otazka": "Jak romantický je ten dárek?",
+  "leva_hodnota": "Praktický nákup",
+  "prava_hodnota": "Čistá romantika",
+  "temata": [
+   "Vztahy a randění"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "darky"
+ },
+ {
+  "id": "V008",
+  "otazka": "Jak dobrý je to dárek?",
+  "leva_hodnota": "Hned vrátit",
+  "prava_hodnota": "Dárek snů",
+  "temata": [
+   "Každodenní život",
+   "Rodinné a univerzální"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "darky"
+ },
+ {
+  "id": "V009",
+  "otazka": "Jak velká red flag je to u partnera?",
+  "leva_hodnota": "Zelená vlajka",
+  "prava_hodnota": "Utíkej",
+  "temata": [
+   "Vztahy a randění",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "vlajky"
+ },
+ {
+  "id": "V010",
+  "otazka": "Jak velká red flag je to u kamaráda?",
+  "leva_hodnota": "Úplně v pohodě",
+  "prava_hodnota": "Konec přátelství",
+  "temata": [
+   "Vztahy a randění",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "vlajky"
+ },
+ {
+  "id": "V011",
+  "otazka": "Jak moc to je flirt?",
+  "leva_hodnota": "Čistě přátelské",
+  "prava_hodnota": "Jasný flirt",
+  "temata": [
+   "Vztahy a randění"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "flirt"
+ },
+ {
+  "id": "V012",
+  "otazka": "Jak brzy ve vztahu je to v pořádku?",
+  "leva_hodnota": "Klidně na první schůzce",
+  "prava_hodnota": "Až po letech",
+  "temata": [
+   "Vztahy a randění"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "vztah_tempo"
+ },
+ {
+  "id": "V013",
+  "otazka": "Jak vážný je to vztahový krok?",
+  "leva_hodnota": "Nic zásadního",
+  "prava_hodnota": "Obrovský závazek",
+  "temata": [
+   "Vztahy a randění"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "vztah_tempo"
+ },
+ {
+  "id": "V014",
+  "otazka": "Jak velký je to důvod k hádce?",
+  "leva_hodnota": "Zasmějeme se tomu",
+  "prava_hodnota": "Bouchání dveřmi",
+  "temata": [
+   "Vztahy a randění",
+   "Každodenní život"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "hadka"
+ },
+ {
+  "id": "V015",
+  "otazka": "Jak moc tě to naštve?",
+  "leva_hodnota": "Nehne to se mnou",
+  "prava_hodnota": "Vybuchnu",
+  "temata": [
+   "Každodenní život",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "nastve"
+ },
+ {
+  "id": "V016",
+  "otazka": "Jak otravný je to zvyk?",
+  "leva_hodnota": "Roztomilý",
+  "prava_hodnota": "K nevydržení",
+  "temata": [
+   "Každodenní život"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "zvyky"
+ },
+ {
+  "id": "V017",
+  "otazka": "Jak sexy je to?",
+  "leva_hodnota": "Vůbec",
+  "prava_hodnota": "Neodolatelné",
+  "temata": [
+   "Vztahy a randění"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "sexy"
+ },
+ {
+  "id": "V018",
+  "otazka": "Jak moc to vypovídá o charakteru?",
+  "leva_hodnota": "Vůbec nic",
+  "prava_hodnota": "Úplně všechno",
+  "temata": [
+   "Morální dilemata a názory"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "prvni_rande",
+   "univerzalni"
+  ],
+  "obtiznost": 3,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "charakter"
+ },
+ {
+  "id": "V019",
+  "otazka": "Jak moc je to v pořádku?",
+  "leva_hodnota": "Naprosto nepřijatelné",
+  "prava_hodnota": "Úplně v pohodě",
+  "temata": [
+   "Morální dilemata a názory"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "moralka"
+ },
+ {
+  "id": "V020",
+  "otazka": "Jak moc je to podvod?",
+  "leva_hodnota": "Nevinná drobnost",
+  "prava_hodnota": "Těžký podvod",
+  "temata": [
+   "Morální dilemata a názory"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "moralka"
+ },
+ {
+  "id": "V021",
+  "otazka": "Jak velká je to lež?",
+  "leva_hodnota": "Milosrdná lež",
+  "prava_hodnota": "Neodpustitelná lež",
+  "temata": [
+   "Morální dilemata a názory"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "lez"
+ },
+ {
+  "id": "V022",
+  "otazka": "Jak moc bys to odpustil(a)?",
+  "leva_hodnota": "Hned zapomenu",
+  "prava_hodnota": "Nikdy neodpustím",
+  "temata": [
+   "Morální dilemata a názory",
+   "Vztahy a randění"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "odpusteni"
+ },
+ {
+  "id": "V023",
+  "otazka": "Jak těžké je to dilema?",
+  "leva_hodnota": "Jasná volba",
+  "prava_hodnota": "Nevím, co dělat",
+  "temata": [
+   "Morální dilemata a názory"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 3,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "dilema"
+ },
+ {
+  "id": "V024",
+  "otazka": "Jak moc je to hrdinský čin?",
+  "leva_hodnota": "Běžná slušnost",
+  "prava_hodnota": "Zaslouží si medaili",
+  "temata": [
+   "Morální dilemata a názory"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "hrdina"
+ },
+ {
+  "id": "V025",
+  "otazka": "Jak moc je to sobecké?",
+  "leva_hodnota": "Velkorysé",
+  "prava_hodnota": "Extrémně sobecké",
+  "temata": [
+   "Morální dilemata a názory"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "sobectvi"
+ },
+ {
+  "id": "V026",
+  "otazka": "Jak kontroverzní je ten názor?",
+  "leva_hodnota": "Shodne se každý",
+  "prava_hodnota": "Rozdělí celou hospodu",
+  "temata": [
+   "Morální dilemata a názory"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 3,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "nazory"
+ },
+ {
+  "id": "V027",
+  "otazka": "Jak moc je to přeceňované?",
+  "leva_hodnota": "Nedoceněné",
+  "prava_hodnota": "Brutálně přeceňované",
+  "temata": [
+   "Popkultura a internet",
+   "Každodenní život"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "preceneni"
+ },
+ {
+  "id": "V028",
+  "otazka": "Jak moc je to zastaralé?",
+  "leva_hodnota": "Pořád v kurzu",
+  "prava_hodnota": "Z doby kamenné",
+  "temata": [
+   "Generace 20–30 let",
+   "Popkultura a internet"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "moderni"
+ },
+ {
+  "id": "V029",
+  "otazka": "Jak moc je to boomer?",
+  "leva_hodnota": "Úplně Gen Z",
+  "prava_hodnota": "Totální boomer",
+  "temata": [
+   "Generace 20–30 let",
+   "Popkultura a internet"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "generace"
+ },
+ {
+  "id": "V030",
+  "otazka": "Jak moc je to typické pro 20–30 let?",
+  "leva_hodnota": "Vůbec",
+  "prava_hodnota": "Přesně tohle děláme",
+  "temata": [
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "generace"
+ },
+ {
+  "id": "V031",
+  "otazka": "Jak moc je to dospělé?",
+  "leva_hodnota": "Dětinské",
+  "prava_hodnota": "Extrémně dospělé",
+  "temata": [
+   "Generace 20–30 let",
+   "Každodenní život"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "dospelost"
+ },
+ {
+  "id": "V032",
+  "otazka": "Jak velká je to životní krize?",
+  "leva_hodnota": "Malá nepříjemnost",
+  "prava_hodnota": "Čtvrtživotní krize",
+  "temata": [
+   "Generace 20–30 let",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "krize"
+ },
+ {
+  "id": "V033",
+  "otazka": "Jak drahé to je?",
+  "leva_hodnota": "Skoro zadarmo",
+  "prava_hodnota": "Majlant",
+  "temata": [
+   "Každodenní život"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "cena"
+ },
+ {
+  "id": "V034",
+  "otazka": "Jak moc to stojí za peníze?",
+  "leva_hodnota": "Vyhozené peníze",
+  "prava_hodnota": "Každá koruna se vyplatí",
+  "temata": [
+   "Každodenní život",
+   "Jídlo a životní styl"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "cena"
+ },
+ {
+  "id": "V035",
+  "otazka": "Jak dobrá je to investice?",
+  "leva_hodnota": "Peníze do kanálu",
+  "prava_hodnota": "Zlatý důl",
+  "temata": [
+   "Každodenní život",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "investice"
+ },
+ {
+  "id": "V036",
+  "otazka": "Jak moc je to luxus?",
+  "leva_hodnota": "Úplná nutnost",
+  "prava_hodnota": "Čistý luxus",
+  "temata": [
+   "Každodenní život",
+   "Jídlo a životní styl"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "luxus"
+ },
+ {
+  "id": "V037",
+  "otazka": "Jak zdravé je to jídlo?",
+  "leva_hodnota": "Čistý hřích",
+  "prava_hodnota": "Superpotravina",
+  "temata": [
+   "Jídlo a životní styl"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "jidlo_zdravi"
+ },
+ {
+  "id": "V038",
+  "otazka": "Jak chutné to je?",
+  "leva_hodnota": "Fuj",
+  "prava_hodnota": "Božské",
+  "temata": [
+   "Jídlo a životní styl"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "chut"
+ },
+ {
+  "id": "V039",
+  "otazka": "Jak divná je ta kombinace jídel?",
+  "leva_hodnota": "Klasika",
+  "prava_hodnota": "Kdo to vymyslel?",
+  "temata": [
+   "Jídlo a životní styl",
+   "Absurdní situace"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kombinace"
+ },
+ {
+  "id": "V040",
+  "otazka": "Jak pálivé to je?",
+  "leva_hodnota": "Vůbec",
+  "prava_hodnota": "Hasiči na cestě",
+  "temata": [
+   "Jídlo a životní styl"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "palivost"
+ },
+ {
+  "id": "V041",
+  "otazka": "Jak fancy je ta restaurace nebo jídlo?",
+  "leva_hodnota": "Bufet u nádraží",
+  "prava_hodnota": "Michelinská hvězda",
+  "temata": [
+   "Jídlo a životní styl"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "fancy"
+ },
+ {
+  "id": "V042",
+  "otazka": "Jak moc je to wellness?",
+  "leva_hodnota": "Totální neřest",
+  "prava_hodnota": "Ultimátní self-care",
+  "temata": [
+   "Jídlo a životní styl",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "wellness"
+ },
+ {
+  "id": "V043",
+  "otazka": "Jak zdravý je to životní styl?",
+  "leva_hodnota": "Slušný průšvih",
+  "prava_hodnota": "Fitness influencer",
+  "temata": [
+   "Jídlo a životní styl"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "zivotni_styl"
+ },
+ {
+  "id": "V044",
+  "otazka": "Jak náročné je to cvičení?",
+  "leva_hodnota": "Zvládne každý",
+  "prava_hodnota": "Na kolenou",
+  "temata": [
+   "Jídlo a životní styl",
+   "Každodenní život"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "sport"
+ },
+ {
+  "id": "V045",
+  "otazka": "Jak nebezpečné to je?",
+  "leva_hodnota": "Bezpečné jako gauč",
+  "prava_hodnota": "Životu nebezpečné",
+  "temata": [
+   "Každodenní život",
+   "Absurdní situace"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "nebezpeci"
+ },
+ {
+  "id": "V046",
+  "otazka": "Jak děsivé to je?",
+  "leva_hodnota": "Roztomilé",
+  "prava_hodnota": "Noční můra",
+  "temata": [
+   "Každodenní život",
+   "Popkultura a internet"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "strach"
+ },
+ {
+  "id": "V047",
+  "otazka": "Jak těžké to je?",
+  "leva_hodnota": "Hračka",
+  "prava_hodnota": "Nemožné",
+  "temata": [
+   "Každodenní život"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "obtiznost"
+ },
+ {
+  "id": "V048",
+  "otazka": "Jak dlouho to vydrží?",
+  "leva_hodnota": "Pár sekund",
+  "prava_hodnota": "Navždy",
+  "temata": [
+   "Každodenní život"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "trvani"
+ },
+ {
+  "id": "V049",
+  "otazka": "Jak moc je to otrava?",
+  "leva_hodnota": "Zábava",
+  "prava_hodnota": "Mučení",
+  "temata": [
+   "Každodenní život"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "otrava"
+ },
+ {
+  "id": "V050",
+  "otazka": "Jak důležité to je v životě?",
+  "leva_hodnota": "Úplně zbytečné",
+  "prava_hodnota": "Naprosto zásadní",
+  "temata": [
+   "Morální dilemata a názory",
+   "Každodenní život"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 3,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "dulezitost"
+ },
+ {
+  "id": "V051",
+  "otazka": "Jak běžná je ta věc?",
+  "leva_hodnota": "Vidíš to každý den",
+  "prava_hodnota": "Jednou za život",
+  "temata": [
+   "Každodenní život"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "bezne"
+ },
+ {
+  "id": "V052",
+  "otazka": "Jak moc je to normální?",
+  "leva_hodnota": "Úplně normální",
+  "prava_hodnota": "Divné",
+  "temata": [
+   "Každodenní život",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "normalni"
+ },
+ {
+  "id": "V053",
+  "otazka": "Jak stresující to je?",
+  "leva_hodnota": "Úplná pohoda",
+  "prava_hodnota": "Infarkt",
+  "temata": [
+   "Každodenní život"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "stres"
+ },
+ {
+  "id": "V054",
+  "otazka": "Jak relaxační to je?",
+  "leva_hodnota": "Stres",
+  "prava_hodnota": "Zen",
+  "temata": [
+   "Každodenní život",
+   "Jídlo a životní styl"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "stres"
+ },
+ {
+  "id": "V055",
+  "otazka": "Jak produktivní je to?",
+  "leva_hodnota": "Čistá prokrastinace",
+  "prava_hodnota": "Mašina na úkoly",
+  "temata": [
+   "Každodenní život",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "produktivita"
+ },
+ {
+  "id": "V056",
+  "otazka": "Jak moc je to ranní člověk?",
+  "leva_hodnota": "Noční sova",
+  "prava_hodnota": "Vstává před kohoutem",
+  "temata": [
+   "Každodenní život"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "rano"
+ },
+ {
+  "id": "V057",
+  "otazka": "Jak dobrá je to výmluva?",
+  "leva_hodnota": "Nikdo neuvěří",
+  "prava_hodnota": "Neprůstřelná",
+  "temata": [
+   "Humor a trapasy",
+   "Každodenní život"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "vymluva"
+ },
+ {
+  "id": "V058",
+  "otazka": "Jak dobrý je to důvod zrušit plány?",
+  "leva_hodnota": "Ostuda",
+  "prava_hodnota": "Naprosto pochopitelné",
+  "temata": [
+   "Každodenní život",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "vymluva"
+ },
+ {
+  "id": "V059",
+  "otazka": "Jak moc je to introvertní aktivita?",
+  "leva_hodnota": "Extrovertní párty",
+  "prava_hodnota": "Introvertní ráj",
+  "temata": [
+   "Každodenní život"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "introvert"
+ },
+ {
+  "id": "V060",
+  "otazka": "Jak moc je to party?",
+  "leva_hodnota": "Nuda",
+  "prava_hodnota": "Legendární večírek",
+  "temata": [
+   "Každodenní život",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "party"
+ },
+ {
+  "id": "V061",
+  "otazka": "Jak dobrý je to nápad na sobotní večer?",
+  "leva_hodnota": "Raději spát",
+  "prava_hodnota": "Nejlepší večer roku",
+  "temata": [
+   "Každodenní život"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "vecer"
+ },
+ {
+  "id": "V062",
+  "otazka": "Jak moc je to dobrodružství?",
+  "leva_hodnota": "Pohodlíčko",
+  "prava_hodnota": "Indiana Jones",
+  "temata": [
+   "Každodenní život"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "dobrodruzstvi"
+ },
+ {
+  "id": "V063",
+  "otazka": "Jak dobrá je to dovolená?",
+  "leva_hodnota": "Radši zůstat doma",
+  "prava_hodnota": "Dovolená snů",
+  "temata": [
+   "Každodenní život",
+   "Jídlo a životní styl"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "dovolena"
+ },
+ {
+  "id": "V064",
+  "otazka": "Jak moc je to česká věc?",
+  "leva_hodnota": "Mezinárodní",
+  "prava_hodnota": "Česká jak knedlík",
+  "temata": [
+   "Každodenní život",
+   "Rodinné a univerzální"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "cesko"
+ },
+ {
+  "id": "V065",
+  "otazka": "Jak moc je to letní věc?",
+  "leva_hodnota": "Patří k zimě",
+  "prava_hodnota": "Čisté léto",
+  "temata": [
+   "Každodenní život",
+   "Rodinné a univerzální"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "rocni_obdobi"
+ },
+ {
+  "id": "V066",
+  "otazka": "Jak moc je to zvíře roztomilé?",
+  "leva_hodnota": "Hrůza",
+  "prava_hodnota": "Musím pomazlit",
+  "temata": [
+   "Rodinné a univerzální"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "zvirata"
+ },
+ {
+  "id": "V067",
+  "otazka": "Jak chytré je to zvíře?",
+  "leva_hodnota": "Hloupé jak bota",
+  "prava_hodnota": "Génius",
+  "temata": [
+   "Rodinné a univerzální",
+   "Absurdní situace"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "zvirata"
+ },
+ {
+  "id": "V068",
+  "otazka": "Jak silná je ta superschopnost?",
+  "leva_hodnota": "Zbytečná",
+  "prava_hodnota": "Ovládne svět",
+  "temata": [
+   "Absurdní situace",
+   "Popkultura a internet"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "superschopnost"
+ },
+ {
+  "id": "V069",
+  "otazka": "Jak užitečná je ta superschopnost v běžném životě?",
+  "leva_hodnota": "K ničemu",
+  "prava_hodnota": "Denně bych ji používal(a)",
+  "temata": [
+   "Absurdní situace"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "superschopnost"
+ },
+ {
+  "id": "V070",
+  "otazka": "Jak dlouho bys přežil(a) v té situaci?",
+  "leva_hodnota": "Okamžitě konec",
+  "prava_hodnota": "Navždy v pohodě",
+  "temata": [
+   "Absurdní situace"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "preziti"
+ },
+ {
+  "id": "V071",
+  "otazka": "Jak užitečné je to při zombie apokalypse?",
+  "leva_hodnota": "K ničemu",
+  "prava_hodnota": "Spasí nás",
+  "temata": [
+   "Absurdní situace"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "preziti"
+ },
+ {
+  "id": "V072",
+  "otazka": "Jak absurdní to je?",
+  "leva_hodnota": "Úplně normální",
+  "prava_hodnota": "Totální absurdita",
+  "temata": [
+   "Absurdní situace"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "absurdita"
+ },
+ {
+  "id": "V073",
+  "otazka": "Jak by to vypadalo jako olympijský sport?",
+  "leva_hodnota": "Nikdo by to nesledoval",
+  "prava_hodnota": "Vyprodaný stadion",
+  "temata": [
+   "Absurdní situace",
+   "Každodenní život"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 3,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "olympiada"
+ },
+ {
+  "id": "V074",
+  "otazka": "Jak moc by to šlo prodat v teleshoppingu?",
+  "leva_hodnota": "Neprodáš ani kus",
+  "prava_hodnota": "Volejte hned teď",
+  "temata": [
+   "Absurdní situace",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 3,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "prodej"
+ },
+ {
+  "id": "V075",
+  "otazka": "Jak dobrý je to název pro kapelu?",
+  "leva_hodnota": "Trapný",
+  "prava_hodnota": "Legendární",
+  "temata": [
+   "Absurdní situace",
+   "Popkultura a internet"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 3,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "nazvy"
+ },
+ {
+  "id": "V076",
+  "otazka": "Jak dobrý je to nápad na startup?",
+  "leva_hodnota": "Zkrachuje do týdne",
+  "prava_hodnota": "Jednorožec",
+  "temata": [
+   "Absurdní situace",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 3,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "startup"
+ },
+ {
+  "id": "V077",
+  "otazka": "Jak moc je to vtipné?",
+  "leva_hodnota": "Vůbec",
+  "prava_hodnota": "Brečím smíchy",
+  "temata": [
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "vtip"
+ },
+ {
+  "id": "V078",
+  "otazka": "Jak moc je to cringe?",
+  "leva_hodnota": "V pohodě",
+  "prava_hodnota": "Ultra cringe",
+  "temata": [
+   "Humor a trapasy",
+   "Generace 20–30 let",
+   "Popkultura a internet"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "cringe"
+ },
+ {
+  "id": "V079",
+  "otazka": "Jak virální by to bylo?",
+  "leva_hodnota": "Nikdo to neuvidí",
+  "prava_hodnota": "Celý internet",
+  "temata": [
+   "Popkultura a internet",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "viral"
+ },
+ {
+  "id": "V080",
+  "otazka": "Jak slavný je ten člověk?",
+  "leva_hodnota": "Nikdo ho nezná",
+  "prava_hodnota": "Zná ho celý svět",
+  "temata": [
+   "Popkultura a internet"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "slavny"
+ },
+ {
+  "id": "V081",
+  "otazka": "Jak dobrý je ten film?",
+  "leva_hodnota": "Ztráta času",
+  "prava_hodnota": "Mistrovské dílo",
+  "temata": [
+   "Popkultura a internet"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "film"
+ },
+ {
+  "id": "V082",
+  "otazka": "Jak smutný je ten film nebo seriál?",
+  "leva_hodnota": "Komedie",
+  "prava_hodnota": "Brečím celý týden",
+  "temata": [
+   "Popkultura a internet"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "film"
+ },
+ {
+  "id": "V083",
+  "otazka": "Jak dobrá je ta písnička na párty?",
+  "leva_hodnota": "Vyprázdnění parketu",
+  "prava_hodnota": "Všichni tančí",
+  "temata": [
+   "Popkultura a internet",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "hudba"
+ },
+ {
+  "id": "V084",
+  "otazka": "Jak moc je ta písnička ohraná?",
+  "leva_hodnota": "Nikdo ji nezná",
+  "prava_hodnota": "Hraje v každém rádiu",
+  "temata": [
+   "Popkultura a internet"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "hudba"
+ },
+ {
+  "id": "V085",
+  "otazka": "Jak toxický je ten internetový trend?",
+  "leva_hodnota": "Neškodná zábava",
+  "prava_hodnota": "Toxický",
+  "temata": [
+   "Popkultura a internet",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "trend"
+ },
+ {
+  "id": "V086",
+  "otazka": "Jak závislé to je?",
+  "leva_hodnota": "Nechám kdykoliv",
+  "prava_hodnota": "Nedá se přestat",
+  "temata": [
+   "Popkultura a internet",
+   "Každodenní život"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "zavislost"
+ },
+ {
+  "id": "V087",
+  "otazka": "Jak moc je to zločin proti módě?",
+  "leva_hodnota": "Stylová ikona",
+  "prava_hodnota": "Módní policie zasahuje",
+  "temata": [
+   "Humor a trapasy",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "moda"
+ },
+ {
+  "id": "V088",
+  "otazka": "Jak moc je to stylové?",
+  "leva_hodnota": "Vůbec",
+  "prava_hodnota": "Ikona stylu",
+  "temata": [
+   "Generace 20–30 let",
+   "Každodenní život"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "moda"
+ },
+ {
+  "id": "V089",
+  "otazka": "Jak dobrý je to profil na seznamce?",
+  "leva_hodnota": "Odsunout doleva",
+  "prava_hodnota": "Okamžitý match",
+  "temata": [
+   "Vztahy a randění",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "prvni_rande"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "seznamka"
+ },
+ {
+  "id": "V090",
+  "otazka": "Jak dobrá je to první zpráva na seznamce?",
+  "leva_hodnota": "Bez odpovědi",
+  "prava_hodnota": "Odpověď do minuty",
+  "temata": [
+   "Vztahy a randění",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "prvni_rande"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "seznamka"
+ },
+ {
+  "id": "V091",
+  "otazka": "Jak moc je to ghosting?",
+  "leva_hodnota": "Normální komunikace",
+  "prava_hodnota": "Zmizení beze stopy",
+  "temata": [
+   "Vztahy a randění",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "prvni_rande"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "komunikace"
+ },
+ {
+  "id": "V092",
+  "otazka": "Jak dobrá je to odpověď na zprávu?",
+  "leva_hodnota": "Raději neodpovídat",
+  "prava_hodnota": "Perfektní odpověď",
+  "temata": [
+   "Vztahy a randění",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "komunikace"
+ },
+ {
+  "id": "V093",
+  "otazka": "Jak brzy je v pořádku odepsat?",
+  "leva_hodnota": "Okamžitě",
+  "prava_hodnota": "Za týden",
+  "temata": [
+   "Vztahy a randění",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "komunikace"
+ },
+ {
+  "id": "V094",
+  "otazka": "Jak moc je to rodinná tradice?",
+  "leva_hodnota": "Nikdy",
+  "prava_hodnota": "Každý rok bez výjimky",
+  "temata": [
+   "Rodinné a univerzální"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "tradice"
+ },
+ {
+  "id": "V095",
+  "otazka": "Jak moc by to naštvalo babičku?",
+  "leva_hodnota": "Babička by se smála",
+  "prava_hodnota": "Babička omdlí",
+  "temata": [
+   "Rodinné a univerzální",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "babicka"
+ },
+ {
+  "id": "V096",
+  "otazka": "Jak moc by to ocenila babička?",
+  "leva_hodnota": "Nechápe to",
+  "prava_hodnota": "Pochválí tě před celou vesnicí",
+  "temata": [
+   "Rodinné a univerzální"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "babicka"
+ },
+ {
+  "id": "V097",
+  "otazka": "Jak dětské to je?",
+  "leva_hodnota": "Pro dospělé",
+  "prava_hodnota": "Pro malé děti",
+  "temata": [
+   "Rodinné a univerzální",
+   "Každodenní život"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "detske"
+ },
+ {
+  "id": "V098",
+  "otazka": "Jak těžké je to vysvětlit dítěti?",
+  "leva_hodnota": "Jednoduché",
+  "prava_hodnota": "Nevysvětlitelné",
+  "temata": [
+   "Rodinné a univerzální",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 3,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "vysvetlit"
+ },
+ {
+  "id": "V099",
+  "otazka": "Jak těžké je to vysvětlit babičce?",
+  "leva_hodnota": "Hned pochopí",
+  "prava_hodnota": "Nemáme šanci",
+  "temata": [
+   "Rodinné a univerzální",
+   "Generace 20–30 let",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "vysvetlit"
+ },
+ {
+  "id": "V100",
+  "otazka": "Jak dobrá je to rodinná dovolená?",
+  "leva_hodnota": "Hádky celý týden",
+  "prava_hodnota": "Vzpomínky na celý život",
+  "temata": [
+   "Rodinné a univerzální"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "dovolena"
+ },
+ {
+  "id": "V101",
+  "otazka": "Jak moc je to povinnost dítěte doma?",
+  "leva_hodnota": "Nikdy",
+  "prava_hodnota": "Každý den",
+  "temata": [
+   "Rodinné a univerzální"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "povinnosti"
+ },
+ {
+  "id": "V102",
+  "otazka": "Jak dobrá je to odměna za vysvědčení?",
+  "leva_hodnota": "Zklamání",
+  "prava_hodnota": "Splněný sen",
+  "temata": [
+   "Rodinné a univerzální"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "odmena"
+ },
+ {
+  "id": "V103",
+  "otazka": "Jak strašidelné je to pro malé dítě?",
+  "leva_hodnota": "Vůbec",
+  "prava_hodnota": "Nespí celou noc",
+  "temata": [
+   "Rodinné a univerzální"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "strach"
+ },
+ {
+  "id": "V104",
+  "otazka": "Jak hlasité to je?",
+  "leva_hodnota": "Ticho",
+  "prava_hodnota": "Ohlušující",
+  "temata": [
+   "Každodenní život",
+   "Rodinné a univerzální"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "hluk"
+ },
+ {
+  "id": "V105",
+  "otazka": "Jak moc to smrdí?",
+  "leva_hodnota": "Voní",
+  "prava_hodnota": "Plynová maska",
+  "temata": [
+   "Humor a trapasy",
+   "Každodenní život"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "vune"
+ },
+ {
+  "id": "V106",
+  "otazka": "Jak dobře to voní?",
+  "leva_hodnota": "Smrdí",
+  "prava_hodnota": "Rajská vůně",
+  "temata": [
+   "Každodenní život"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "vune"
+ },
+ {
+  "id": "V107",
+  "otazka": "Jak lepkavé nebo nechutné to je?",
+  "leva_hodnota": "Čisté",
+  "prava_hodnota": "Fuj, nesahat",
+  "temata": [
+   "Humor a trapasy",
+   "Každodenní život"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "fuj"
+ },
+ {
+  "id": "V108",
+  "otazka": "Jak moc je to zábavné pro děti?",
+  "leva_hodnota": "Nuda",
+  "prava_hodnota": "Nejlepší den",
+  "temata": [
+   "Rodinné a univerzální"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "detske"
+ },
+ {
+  "id": "V109",
+  "otazka": "Jak chytrá je ta věc nebo vynález?",
+  "leva_hodnota": "Zbytečnost",
+  "prava_hodnota": "Geniální vynález",
+  "temata": [
+   "Každodenní život",
+   "Absurdní situace"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "vynalez"
+ },
+ {
+  "id": "V110",
+  "otazka": "Jak moc tě to motivuje?",
+  "leva_hodnota": "Demotivuje",
+  "prava_hodnota": "Motivace na maximum",
+  "temata": [
+   "Každodenní život"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "motivace"
+ },
+ {
+  "id": "V111",
+  "otazka": "Jak nudné to je?",
+  "leva_hodnota": "Napínavé",
+  "prava_hodnota": "Usnu",
+  "temata": [
+   "Každodenní život"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "nuda"
+ },
+ {
+  "id": "V112",
+  "otazka": "Jak moc je to přehánění?",
+  "leva_hodnota": "Přesně tak to bylo",
+  "prava_hodnota": "Obří přehánění",
+  "temata": [
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "prehaneni"
+ },
+ {
+  "id": "V113",
+  "otazka": "Jak dobře zní ta hláška?",
+  "leva_hodnota": "Mrazí z ní",
+  "prava_hodnota": "Hláška roku",
+  "temata": [
+   "Humor a trapasy",
+   "Vztahy a randění"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "hlasky"
+ },
+ {
+  "id": "V114",
+  "otazka": "Jak dobrá je to balicí hláška?",
+  "leva_hodnota": "Facka",
+  "prava_hodnota": "Číslo telefonu",
+  "temata": [
+   "Vztahy a randění",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "prvni_rande"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "hlasky"
+ },
+ {
+  "id": "V115",
+  "otazka": "Jak velké je to tajemství?",
+  "leva_hodnota": "Vím to já i soused",
+  "prava_hodnota": "Vezmu si to do hrobu",
+  "temata": [
+   "Vztahy a randění",
+   "Morální dilemata a názory"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi"
+  ],
+  "obtiznost": 3,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "tajemstvi"
+ },
+ {
+  "id": "V116",
+  "otazka": "Jak moc bys to chtěl(a) od partnera?",
+  "leva_hodnota": "Vůbec nechci",
+  "prava_hodnota": "Splněný sen",
+  "temata": [
+   "Vztahy a randění"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "partner"
+ },
+ {
+  "id": "V117",
+  "otazka": "Jak velký je to kompromis ve vztahu?",
+  "leva_hodnota": "Žádná oběť",
+  "prava_hodnota": "Obrovská oběť",
+  "temata": [
+   "Vztahy a randění"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kompromis"
+ },
+ {
+  "id": "V118",
+  "otazka": "Jak moc je to vztahový milník?",
+  "leva_hodnota": "Nic se nemění",
+  "prava_hodnota": "Teď je to vážné",
+  "temata": [
+   "Vztahy a randění"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "vztah_tempo"
+ },
+ {
+  "id": "V119",
+  "otazka": "Jak moc je to romantické gesto pro pár, který spolu žije roky?",
+  "leva_hodnota": "Rutina",
+  "prava_hodnota": "Znovu zamilovaní",
+  "temata": [
+   "Vztahy a randění"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "romantika"
+ },
+ {
+  "id": "V120",
+  "otazka": "Jak dobrá je to společná aktivita pro pár?",
+  "leva_hodnota": "Rozchod na obzoru",
+  "prava_hodnota": "Spojí nás navždy",
+  "temata": [
+   "Vztahy a randění"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "aktivita_par"
+ },
+ {
+  "id": "V121",
+  "otazka": "Jak moc to prozradí o člověku na prvním rande?",
+  "leva_hodnota": "Nic",
+  "prava_hodnota": "Vím všechno",
+  "temata": [
+   "Vztahy a randění"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "prvni_rande"
+  ],
+  "obtiznost": 3,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "rande"
+ },
+ {
+  "id": "V122",
+  "otazka": "Jak dobré je to téma na prvním rande?",
+  "leva_hodnota": "Radši mlčet",
+  "prava_hodnota": "Perfektní konverzace",
+  "temata": [
+   "Vztahy a randění"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "prvni_rande",
+   "kamaradi"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "rande"
+ },
+ {
+  "id": "V123",
+  "otazka": "Jak moc je to kamarádská povinnost?",
+  "leva_hodnota": "Klidně odmítnu",
+  "prava_hodnota": "Musím, i kdyby hořelo",
+  "temata": [
+   "Morální dilemata a názory",
+   "Každodenní život"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kamaradstvi"
+ },
+ {
+  "id": "V124",
+  "otazka": "Jak velká je to služba pro kamaráda?",
+  "leva_hodnota": "Maličkost",
+  "prava_hodnota": "Dlužíš mi navždy",
+  "temata": [
+   "Každodenní život",
+   "Morální dilemata a názory"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "kamaradstvi"
+ },
+ {
+  "id": "V125",
+  "otazka": "Jak dobrý je to plán na rozlučku?",
+  "leva_hodnota": "Nuda",
+  "prava_hodnota": "Legendární",
+  "temata": [
+   "Generace 20–30 let",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "rozlucka"
+ },
+ {
+  "id": "V126",
+  "otazka": "Jak moc je to dospělácký problém?",
+  "leva_hodnota": "Dětský problém",
+  "prava_hodnota": "Hypotéka level",
+  "temata": [
+   "Generace 20–30 let",
+   "Každodenní život"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "dospelost"
+ },
+ {
+  "id": "V127",
+  "otazka": "Jak dobré je to bydlení?",
+  "leva_hodnota": "Raději pod mostem",
+  "prava_hodnota": "Vysněný byt",
+  "temata": [
+   "Generace 20–30 let",
+   "Každodenní život"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "bydleni"
+ },
+ {
+  "id": "V128",
+  "otazka": "Jak moc je to spolubydlící z pekla?",
+  "leva_hodnota": "Ideální spolubydlící",
+  "prava_hodnota": "Spolubydlící z pekla",
+  "temata": [
+   "Generace 20–30 let",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "spolubydla"
+ },
+ {
+  "id": "V129",
+  "otazka": "Jak dobrá je to práce?",
+  "leva_hodnota": "Noční můra",
+  "prava_hodnota": "Práce snů",
+  "temata": [
+   "Generace 20–30 let",
+   "Každodenní život"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "prace"
+ },
+ {
+  "id": "V130",
+  "otazka": "Jak moc je to porada, která mohla být e-mailem?",
+  "leva_hodnota": "Důležitá porada",
+  "prava_hodnota": "Mohl to být e-mail",
+  "temata": [
+   "Generace 20–30 let",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "prace"
+ },
+ {
+  "id": "V131",
+  "otazka": "Jak dobrá je to odpověď na pohovoru?",
+  "leva_hodnota": "Okamžitý konec",
+  "prava_hodnota": "Přijat(a) hned",
+  "temata": [
+   "Generace 20–30 let",
+   "Každodenní život"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "prace"
+ },
+ {
+  "id": "V132",
+  "otazka": "Jak moc je to ve škole průšvih?",
+  "leva_hodnota": "Nikdo neřeší",
+  "prava_hodnota": "Ředitelna",
+  "temata": [
+   "Rodinné a univerzální",
+   "Každodenní život"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "skola"
+ },
+ {
+  "id": "V133",
+  "otazka": "Jak dobrá je to výmluva pro učitele?",
+  "leva_hodnota": "Pětka",
+  "prava_hodnota": "Učitel uvěří",
+  "temata": [
+   "Rodinné a univerzální",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "vymluva"
+ },
+ {
+  "id": "V134",
+  "otazka": "Jak moc je to opravdový zážitek?",
+  "leva_hodnota": "Zapomenu zítra",
+  "prava_hodnota": "Budu vyprávět vnoučatům",
+  "temata": [
+   "Každodenní život"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "zazitek"
+ },
+ {
+  "id": "V135",
+  "otazka": "Jak moc tě to vyděsí v noci doma?",
+  "leva_hodnota": "Vůbec",
+  "prava_hodnota": "Volám policii",
+  "temata": [
+   "Každodenní život",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "strach"
+ },
+ {
+  "id": "V136",
+  "otazka": "Jak divné by bylo to říct nahlas v tramvaji?",
+  "leva_hodnota": "Normální věta",
+  "prava_hodnota": "Všichni se otočí",
+  "temata": [
+   "Absurdní situace",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "tramvaj"
+ },
+ {
+  "id": "V137",
+  "otazka": "Jak moc je to přijatelné v MHD?",
+  "leva_hodnota": "Naprosto v pořádku",
+  "prava_hodnota": "Celý vagon tě nesnáší",
+  "temata": [
+   "Každodenní život",
+   "Morální dilemata a názory"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 1,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "tramvaj"
+ },
+ {
+  "id": "V138",
+  "otazka": "Jak moc je to za hranou na firemním večírku?",
+  "leva_hodnota": "Naprosto v pohodě",
+  "prava_hodnota": "Výpověď druhý den",
+  "temata": [
+   "Humor a trapasy",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": false,
+  "skupina": "vecirek"
+ },
+ {
+  "id": "V139",
+  "otazka": "Jak dobrý je to tah ve stolní hře?",
+  "leva_hodnota": "Hloupost",
+  "prava_hodnota": "Geniální tah",
+  "temata": [
+   "Každodenní život",
+   "Rodinné a univerzální"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 3,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "hry"
+ },
+ {
+  "id": "V140",
+  "otazka": "Jak velká je to záhada?",
+  "leva_hodnota": "Jasně vysvětlené",
+  "prava_hodnota": "Nevyřešitelná záhada",
+  "temata": [
+   "Absurdní situace",
+   "Popkultura a internet"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 3,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "zahada"
+ },
+ {
+  "id": "V141",
+  "otazka": "Jak moc je to konspirační teorie?",
+  "leva_hodnota": "Fakt",
+  "prava_hodnota": "Alobalová čepička",
+  "temata": [
+   "Popkultura a internet",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "konspirace"
+ },
+ {
+  "id": "V142",
+  "otazka": "Jak moc to vypadá jako umění?",
+  "leva_hodnota": "Šmouha",
+  "prava_hodnota": "Do galerie",
+  "temata": [
+   "Absurdní situace",
+   "Každodenní život"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 3,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "umeni"
+ },
+ {
+  "id": "V143",
+  "otazka": "Jak by to dopadlo jako reality show?",
+  "leva_hodnota": "Nikdo nesleduje",
+  "prava_hodnota": "Hit sezóny",
+  "temata": [
+   "Popkultura a internet",
+   "Absurdní situace"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 3,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "reality"
+ },
+ {
+  "id": "V144",
+  "otazka": "Jak moc je to filmový záporák?",
+  "leva_hodnota": "Hodňoučký",
+  "prava_hodnota": "Ztělesněné zlo",
+  "temata": [
+   "Popkultura a internet"
+  ],
+  "vek": [
+   "děti",
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "zaporak"
+ },
+ {
+  "id": "V145",
+  "otazka": "Jak moc je to hlavní postava?",
+  "leva_hodnota": "Křoví v pozadí",
+  "prava_hodnota": "Hlavní hrdina",
+  "temata": [
+   "Popkultura a internet",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "postava"
+ },
+ {
+  "id": "V146",
+  "otazka": "Jak moc je to aesthetic?",
+  "leva_hodnota": "Vůbec",
+  "prava_hodnota": "Pinterest level",
+  "temata": [
+   "Popkultura a internet",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "aesthetic"
+ },
+ {
+  "id": "V147",
+  "otazka": "Jak moc je to influencerská věc?",
+  "leva_hodnota": "Normální život",
+  "prava_hodnota": "Sponzorovaný obsah",
+  "temata": [
+   "Popkultura a internet",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "influencer"
+ },
+ {
+  "id": "V148",
+  "otazka": "Jak vlivný je ten vynález pro lidstvo?",
+  "leva_hodnota": "Zbytečnost",
+  "prava_hodnota": "Změnil svět",
+  "temata": [
+   "Každodenní život",
+   "Rodinné a univerzální"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let",
+   "smíšené generace"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "rodina",
+   "univerzalni"
+  ],
+  "obtiznost": 3,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "vynalez"
+ },
+ {
+  "id": "V149",
+  "otazka": "Jak dlouho bys to vydržel(a) bez telefonu?",
+  "leva_hodnota": "Ani minutu",
+  "prava_hodnota": "Klidně měsíc",
+  "temata": [
+   "Generace 20–30 let",
+   "Každodenní život"
+  ],
+  "vek": [
+   "teenageři",
+   "dospělí",
+   "20–30 let"
+  ],
+  "vhodne_pro": [
+   "kamaradi",
+   "univerzalni"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": false,
+  "skupina": "telefon"
+ },
+ {
+  "id": "V150",
+  "otazka": "Jak lechtivé to je?",
+  "leva_hodnota": "Úplně nevinné",
+  "prava_hodnota": "Hodně lechtivé",
+  "temata": [
+   "Pikantní 18+"
+  ],
+  "vek": [
+   "dospělí"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": true,
+  "skupina": "pikantni"
+ },
+ {
+  "id": "V151",
+  "otazka": "Jak odvážné je to v ložnici?",
+  "leva_hodnota": "Klasika",
+  "prava_hodnota": "Hodně odvážné",
+  "temata": [
+   "Pikantní 18+"
+  ],
+  "vek": [
+   "dospělí"
+  ],
+  "vhodne_pro": [
+   "pary"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": true,
+  "skupina": "pikantni"
+ },
+ {
+  "id": "V152",
+  "otazka": "Jak sexy je to oblečení?",
+  "leva_hodnota": "Pyžamo po babičce",
+  "prava_hodnota": "Neodolatelné",
+  "temata": [
+   "Pikantní 18+",
+   "Vztahy a randění"
+  ],
+  "vek": [
+   "dospělí"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": true,
+  "skupina": "pikantni"
+ },
+ {
+  "id": "V153",
+  "otazka": "Jak trapné je to po společné noci?",
+  "leva_hodnota": "Úplně v pohodě",
+  "prava_hodnota": "Utíkám oknem",
+  "temata": [
+   "Pikantní 18+",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "dospělí"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": true,
+  "skupina": "pikantni"
+ },
+ {
+  "id": "V154",
+  "otazka": "Jak dobrá je to úvodní věta na seznamce s jasným úmyslem?",
+  "leva_hodnota": "Odpudivé",
+  "prava_hodnota": "Funguje to",
+  "temata": [
+   "Pikantní 18+",
+   "Generace 20–30 let"
+  ],
+  "vek": [
+   "dospělí"
+  ],
+  "vhodne_pro": [
+   "kamaradi"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": true,
+  "skupina": "pikantni"
+ },
+ {
+  "id": "V155",
+  "otazka": "Jak moc je to fetiš?",
+  "leva_hodnota": "Zcela běžné",
+  "prava_hodnota": "Velmi specifické",
+  "temata": [
+   "Pikantní 18+"
+  ],
+  "vek": [
+   "dospělí"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi"
+  ],
+  "obtiznost": 3,
+  "herni_potencial": 4,
+  "adult_only": true,
+  "skupina": "pikantni"
+ },
+ {
+  "id": "V156",
+  "otazka": "Jak moc je to lepší než sex?",
+  "leva_hodnota": "Nic se nevyrovná",
+  "prava_hodnota": "Lepší než sex",
+  "temata": [
+   "Pikantní 18+",
+   "Humor a trapasy"
+  ],
+  "vek": [
+   "dospělí"
+  ],
+  "vhodne_pro": [
+   "pary",
+   "kamaradi"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 5,
+  "adult_only": true,
+  "skupina": "pikantni"
+ },
+ {
+  "id": "V157",
+  "otazka": "Jak riskantní je to místo na rande naslepo?",
+  "leva_hodnota": "Bezpečné",
+  "prava_hodnota": "Hodně riskantní",
+  "temata": [
+   "Pikantní 18+",
+   "Vztahy a randění"
+  ],
+  "vek": [
+   "dospělí"
+  ],
+  "vhodne_pro": [
+   "kamaradi"
+  ],
+  "obtiznost": 2,
+  "herni_potencial": 4,
+  "adult_only": true,
+  "skupina": "pikantni"
+ }
+]
