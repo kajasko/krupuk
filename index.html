@@ -235,6 +235,21 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .bar.home .btn.p{background:#01543f;color:#fff;box-shadow:0 6px 0 rgba(1,84,63,.22)}
 .bar.home .btn.out{border-color:#01543f;color:#01543f;background:rgba(255,255,255,.55)}
 .bar.home .btn{font-family:Fredoka,Nunito,sans-serif;font-weight:600}
+/* proti posouvání do strany na mobilu */
+html,body{max-width:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+#app{width:100%;min-width:0;overflow-x:clip}
+.full{overflow-x:hidden}
+.full>.in{min-width:0}
+.row>.btn,.row>*{min-width:0}
+.row>.btn{padding-left:10px;padding-right:10px}
+.row:has(>.seg){flex-wrap:wrap}.row>.seg{flex:1 1 140px}
+.discname{max-width:100%;font-size:clamp(34px,11vw,72px);overflow-wrap:anywhere}
+.vbar,.vticks{margin-left:16px;margin-right:16px}
+img,svg,canvas{max-width:100%}
+.names .name,.chip{max-width:100%;overflow-wrap:anywhere}
+.seg{min-width:0;max-width:100%}.seg button{min-width:0;white-space:normal;line-height:1.15;padding-left:3px;padding-right:3px}
+@media (max-width:360px){.seg button{font-size:15px}}
 </style>
 </head>
 <body>
@@ -3076,7 +3091,7 @@ function mvzSetupHTML(){
  <div style="margin-top:8px">${MS.endBy==='rounds'?seg([5,10,15],'rounds',v=>v+' kol'):seg([10,20,30],'target',v=>v+' bodů')}</div>
  <p class="mut small" style="text-align:center;margin-top:8px">${MS.men.length} mužů · ${MS.women.length} žen · ${pf} ženských a ${pm} mužských pojmů</p>
  <details><summary>⚙️ Pokročilé nastavení</summary>
-  <h3 style="margin-top:4px">Obtížnost slov</h3>${seg(['mix',1,2,3],'diff',v=>({mix:'Kombinovaná',1:'Lehká',2:'Střední',3:'Těžká'})[v])}
+  <h3 style="margin-top:4px">Obtížnost slov</h3>${seg(['mix',1,2,3],'diff',v=>({mix:'Mix',1:'Lehká',2:'Střední',3:'Těžká'})[v])}
   <h3>Čas na tah</h3>${seg([45,60,90],'tStd',v=>v+' s')}
   <h3>Zvuk a vibrace</h3><div class="row">${seg([true,false],'sound',v=>v?'🔊 Zvuk':'🔇')}${seg([true,false],'vibrate',v=>v?'📳 Vibrace':'Bez vibrací')}</div>
   <h3>Vlastní slova – pro muže (ženské pojmy)</h3><textarea class="ta" placeholder="Jedno slovo na řádek" oninput="MS.custom.f=this.value;mssave()">${esc(MS.custom.f)}</textarea>
