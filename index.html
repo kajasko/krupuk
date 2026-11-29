@@ -190,6 +190,7 @@ input[type=text]{-webkit-user-select:text;user-select:text}
 .res-ok{background:var(--ok)!important;color:#08301f!important}.res-skip{background:#ffc9bf!important;color:#7a1d0e!important}.res-foul{background:#ffe08a!important;color:#6b4a00!important}
 .rules2{max-width:400px;font-weight:700;font-size:14px;opacity:.8}.rules2 summary{color:#1d2340;padding:6px}
 .btn2{flex-direction:column;gap:0;min-height:78px;min-width:0}.btn2 .op{font-size:14px}
+.chip{display:inline-flex;align-items:center}.chip.hw{gap:6px;background:var(--bg2)}.chip.hw small{font-size:12px;font-weight:800;opacity:.55}
 </style>
 </head>
 <body>
@@ -986,8 +987,8 @@ function mStatsHTML(){const s=mStats();
  ${s.best?`<div class="card" style="margin-bottom:10px">🏅 Nejlepší vysvětlující: <b>${esc(s.best.n)}</b> (${s.best.pts>0?'+':''}${s.best.pts} b.)</div>`:''}
  <h3>Hráči – standardní tahy</h3><div class="card list">${s.players.filter(p=>p.turns).map(p=>`<div class="it"><span class="dot" style="background:${MT[p.t].c}"></span><b class="grow">${esc(p.n)}</b><span class="small mut">${p.ok}✓ ${p.skip}↷ ${p.foul}⚠ · max ${p.max} · ${avg(p.ms)}</span><b style="min-width:34px;text-align:right">${p.pts}</b></div>`).join('')||'<p class="mut">Zatím nic.</p>'}</div>
  <h3>Hráči – bonusové pokusy</h3><div class="card list">${s.players.filter(p=>p.bOk+p.bFail).map(p=>`<div class="it"><span class="dot" style="background:${MT[p.t].c}"></span><b class="grow">${esc(p.n)}</b><span>${p.bOk} ✓ · ${p.bFail} ✗</span></div>`).join('')||'<p class="mut small">Zatím žádný bonus.</p>'}</div>
- <h3>Nejobtížnější slova</h3><div class="card">${s.miss.length||s.slow.length?[...s.miss.map(h=>`<span class="chip">${esc(h.w)} · ${h.why}</span>`),...s.slow.map(h=>`<span class="chip">${esc(h.w)} · ${(h.ms/1000).toFixed(0)} s</span>`)].join(' '):'<span class="mut small">Zatím nic.</span>'}</div>
- <h3>Historie tahů (klepnutím opravíš)</h3><div class="card list">${M.turns.map((r,ti)=>`<div class="it" style="flex-wrap:wrap"><b style="width:100%">${MT[r.team].n} · ${esc(r.player)} · kolo ${r.round}: ${mPts(Object.assign({},r,{bonus:null}),r.team)}</b>${r.words.map((w,wi)=>`<span class="chip res-${w.res}" onclick="mFix(${ti},${wi})">${esc(w.w)}</span>`).join(' ')}${r.bonus&&r.bonus.res?`<span class="chip res-${r.bonus.res==='ok'?'ok':'skip'}" onclick="mFix(${ti},'b')">bonus ${MT[r.bonus.team].n}: ${esc(r.bonus.w)}</span>`:''}</div>`).reverse().join('')||'<p class="mut small">Zatím nic.</p>'}</div>`}
+ <h3>Nejobtížnější slova</h3><div class="card chips">${s.miss.length||s.slow.length?[...s.miss.map(h=>`<span class="chip hw">${esc(h.w)}<small>${h.why}</small></span>`),...s.slow.map(h=>`<span class="chip hw">${esc(h.w)}<small>${(h.ms/1000).toFixed(0)} s</small></span>`)].join(' '):'<span class="mut small">Zatím nic.</span>'}</div>
+ <h3>Historie tahů (klepnutím opravíš)</h3><div class="card list">${M.turns.map((r,ti)=>`<div class="it" style="flex-wrap:wrap;gap:6px"><b style="width:100%">${MT[r.team].n} · ${esc(r.player)} · kolo ${r.round}: ${mPts(Object.assign({},r,{bonus:null}),r.team)}</b>${r.words.map((w,wi)=>`<span class="chip res-${w.res}" onclick="mFix(${ti},${wi})">${esc(w.w)}</span>`).join(' ')}${r.bonus&&r.bonus.res?`<span class="chip res-${r.bonus.res==='ok'?'ok':'skip'}" onclick="mFix(${ti},'b')">bonus ${MT[r.bonus.team].n}: ${esc(r.bonus.w)}</span>`:''}</div>`).reverse().join('')||'<p class="mut small">Zatím nic.</p>'}</div>`}
 
 // ---------- obrazovky ----------
 function mvzSetupHTML(){
