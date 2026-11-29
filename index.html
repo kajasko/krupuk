@@ -229,7 +229,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 .homebg{position:fixed;inset:0;z-index:0;background:#fdf6ed;pointer-events:none;overflow:hidden}
 .blob{position:absolute}.blob.b1{top:0;left:0;width:min(52vw,300px)}.blob.b2{top:15%;right:0;width:min(28vw,170px)}.blob.b3{bottom:0;right:0;width:min(60vw,340px)}
 .home .homelogo{width:min(76vw,330px);height:auto;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 78%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 78%,transparent 100%)}
-.wordmark{font-family:Fredoka,Nunito,ui-rounded,system-ui,sans-serif;font-weight:700;font-size:clamp(72px,21vw,104px);line-height:1;letter-spacing:-1px;color:#01543f;margin-top:4px}
+.wordmark{margin:6px 0 0;line-height:0}.wordmark img{width:min(72vw,320px);height:auto}
 .hometag{font-family:Fredoka,Nunito,ui-rounded,sans-serif;font-weight:600;font-size:20px;line-height:1.35;color:#1d2340;margin-top:14px;max-width:340px}
 .squiggle{margin-top:14px}
 .bar.home .btn.p{background:#01543f;color:#fff;box-shadow:0 6px 0 rgba(1,84,63,.22)}
@@ -2257,7 +2257,7 @@ function render(){stopTick();if(view==='game'&&!G)view='home';
 function homeHTML(){const can=(G&&G.phase!=='over')||(M&&M.phase!=='over')||(V&&V.phase!=='over')||(Z&&Z.phase!=='over');
  return `<div class="homebg" aria-hidden="true"><svg class="blob b1" viewBox="0 0 200 200"><path d="M0 0h190c6 40-20 62-52 70-30 8-40 34-58 60-20 28-52 40-80 30z" fill="#acecdf"/></svg><svg class="blob b2" viewBox="0 0 200 200"><path d="M200 20c-40 0-70 20-74 56-4 34 26 52 30 84 3 24 22 40 44 40z" fill="#e9cdfd"/></svg><svg class="blob b3" viewBox="0 0 200 200"><path d="M200 60c-40-8-80 6-100 40-16 28-60 40-100 100h200z" fill="#fde395"/></svg></div>
  <div class="hero home" style="gap:2px"><img class="homelogo pop" src="icons/home-art.jpg" alt="" width="572" height="515">
- <div class="wordmark">krupuk</div>
+ <h1 class="wordmark"><img src="icons/wordmark.png" alt="krupuk" width="972" height="318"></h1>
  <p class="hometag">Párty hry na jeden telefon.<br>Kreslete, hádejte, poznávejte se.</p>
  <svg class="squiggle" width="140" height="20" viewBox="0 0 140 20"><path d="M4 12q16-12 32 0t32 0 32 0 32 0" stroke="#fcc204" stroke-width="6" fill="none" stroke-linecap="round"/></svg></div>
  <div class="bar home">${can?`<div class="row"><button class="btn p" onclick="contGame()">Pokračovat →</button><button class="btn out" onclick="view='mode';render()">Nová hra</button></div>`:`<button class="btn p" style="width:100%" onclick="view='mode';render()">▶ Hrát</button>`}${installHintHTML()}</div>${installSheet?installSheetHTML():''}`}
