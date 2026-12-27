@@ -1,0 +1,1769 @@
+[
+ {
+  "id": "auto_001",
+  "film": "Tři oříšky pro Popelku",
+  "taky": [],
+  "pisnicka": "Kdepak, ty ptáčku, hnízdo máš",
+  "interpret": "Karel Gott",
+  "rok": 1973,
+  "balicek": "cz",
+  "obtiznost": 1,
+  "napoveda": "Zimní pohádka, bez které nejsou Vánoce. Důležitou roli hraje sova."
+ },
+ {
+  "id": "auto_002",
+  "film": "Noc na Karlštejně",
+  "taky": [],
+  "pisnicka": "Lásko má, já stůňu",
+  "interpret": "Helena Vondráčková",
+  "rok": 1973,
+  "balicek": "cz",
+  "obtiznost": 1,
+  "napoveda": "Na jeden hrad nesmějí ženy. Císařovně se to nelíbí."
+ },
+ {
+  "id": "auto_003",
+  "film": "Šíleně smutná princezna",
+  "taky": [],
+  "pisnicka": "Miluju a maluju",
+  "interpret": "Václav Neckář",
+  "rok": 1968,
+  "balicek": "cz",
+  "obtiznost": 1,
+  "napoveda": "Dva králové chtějí svatbu, jejich děti chtějí všechno, jen ne tu."
+ },
+ {
+  "id": "auto_004",
+  "film": "Starci na chmelu",
+  "taky": [],
+  "pisnicka": "Milenci v texaskách",
+  "interpret": "Josef Zíma a Karel Štědrý",
+  "rok": 1964,
+  "balicek": "cz",
+  "obtiznost": 2,
+  "napoveda": "Studenti na brigádě, první láska a tři kytaristi."
+ },
+ {
+  "id": "auto_005",
+  "film": "Limonádový Joe",
+  "taky": [
+   "Limonádový Joe aneb Koňská opera"
+  ],
+  "pisnicka": "Sou fár tu jú áj mej",
+  "interpret": "Karel Gott",
+  "rok": 1964,
+  "balicek": "cz",
+  "obtiznost": 2,
+  "napoveda": "Český western, kde hrdina nepije alkohol."
+ },
+ {
+  "id": "auto_006",
+  "film": "Rebelové",
+  "taky": [],
+  "pisnicka": "Pátá",
+  "interpret": "Helena Vondráčková",
+  "rok": 2001,
+  "balicek": "cz",
+  "obtiznost": 2,
+  "napoveda": "Muzikál o maturantkách a třech vojácích v roce 1968."
+ },
+ {
+  "id": "auto_007",
+  "film": "Šakalí léta",
+  "taky": [],
+  "pisnicka": "Jednou mi fotr povídá",
+  "interpret": "Jan Kalousek",
+  "rok": 1993,
+  "balicek": "cz",
+  "obtiznost": 2,
+  "napoveda": "Do Dejvic padesátých let vtrhne rokenrol."
+ },
+ {
+  "id": "auto_008",
+  "film": "Pelíšky",
+  "taky": [],
+  "pisnicka": "Slunečný hrob",
+  "interpret": "Blue Effect",
+  "rok": 1999,
+  "balicek": "cz",
+  "obtiznost": 2,
+  "napoveda": "Dvě rodiny v jedné vile, Vánoce a plastové lžičky."
+ },
+ {
+  "id": "auto_009",
+  "film": "Tři veteráni",
+  "taky": [],
+  "pisnicka": "Není nutno",
+  "interpret": "Zdeněk Svěrák a Jaroslav Uhlíř",
+  "rok": 1983,
+  "balicek": "cz",
+  "obtiznost": 1,
+  "napoveda": "Vysloužilí vojáci dostanou od skřítků kouzelné dárky."
+ },
+ {
+  "id": "auto_010",
+  "film": "Princové jsou na draka",
+  "taky": [],
+  "pisnicka": "Dělání",
+  "interpret": "Zdeněk Svěrák a Jaroslav Uhlíř",
+  "rok": 1980,
+  "balicek": "cz",
+  "obtiznost": 2,
+  "napoveda": "Televizní pohádka, ve které se princové učí pracovat."
+ },
+ {
+  "id": "auto_011",
+  "film": "Dívka na koštěti",
+  "taky": [],
+  "pisnicka": "Saxana",
+  "interpret": "Petra Černocká",
+  "rok": 1971,
+  "balicek": "cz",
+  "obtiznost": 1,
+  "napoveda": "Studentka čarodějnické školy uteče do světa lidí."
+ },
+ {
+  "id": "auto_012",
+  "film": "Pyšná princezna",
+  "taky": [],
+  "pisnicka": "Rozvíjej se, poupátko",
+  "interpret": "",
+  "rok": 1952,
+  "balicek": "cz",
+  "obtiznost": 1,
+  "napoveda": "Král Miroslav se vydává za zahradníka."
+ },
+ {
+  "id": "auto_013",
+  "film": "Discopříběh",
+  "taky": [],
+  "pisnicka": "Discopříběh",
+  "interpret": "Michal David",
+  "rok": 1987,
+  "balicek": "cz",
+  "obtiznost": 2,
+  "napoveda": "Plzeňský učeň, jeho táta a hodně tancování."
+ },
+ {
+  "id": "auto_014",
+  "film": "Kouř",
+  "taky": [],
+  "pisnicka": "Je to fajn",
+  "interpret": "",
+  "rok": 1990,
+  "balicek": "cz",
+  "obtiznost": 3,
+  "napoveda": "Mladý inženýr nastoupí do zaprášené továrny. Hodně se tam zpívá."
+ },
+ {
+  "id": "auto_015",
+  "film": "Tmavomodrý svět",
+  "taky": [],
+  "pisnicka": "Tmavomodrý svět",
+  "interpret": "Jaroslav Ježek",
+  "rok": 2001,
+  "balicek": "cz",
+  "obtiznost": 2,
+  "napoveda": "Čeští letci v britské armádě."
+ },
+ {
+  "id": "auto_016",
+  "film": "Titanic",
+  "taky": [],
+  "pisnicka": "My Heart Will Go On",
+  "interpret": "Céline Dion",
+  "rok": 1997,
+  "balicek": "hity",
+  "obtiznost": 1,
+  "napoveda": "Velká láska, ledovec a málo místa na dveřích."
+ },
+ {
+  "id": "auto_017",
+  "film": "Osobní strážce",
+  "taky": [
+   "The Bodyguard"
+  ],
+  "pisnicka": "I Will Always Love You",
+  "interpret": "Whitney Houston",
+  "rok": 1992,
+  "balicek": "hity",
+  "obtiznost": 1,
+  "napoveda": "Kevin Costner hlídá slavnou zpěvačku."
+ },
+ {
+  "id": "auto_018",
+  "film": "Krotitelé duchů",
+  "taky": [
+   "Ghostbusters"
+  ],
+  "pisnicka": "Ghostbusters",
+  "interpret": "Ray Parker Jr.",
+  "rok": 1984,
+  "balicek": "hity",
+  "obtiznost": 1,
+  "napoveda": "Čtyři chlapi s vysavači na zádech uklízejí New York."
+ },
+ {
+  "id": "auto_019",
+  "film": "Rocky III",
+  "taky": [
+   "Rocky"
+  ],
+  "pisnicka": "Eye of the Tiger",
+  "interpret": "Survivor",
+  "rok": 1982,
+  "balicek": "hity",
+  "obtiznost": 1,
+  "napoveda": "Třetí díl o boxerovi z Filadelfie."
+ },
+ {
+  "id": "auto_020",
+  "film": "Top Gun",
+  "taky": [],
+  "pisnicka": "Danger Zone",
+  "interpret": "Kenny Loggins",
+  "rok": 1986,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Tom Cruise, stíhačky a plážový volejbal."
+ },
+ {
+  "id": "auto_021",
+  "film": "Hříšný tanec",
+  "taky": [
+   "Dirty Dancing"
+  ],
+  "pisnicka": "(I've Had) The Time of My Life",
+  "interpret": "Bill Medley & Jennifer Warnes",
+  "rok": 1987,
+  "balicek": "hity",
+  "obtiznost": 1,
+  "napoveda": "Letní tábor pro dospělé a jedna slavná zvedačka."
+ },
+ {
+  "id": "auto_022",
+  "film": "Flashdance",
+  "taky": [],
+  "pisnicka": "Flashdance... What a Feeling",
+  "interpret": "Irene Cara",
+  "rok": 1983,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Přes den svářečka, večer tanečnice."
+ },
+ {
+  "id": "auto_023",
+  "film": "Footloose",
+  "taky": [
+   "Footloose: Tanec zakázán"
+  ],
+  "pisnicka": "Footloose",
+  "interpret": "Kenny Loggins",
+  "rok": 1984,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Městečko, kde se nesmí tancovat, a jeden kluk, kterému to vadí."
+ },
+ {
+  "id": "auto_024",
+  "film": "Návrat do budoucnosti",
+  "taky": [
+   "Back to the Future"
+  ],
+  "pisnicka": "The Power of Love",
+  "interpret": "Huey Lewis & The News",
+  "rok": 1985,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "DeLorean, blesk a věžní hodiny."
+ },
+ {
+  "id": "auto_025",
+  "film": "Pretty Woman",
+  "taky": [],
+  "pisnicka": "Oh, Pretty Woman",
+  "interpret": "Roy Orbison",
+  "rok": 1990,
+  "balicek": "hity",
+  "obtiznost": 1,
+  "napoveda": "Julia Roberts jde nakupovat na Rodeo Drive."
+ },
+ {
+  "id": "auto_026",
+  "film": "Muži v černém",
+  "taky": [
+   "Men in Black"
+  ],
+  "pisnicka": "Men in Black",
+  "interpret": "Will Smith",
+  "rok": 1997,
+  "balicek": "hity",
+  "obtiznost": 1,
+  "napoveda": "Tajní agenti, mimozemšťani a tmavé brýle."
+ },
+ {
+  "id": "auto_027",
+  "film": "Armageddon",
+  "taky": [],
+  "pisnicka": "I Don't Want to Miss a Thing",
+  "interpret": "Aerosmith",
+  "rok": 1998,
+  "balicek": "hity",
+  "obtiznost": 1,
+  "napoveda": "Ropaři letí zachránit Zemi před asteroidem."
+ },
+ {
+  "id": "auto_028",
+  "film": "8. míle",
+  "taky": [
+   "8 Mile"
+  ],
+  "pisnicka": "Lose Yourself",
+  "interpret": "Eminem",
+  "rok": 2002,
+  "balicek": "hity",
+  "obtiznost": 1,
+  "napoveda": "Bílý raper z Detroitu a souboje na pódiu."
+ },
+ {
+  "id": "auto_029",
+  "film": "Duch",
+  "taky": [
+   "Ghost"
+  ],
+  "pisnicka": "Unchained Melody",
+  "interpret": "The Righteous Brothers",
+  "rok": 1990,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Slavná scéna u hrnčířského kruhu."
+ },
+ {
+  "id": "auto_030",
+  "film": "Robin Hood: Král zbojníků",
+  "taky": [
+   "Robin Hood"
+  ],
+  "pisnicka": "(Everything I Do) I Do It for You",
+  "interpret": "Bryan Adams",
+  "rok": 1991,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Kevin Costner bohatým bere a chudým dává."
+ },
+ {
+  "id": "auto_031",
+  "film": "Horečka sobotní noci",
+  "taky": [
+   "Saturday Night Fever"
+  ],
+  "pisnicka": "Stayin' Alive",
+  "interpret": "Bee Gees",
+  "rok": 1977,
+  "balicek": "hity",
+  "obtiznost": 1,
+  "napoveda": "John Travolta v bílém obleku na svítícím parketu."
+ },
+ {
+  "id": "auto_032",
+  "film": "Pulp Fiction",
+  "taky": [
+   "Pulp Fiction: Historky z podsvětí"
+  ],
+  "pisnicka": "Misirlou",
+  "interpret": "Dick Dale & His Del-Tones",
+  "rok": 1994,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Tarantino, tajemný kufřík a dva nájemní vrazi."
+ },
+ {
+  "id": "auto_033",
+  "film": "Skyfall",
+  "taky": [
+   "James Bond Skyfall"
+  ],
+  "pisnicka": "Skyfall",
+  "interpret": "Adele",
+  "rok": 2012,
+  "balicek": "hity",
+  "obtiznost": 1,
+  "napoveda": "Tajný agent se vrací do domu svého dětství."
+ },
+ {
+  "id": "auto_034",
+  "film": "Goldfinger",
+  "taky": [
+   "James Bond Goldfinger"
+  ],
+  "pisnicka": "Goldfinger",
+  "interpret": "Shirley Bassey",
+  "rok": 1964,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Tajný agent proti padouchovi posedlému zlatem."
+ },
+ {
+  "id": "auto_035",
+  "film": "Nebezpečné myšlenky",
+  "taky": [
+   "Dangerous Minds"
+  ],
+  "pisnicka": "Gangsta's Paradise",
+  "interpret": "Coolio",
+  "rok": 1995,
+  "balicek": "hity",
+  "obtiznost": 3,
+  "napoveda": "Bývalá mariňačka učí problémovou třídu."
+ },
+ {
+  "id": "auto_036",
+  "film": "Snídaně u Tiffanyho",
+  "taky": [
+   "Breakfast at Tiffany's"
+  ],
+  "pisnicka": "Moon River",
+  "interpret": "Audrey Hepburn",
+  "rok": 1961,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Malé černé, perly a výloha klenotnictví."
+ },
+ {
+  "id": "auto_037",
+  "film": "Casablanca",
+  "taky": [],
+  "pisnicka": "As Time Goes By",
+  "interpret": "Dooley Wilson",
+  "rok": 1942,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Válečná romance v Rickově baru."
+ },
+ {
+  "id": "auto_038",
+  "film": "Absolvent",
+  "taky": [
+   "The Graduate"
+  ],
+  "pisnicka": "Mrs. Robinson",
+  "interpret": "Simon & Garfunkel",
+  "rok": 1967,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Mladý Dustin Hoffman a starší sousedka."
+ },
+ {
+  "id": "auto_039",
+  "film": "Butch Cassidy a Sundance Kid",
+  "taky": [],
+  "pisnicka": "Raindrops Keep Fallin' on My Head",
+  "interpret": "B.J. Thomas",
+  "rok": 1969,
+  "balicek": "hity",
+  "obtiznost": 3,
+  "napoveda": "Dva bandité, Newman a Redford. A jízda na kole."
+ },
+ {
+  "id": "auto_040",
+  "film": "Čtyři svatby a jeden pohřeb",
+  "taky": [],
+  "pisnicka": "Love Is All Around",
+  "interpret": "Wet Wet Wet",
+  "rok": 1994,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Hugh Grant pořád chodí pozdě na obřady."
+ },
+ {
+  "id": "auto_041",
+  "film": "Notting Hill",
+  "taky": [],
+  "pisnicka": "When You Say Nothing at All",
+  "interpret": "Ronan Keating",
+  "rok": 1999,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Majitel knihkupectví a slavná herečka v Londýně."
+ },
+ {
+  "id": "auto_042",
+  "film": "Láska nebeská",
+  "taky": [
+   "Love Actually"
+  ],
+  "pisnicka": "Christmas Is All Around",
+  "interpret": "Billy Mack",
+  "rok": 2003,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Hodně propletených příběhů před Vánocemi v Londýně."
+ },
+ {
+  "id": "auto_043",
+  "film": "Rychle a zběsile 7",
+  "taky": [
+   "Rychle a zběsile"
+  ],
+  "pisnicka": "See You Again",
+  "interpret": "Wiz Khalifa feat. Charlie Puth",
+  "rok": 2015,
+  "balicek": "hity",
+  "obtiznost": 1,
+  "napoveda": "Auta skáčou mezi mrakodrapy. Rozloučení s Paulem Walkerem."
+ },
+ {
+  "id": "auto_044",
+  "film": "Zrodila se hvězda",
+  "taky": [
+   "A Star Is Born"
+  ],
+  "pisnicka": "Shallow",
+  "interpret": "Lady Gaga & Bradley Cooper",
+  "rok": 2018,
+  "balicek": "hity",
+  "obtiznost": 1,
+  "napoveda": "Stárnoucí rocker objeví talentovanou zpěvačku."
+ },
+ {
+  "id": "auto_045",
+  "film": "Strážci Galaxie",
+  "taky": [
+   "Guardians of the Galaxy"
+  ],
+  "pisnicka": "Hooked on a Feeling",
+  "interpret": "Blue Swede",
+  "rok": 2014,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Vesmírná parta s mývalem, stromem a starým walkmanem."
+ },
+ {
+  "id": "auto_046",
+  "film": "Twilight sága: Rozbřesk – 1. část",
+  "taky": [
+   "Twilight",
+   "Stmívání",
+   "Rozbřesk"
+  ],
+  "pisnicka": "A Thousand Years",
+  "interpret": "Christina Perri",
+  "rok": 2011,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Svatba, na které je ženich o hodně starší, než vypadá."
+ },
+ {
+  "id": "auto_047",
+  "film": "Padesát odstínů šedi",
+  "taky": [
+   "Fifty Shades of Grey"
+  ],
+  "pisnicka": "Love Me Like You Do",
+  "interpret": "Ellie Goulding",
+  "rok": 2015,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Studentka udělá rozhovor s miliardářem."
+ },
+ {
+  "id": "auto_048",
+  "film": "Barbie",
+  "taky": [],
+  "pisnicka": "What Was I Made For?",
+  "interpret": "Billie Eilish",
+  "rok": 2023,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Dokonalý růžový svět dostane trhlinu."
+ },
+ {
+  "id": "auto_049",
+  "film": "Top Gun: Maverick",
+  "taky": [
+   "Top Gun 2"
+  ],
+  "pisnicka": "Hold My Hand",
+  "interpret": "Lady Gaga",
+  "rok": 2022,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Tom Cruise se po letech vrací do kokpitu."
+ },
+ {
+  "id": "auto_050",
+  "film": "Velký Gatsby",
+  "taky": [
+   "The Great Gatsby"
+  ],
+  "pisnicka": "Young and Beautiful",
+  "interpret": "Lana Del Rey",
+  "rok": 2013,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Leonardo DiCaprio pořádá obří večírky kvůli jedné ženě."
+ },
+ {
+  "id": "auto_051",
+  "film": "Deník Bridget Jonesové",
+  "taky": [
+   "Bridget Jones"
+  ],
+  "pisnicka": "It's Raining Men",
+  "interpret": "Geri Halliwell",
+  "rok": 2001,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Londýňanka počítá kalorie a vybírá mezi dvěma muži."
+ },
+ {
+  "id": "auto_052",
+  "film": "Blues Brothers",
+  "taky": [
+   "Bratři Bluesovi"
+  ],
+  "pisnicka": "Everybody Needs Somebody to Love",
+  "interpret": "The Blues Brothers",
+  "rok": 1980,
+  "balicek": "hity",
+  "obtiznost": 2,
+  "napoveda": "Dva bratři v černém mají poslání od Boha."
+ },
+ {
+  "id": "auto_053",
+  "film": "Waynův svět",
+  "taky": [
+   "Wayne's World"
+  ],
+  "pisnicka": "Bohemian Rhapsody",
+  "interpret": "Queen",
+  "rok": 1992,
+  "balicek": "hity",
+  "obtiznost": 3,
+  "napoveda": "Dva kamarádi vysílají ze sklepa. Slavná scéna je v autě."
+ },
+ {
+  "id": "auto_054",
+  "film": "Klub rváčů",
+  "taky": [
+   "Fight Club"
+  ],
+  "pisnicka": "Where Is My Mind?",
+  "interpret": "Pixies",
+  "rok": 1999,
+  "balicek": "hity",
+  "obtiznost": 3,
+  "napoveda": "O prvním pravidle se nemluví."
+ },
+ {
+  "id": "auto_055",
+  "film": "Matrix",
+  "taky": [
+   "The Matrix"
+  ],
+  "pisnicka": "Wake Up",
+  "interpret": "Rage Against the Machine",
+  "rok": 1999,
+  "balicek": "hity",
+  "obtiznost": 3,
+  "napoveda": "Červená, nebo modrá pilulka?"
+ },
+ {
+  "id": "auto_056",
+  "film": "Trainspotting",
+  "taky": [],
+  "pisnicka": "Born Slippy",
+  "interpret": "Underworld",
+  "rok": 1996,
+  "balicek": "hity",
+  "obtiznost": 3,
+  "napoveda": "Parta z Edinburghu a nejhorší záchod ve Skotsku."
+ },
+ {
+  "id": "auto_057",
+  "film": "Policajt v Beverly Hills",
+  "taky": [
+   "Beverly Hills Cop"
+  ],
+  "pisnicka": "Axel F",
+  "interpret": "Harold Faltermeyer",
+  "rok": 1984,
+  "balicek": "hity",
+  "obtiznost": 1,
+  "napoveda": "Eddie Murphy z Detroitu vyšetřuje mezi boháči."
+ },
+ {
+  "id": "auto_058",
+  "film": "Já, padouch 2",
+  "taky": [
+   "Despicable Me 2"
+  ],
+  "pisnicka": "Happy",
+  "interpret": "Pharrell Williams",
+  "rok": 2013,
+  "balicek": "ani",
+  "obtiznost": 1,
+  "napoveda": "Bývalý zloduch, tři holčičky a žlutí pomocníci."
+ },
+ {
+  "id": "auto_059",
+  "film": "Ledové království",
+  "taky": [
+   "Frozen"
+  ],
+  "pisnicka": "Let It Go (česky Najednou)",
+  "interpret": "Idina Menzel",
+  "rok": 2013,
+  "balicek": "ani",
+  "obtiznost": 1,
+  "napoveda": "Dvě sestry, jedna zmrazí, na co sáhne."
+ },
+ {
+  "id": "auto_060",
+  "film": "Lví král",
+  "taky": [
+   "The Lion King"
+  ],
+  "pisnicka": "Hakuna Matata",
+  "interpret": "",
+  "rok": 1994,
+  "balicek": "ani",
+  "obtiznost": 1,
+  "napoveda": "Malý následník trůnu uteče k surikatě a praseti."
+ },
+ {
+  "id": "auto_061",
+  "film": "Aladin",
+  "taky": [
+   "Aladdin"
+  ],
+  "pisnicka": "A Whole New World",
+  "interpret": "Brad Kane & Lea Salonga",
+  "rok": 1992,
+  "balicek": "ani",
+  "obtiznost": 1,
+  "napoveda": "Tři přání a létající koberec."
+ },
+ {
+  "id": "auto_062",
+  "film": "Kráska a zvíře",
+  "taky": [
+   "Beauty and the Beast"
+  ],
+  "pisnicka": "Beauty and the Beast",
+  "interpret": "Céline Dion & Peabo Bryson",
+  "rok": 1991,
+  "balicek": "ani",
+  "obtiznost": 2,
+  "napoveda": "Mluvící svícen a konvice, začarovaný princ."
+ },
+ {
+  "id": "auto_063",
+  "film": "Malá mořská víla",
+  "taky": [
+   "The Little Mermaid"
+  ],
+  "pisnicka": "Under the Sea",
+  "interpret": "Samuel E. Wright",
+  "rok": 1989,
+  "balicek": "ani",
+  "obtiznost": 2,
+  "napoveda": "Dá svůj hlas za nohy."
+ },
+ {
+  "id": "auto_064",
+  "film": "Toy Story: Příběh hraček",
+  "taky": [
+   "Toy Story"
+  ],
+  "pisnicka": "You've Got a Friend in Me",
+  "interpret": "Randy Newman",
+  "rok": 1995,
+  "balicek": "ani",
+  "obtiznost": 2,
+  "napoveda": "Kovboj a vesmírný strážce soupeří o jednoho kluka."
+ },
+ {
+  "id": "auto_065",
+  "film": "Kniha džunglí",
+  "taky": [
+   "The Jungle Book"
+  ],
+  "pisnicka": "The Bare Necessities",
+  "interpret": "Phil Harris",
+  "rok": 1967,
+  "balicek": "ani",
+  "obtiznost": 2,
+  "napoveda": "Kluk, medvěd a panter."
+ },
+ {
+  "id": "auto_066",
+  "film": "Tarzan",
+  "taky": [],
+  "pisnicka": "You'll Be in My Heart",
+  "interpret": "Phil Collins",
+  "rok": 1999,
+  "balicek": "ani",
+  "obtiznost": 2,
+  "napoveda": "Kluka vychovají gorily."
+ },
+ {
+  "id": "auto_067",
+  "film": "Pocahontas",
+  "taky": [],
+  "pisnicka": "Colors of the Wind",
+  "interpret": "Vanessa Williams",
+  "rok": 1995,
+  "balicek": "ani",
+  "obtiznost": 2,
+  "napoveda": "Indiánská dívka a anglický kapitán."
+ },
+ {
+  "id": "auto_068",
+  "film": "Odvážná Vaiana: Legenda o konci světa",
+  "taky": [
+   "Vaiana",
+   "Moana"
+  ],
+  "pisnicka": "How Far I'll Go",
+  "interpret": "Auli'i Cravalho",
+  "rok": 2016,
+  "balicek": "ani",
+  "obtiznost": 2,
+  "napoveda": "Dcera náčelníka vypluje na moře s kohoutem."
+ },
+ {
+  "id": "auto_069",
+  "film": "Encanto",
+  "taky": [],
+  "pisnicka": "We Don't Talk About Bruno",
+  "interpret": "",
+  "rok": 2021,
+  "balicek": "ani",
+  "obtiznost": 2,
+  "napoveda": "Kouzelná rodina v Kolumbii, jen jedna dcera dar nedostala."
+ },
+ {
+  "id": "auto_070",
+  "film": "Coco",
+  "taky": [],
+  "pisnicka": "Remember Me",
+  "interpret": "Miguel & Natalia Lafourcade",
+  "rok": 2017,
+  "balicek": "ani",
+  "obtiznost": 2,
+  "napoveda": "Kluk s kytarou se ocitne v Říši mrtvých."
+ },
+ {
+  "id": "auto_071",
+  "film": "Legenda o Mulan",
+  "taky": [
+   "Mulan"
+  ],
+  "pisnicka": "I'll Make a Man Out of You",
+  "interpret": "Donny Osmond",
+  "rok": 1998,
+  "balicek": "ani",
+  "obtiznost": 3,
+  "napoveda": "Dívka jde místo otce do čínské armády."
+ },
+ {
+  "id": "auto_072",
+  "film": "Herkules",
+  "taky": [
+   "Hercules"
+  ],
+  "pisnicka": "Go the Distance",
+  "interpret": "Michael Bolton",
+  "rok": 1997,
+  "balicek": "ani",
+  "obtiznost": 3,
+  "napoveda": "Řecký hrdina se silou boha."
+ },
+ {
+  "id": "auto_073",
+  "film": "Na vlásku",
+  "taky": [
+   "Tangled",
+   "Locika"
+  ],
+  "pisnicka": "I See the Light",
+  "interpret": "Mandy Moore & Zachary Levi",
+  "rok": 2010,
+  "balicek": "ani",
+  "obtiznost": 2,
+  "napoveda": "Dívka ve věži, pánvička a tisíce lampionů."
+ },
+ {
+  "id": "auto_074",
+  "film": "Sněhurka a sedm trpaslíků",
+  "taky": [
+   "Sněhurka"
+  ],
+  "pisnicka": "Heigh-Ho",
+  "interpret": "",
+  "rok": 1937,
+  "balicek": "ani",
+  "obtiznost": 1,
+  "napoveda": "Zpívá se cestou z dolu domů."
+ },
+ {
+  "id": "auto_075",
+  "film": "Pinocchio",
+  "taky": [],
+  "pisnicka": "When You Wish Upon a Star",
+  "interpret": "Cliff Edwards",
+  "rok": 1940,
+  "balicek": "ani",
+  "obtiznost": 3,
+  "napoveda": "Komu roste nos?"
+ },
+ {
+  "id": "auto_076",
+  "film": "Madagaskar",
+  "taky": [
+   "Madagascar"
+  ],
+  "pisnicka": "I Like to Move It",
+  "interpret": "Reel 2 Real",
+  "rok": 2005,
+  "balicek": "ani",
+  "obtiznost": 1,
+  "napoveda": "Zvířata z newyorské zoo a král lemurů."
+ },
+ {
+  "id": "auto_077",
+  "film": "Trollové",
+  "taky": [
+   "Trolls"
+  ],
+  "pisnicka": "Can't Stop the Feeling!",
+  "interpret": "Justin Timberlake",
+  "rok": 2016,
+  "balicek": "ani",
+  "obtiznost": 2,
+  "napoveda": "Barevní prckové s vlasy nahoru."
+ },
+ {
+  "id": "auto_078",
+  "film": "Auta",
+  "taky": [
+   "Cars"
+  ],
+  "pisnicka": "Life Is a Highway",
+  "interpret": "Rascal Flatts",
+  "rok": 2006,
+  "balicek": "ani",
+  "obtiznost": 2,
+  "napoveda": "Červený závoďák uvízne v městečku u Route 66."
+ },
+ {
+  "id": "auto_079",
+  "film": "Shrek",
+  "taky": [],
+  "pisnicka": "All Star",
+  "interpret": "Smash Mouth",
+  "rok": 2001,
+  "balicek": "ani",
+  "obtiznost": 1,
+  "napoveda": "Zelený obr chce mít klid ve své bažině."
+ },
+ {
+  "id": "auto_080",
+  "film": "Anastázie",
+  "taky": [
+   "Anastasia"
+  ],
+  "pisnicka": "Once Upon a December",
+  "interpret": "Liz Callaway",
+  "rok": 1997,
+  "balicek": "ani",
+  "obtiznost": 3,
+  "napoveda": "Ztracená ruská princezna hledá svou minulost."
+ },
+ {
+  "id": "auto_081",
+  "film": "Princ egyptský",
+  "taky": [
+   "The Prince of Egypt"
+  ],
+  "pisnicka": "When You Believe",
+  "interpret": "Whitney Houston & Mariah Carey",
+  "rok": 1998,
+  "balicek": "ani",
+  "obtiznost": 3,
+  "napoveda": "Biblický příběh o Mojžíšovi."
+ },
+ {
+  "id": "auto_082",
+  "film": "Pomáda",
+  "taky": [
+   "Grease"
+  ],
+  "pisnicka": "You're the One That I Want",
+  "interpret": "John Travolta & Olivia Newton-John",
+  "rok": 1978,
+  "balicek": "muz",
+  "obtiznost": 1,
+  "napoveda": "Sandy, Danny a kožené bundy na střední."
+ },
+ {
+  "id": "auto_083",
+  "film": "Mamma Mia!",
+  "taky": [],
+  "pisnicka": "Dancing Queen",
+  "interpret": "ABBA",
+  "rok": 2008,
+  "balicek": "muz",
+  "obtiznost": 1,
+  "napoveda": "Řecký ostrov, svatba a tři možní tátové."
+ },
+ {
+  "id": "auto_084",
+  "film": "Moulin Rouge",
+  "taky": [
+   "Moulin Rouge!"
+  ],
+  "pisnicka": "Come What May",
+  "interpret": "Nicole Kidman & Ewan McGregor",
+  "rok": 2001,
+  "balicek": "muz",
+  "obtiznost": 2,
+  "napoveda": "Chudý spisovatel a kurtizána v Paříži."
+ },
+ {
+  "id": "auto_085",
+  "film": "La La Land",
+  "taky": [],
+  "pisnicka": "City of Stars",
+  "interpret": "Ryan Gosling & Emma Stone",
+  "rok": 2016,
+  "balicek": "muz",
+  "obtiznost": 2,
+  "napoveda": "Herečka a jazzový pianista v Los Angeles."
+ },
+ {
+  "id": "auto_086",
+  "film": "Největší showman",
+  "taky": [
+   "The Greatest Showman"
+  ],
+  "pisnicka": "This Is Me",
+  "interpret": "Keala Settle",
+  "rok": 2017,
+  "balicek": "muz",
+  "obtiznost": 2,
+  "napoveda": "Hugh Jackman zakládá cirkus."
+ },
+ {
+  "id": "auto_087",
+  "film": "Za zvuků hudby",
+  "taky": [
+   "The Sound of Music"
+  ],
+  "pisnicka": "Do-Re-Mi",
+  "interpret": "Julie Andrews",
+  "rok": 1965,
+  "balicek": "muz",
+  "obtiznost": 2,
+  "napoveda": "Vychovatelka učí v Alpách sedm dětí zpívat."
+ },
+ {
+  "id": "auto_088",
+  "film": "Mary Poppins",
+  "taky": [],
+  "pisnicka": "Supercalifragilisticexpialidocious",
+  "interpret": "Julie Andrews & Dick Van Dyke",
+  "rok": 1964,
+  "balicek": "muz",
+  "obtiznost": 1,
+  "napoveda": "Chůva, která přiletí na deštníku."
+ },
+ {
+  "id": "auto_089",
+  "film": "Čaroděj ze země Oz",
+  "taky": [
+   "The Wizard of Oz"
+  ],
+  "pisnicka": "Over the Rainbow",
+  "interpret": "Judy Garland",
+  "rok": 1939,
+  "balicek": "muz",
+  "obtiznost": 1,
+  "napoveda": "Žlutá cesta, červené střevíčky a pejsek."
+ },
+ {
+  "id": "auto_090",
+  "film": "Chicago",
+  "taky": [],
+  "pisnicka": "All That Jazz",
+  "interpret": "Catherine Zeta-Jones",
+  "rok": 2002,
+  "balicek": "muz",
+  "obtiznost": 2,
+  "napoveda": "Dvě vražedkyně soupeří o přízeň novinářů."
+ },
+ {
+  "id": "auto_091",
+  "film": "Vlasy",
+  "taky": [
+   "Hair"
+  ],
+  "pisnicka": "Aquarius",
+  "interpret": "Ren Woods",
+  "rok": 1979,
+  "balicek": "muz",
+  "obtiznost": 2,
+  "napoveda": "Formanův film o hippies v New Yorku."
+ },
+ {
+  "id": "auto_092",
+  "film": "Sláva",
+  "taky": [
+   "Fame"
+  ],
+  "pisnicka": "Fame",
+  "interpret": "Irene Cara",
+  "rok": 1980,
+  "balicek": "muz",
+  "obtiznost": 3,
+  "napoveda": "Studenti umělecké školy v New Yorku."
+ },
+ {
+  "id": "auto_093",
+  "film": "Bídníci",
+  "taky": [
+   "Les Misérables"
+  ],
+  "pisnicka": "I Dreamed a Dream",
+  "interpret": "Anne Hathaway",
+  "rok": 2012,
+  "balicek": "muz",
+  "obtiznost": 2,
+  "napoveda": "Uprchlý trestanec a neúnavný inspektor ve Francii."
+ },
+ {
+  "id": "auto_094",
+  "film": "Jesus Christ Superstar",
+  "taky": [],
+  "pisnicka": "I Don't Know How to Love Him",
+  "interpret": "Yvonne Elliman",
+  "rok": 1973,
+  "balicek": "muz",
+  "obtiznost": 2,
+  "napoveda": "Rocková opera o posledních dnech jednoho proroka."
+ },
+ {
+  "id": "auto_095",
+  "film": "Rocky Horror Picture Show",
+  "taky": [
+   "The Rocky Horror Picture Show"
+  ],
+  "pisnicka": "Time Warp",
+  "interpret": "",
+  "rok": 1975,
+  "balicek": "muz",
+  "obtiznost": 2,
+  "napoveda": "Snoubencům se v bouřce porouchá auto u podivného zámku."
+ },
+ {
+  "id": "auto_096",
+  "film": "Kabaret",
+  "taky": [
+   "Cabaret"
+  ],
+  "pisnicka": "Money, Money",
+  "interpret": "Liza Minnelli & Joel Grey",
+  "rok": 1972,
+  "balicek": "muz",
+  "obtiznost": 2,
+  "napoveda": "Noční klub v Berlíně na začátku třicátých let."
+ },
+ {
+  "id": "auto_097",
+  "film": "West Side Story",
+  "taky": [],
+  "pisnicka": "America",
+  "interpret": "",
+  "rok": 1961,
+  "balicek": "muz",
+  "obtiznost": 2,
+  "napoveda": "Romeo a Julie mezi newyorskými gangy."
+ },
+ {
+  "id": "auto_098",
+  "film": "Fantom opery",
+  "taky": [
+   "The Phantom of the Opera"
+  ],
+  "pisnicka": "The Phantom of the Opera",
+  "interpret": "Gerard Butler & Emmy Rossum",
+  "rok": 2004,
+  "balicek": "muz",
+  "obtiznost": 1,
+  "napoveda": "Muž v masce žije pod pařížským divadlem."
+ },
+ {
+  "id": "auto_099",
+  "film": "Muzikál ze střední",
+  "taky": [
+   "High School Musical"
+  ],
+  "pisnicka": "Breaking Free",
+  "interpret": "Zac Efron & Vanessa Hudgens",
+  "rok": 2006,
+  "balicek": "muz",
+  "obtiznost": 2,
+  "napoveda": "Basketbalista a premiantka jdou na konkurz."
+ },
+ {
+  "id": "auto_100",
+  "film": "Purpurový déšť",
+  "taky": [
+   "Purple Rain"
+  ],
+  "pisnicka": "Purple Rain",
+  "interpret": "Prince",
+  "rok": 1984,
+  "balicek": "muz",
+  "obtiznost": 2,
+  "napoveda": "Muzikant z Minneapolis na motorce."
+ },
+ {
+  "id": "auto_101",
+  "film": "Star Wars",
+  "taky": [
+   "Hvězdné války"
+  ],
+  "pisnicka": "Star Wars – hlavní motiv",
+  "interpret": "John Williams",
+  "rok": 1977,
+  "balicek": "mel",
+  "obtiznost": 1,
+  "napoveda": "Předaleká galaxie, žluté písmo."
+ },
+ {
+  "id": "auto_102",
+  "film": "Indiana Jones",
+  "taky": [
+   "Dobyvatelé ztracené archy"
+  ],
+  "pisnicka": "Raiders March",
+  "interpret": "John Williams",
+  "rok": 1981,
+  "balicek": "mel",
+  "obtiznost": 1,
+  "napoveda": "Archeolog s bičem, který nesnáší hady."
+ },
+ {
+  "id": "auto_103",
+  "film": "Čelisti",
+  "taky": [
+   "Jaws"
+  ],
+  "pisnicka": "Jaws – hlavní motiv",
+  "interpret": "John Williams",
+  "rok": 1975,
+  "balicek": "mel",
+  "obtiznost": 1,
+  "napoveda": "Dva tóny a nikdo nechce do vody."
+ },
+ {
+  "id": "auto_104",
+  "film": "Harry Potter",
+  "taky": [
+   "Harry Potter a Kámen mudrců"
+  ],
+  "pisnicka": "Hedwig's Theme",
+  "interpret": "John Williams",
+  "rok": 2001,
+  "balicek": "mel",
+  "obtiznost": 1,
+  "napoveda": "Kluk s jizvou na čele."
+ },
+ {
+  "id": "auto_105",
+  "film": "Jurský park",
+  "taky": [
+   "Jurassic Park"
+  ],
+  "pisnicka": "Theme from Jurassic Park",
+  "interpret": "John Williams",
+  "rok": 1993,
+  "balicek": "mel",
+  "obtiznost": 2,
+  "napoveda": "Zábavní park, kde se utrhly atrakce."
+ },
+ {
+  "id": "auto_106",
+  "film": "Piráti z Karibiku",
+  "taky": [
+   "Pirates of the Caribbean"
+  ],
+  "pisnicka": "He's a Pirate",
+  "interpret": "Klaus Badelt",
+  "rok": 2003,
+  "balicek": "mel",
+  "obtiznost": 1,
+  "napoveda": "Kapitán s dredy a kompasem, který neukazuje na sever."
+ },
+ {
+  "id": "auto_107",
+  "film": "Mission: Impossible",
+  "taky": [],
+  "pisnicka": "Theme from Mission: Impossible",
+  "interpret": "Lalo Schifrin",
+  "rok": 1996,
+  "balicek": "mel",
+  "obtiznost": 1,
+  "napoveda": "Zpráva se do pěti vteřin zničí."
+ },
+ {
+  "id": "auto_108",
+  "film": "James Bond",
+  "taky": [
+   "Dr. No"
+  ],
+  "pisnicka": "James Bond Theme",
+  "interpret": "John Barry",
+  "rok": 1962,
+  "balicek": "mel",
+  "obtiznost": 1,
+  "napoveda": "Protřepat, nemíchat."
+ },
+ {
+  "id": "auto_109",
+  "film": "Růžový panter",
+  "taky": [
+   "The Pink Panther"
+  ],
+  "pisnicka": "The Pink Panther Theme",
+  "interpret": "Henry Mancini",
+  "rok": 1963,
+  "balicek": "mel",
+  "obtiznost": 1,
+  "napoveda": "Nešikovný inspektor Clouseau hledá diamant."
+ },
+ {
+  "id": "auto_110",
+  "film": "Kmotr",
+  "taky": [
+   "The Godfather"
+  ],
+  "pisnicka": "Love Theme from The Godfather",
+  "interpret": "Nino Rota",
+  "rok": 1972,
+  "balicek": "mel",
+  "obtiznost": 2,
+  "napoveda": "Nabídka, která se neodmítá."
+ },
+ {
+  "id": "auto_111",
+  "film": "Hodný, zlý a ošklivý",
+  "taky": [],
+  "pisnicka": "The Good, the Bad and the Ugly",
+  "interpret": "Ennio Morricone",
+  "rok": 1966,
+  "balicek": "mel",
+  "obtiznost": 1,
+  "napoveda": "Tři pistolníci hledají poklad na hřbitově."
+ },
+ {
+  "id": "auto_112",
+  "film": "Tenkrát na Západě",
+  "taky": [
+   "Once Upon a Time in the West"
+  ],
+  "pisnicka": "Man with a Harmonica",
+  "interpret": "Ennio Morricone",
+  "rok": 1968,
+  "balicek": "mel",
+  "obtiznost": 2,
+  "napoveda": "Pomsta, železnice a jeden malý hudební nástroj."
+ },
+ {
+  "id": "auto_113",
+  "film": "Ohnivé vozy",
+  "taky": [
+   "Chariots of Fire"
+  ],
+  "pisnicka": "Chariots of Fire",
+  "interpret": "Vangelis",
+  "rok": 1981,
+  "balicek": "mel",
+  "obtiznost": 2,
+  "napoveda": "Běžci v bílém na pláži, zpomaleně."
+ },
+ {
+  "id": "auto_114",
+  "film": "Pán prstenů: Společenstvo Prstenu",
+  "taky": [
+   "Pán prstenů"
+  ],
+  "pisnicka": "Concerning Hobbits",
+  "interpret": "Howard Shore",
+  "rok": 2001,
+  "balicek": "mel",
+  "obtiznost": 2,
+  "napoveda": "Idylka v Kraji, než začne dlouhá cesta."
+ },
+ {
+  "id": "auto_115",
+  "film": "Amélie z Montmartru",
+  "taky": [
+   "Amélie"
+  ],
+  "pisnicka": "Comptine d'un autre été",
+  "interpret": "Yann Tiersen",
+  "rok": 2001,
+  "balicek": "mel",
+  "obtiznost": 2,
+  "napoveda": "Pařížská servírka tajně pomáhá lidem ke štěstí."
+ },
+ {
+  "id": "auto_116",
+  "film": "Terminátor",
+  "taky": [
+   "The Terminator"
+  ],
+  "pisnicka": "The Terminator Theme",
+  "interpret": "Brad Fiedel",
+  "rok": 1984,
+  "balicek": "mel",
+  "obtiznost": 2,
+  "napoveda": "Prý se vrátí."
+ },
+ {
+  "id": "auto_117",
+  "film": "Superman",
+  "taky": [],
+  "pisnicka": "Superman March",
+  "interpret": "John Williams",
+  "rok": 1978,
+  "balicek": "mel",
+  "obtiznost": 2,
+  "napoveda": "Novinář, který se převléká v telefonní budce."
+ },
+ {
+  "id": "auto_118",
+  "film": "E.T. – Mimozemšťan",
+  "taky": [
+   "E.T."
+  ],
+  "pisnicka": "Flying Theme",
+  "interpret": "John Williams",
+  "rok": 1982,
+  "balicek": "mel",
+  "obtiznost": 2,
+  "napoveda": "Kolo letí přes měsíc."
+ },
+ {
+  "id": "auto_119",
+  "film": "Vinnetou",
+  "taky": [],
+  "pisnicka": "Winnetou-Melodie",
+  "interpret": "Martin Böttcher",
+  "rok": 1963,
+  "balicek": "mel",
+  "obtiznost": 1,
+  "napoveda": "Apačský náčelník a jeho bílý bratr."
+ },
+ {
+  "id": "auto_120",
+  "film": "Interstellar",
+  "taky": [],
+  "pisnicka": "Cornfield Chase",
+  "interpret": "Hans Zimmer",
+  "rok": 2014,
+  "balicek": "mel",
+  "obtiznost": 3,
+  "napoveda": "Kukuřice, černá díra a táta, který dlouho nejde domů."
+ },
+ {
+  "id": "auto_121",
+  "film": "Gladiátor",
+  "taky": [
+   "Gladiator"
+  ],
+  "pisnicka": "Now We Are Free",
+  "interpret": "Hans Zimmer & Lisa Gerrard",
+  "rok": 2000,
+  "balicek": "mel",
+  "obtiznost": 2,
+  "napoveda": "Zrazený generál bojuje v Koloseu."
+ },
+ {
+  "id": "auto_122",
+  "film": "Avengers",
+  "taky": [],
+  "pisnicka": "The Avengers",
+  "interpret": "Alan Silvestri",
+  "rok": 2012,
+  "balicek": "mel",
+  "obtiznost": 2,
+  "napoveda": "Parta superhrdinů poprvé pohromadě."
+ },
+ {
+  "id": "auto_123",
+  "film": "Podraz",
+  "taky": [
+   "The Sting"
+  ],
+  "pisnicka": "The Entertainer",
+  "interpret": "Marvin Hamlisch",
+  "rok": 1973,
+  "balicek": "mel",
+  "obtiznost": 2,
+  "napoveda": "Dva podvodníci, Newman a Redford, a ragtime."
+ },
+ {
+  "id": "auto_124",
+  "film": "Vymítač ďábla",
+  "taky": [
+   "The Exorcist"
+  ],
+  "pisnicka": "Tubular Bells",
+  "interpret": "Mike Oldfield",
+  "rok": 1973,
+  "balicek": "mel",
+  "obtiznost": 2,
+  "napoveda": "Horor o dívce, které se točí hlava."
+ },
+ {
+  "id": "auto_125",
+  "film": "Sám doma",
+  "taky": [
+   "Home Alone"
+  ],
+  "pisnicka": "Somewhere in My Memory",
+  "interpret": "John Williams",
+  "rok": 1990,
+  "balicek": "mel",
+  "obtiznost": 2,
+  "napoveda": "Rodina odletěla a na někoho zapomněla."
+ },
+ {
+  "id": "auto_126",
+  "film": "Most přes řeku Kwai",
+  "taky": [
+   "The Bridge on the River Kwai"
+  ],
+  "pisnicka": "Colonel Bogey March",
+  "interpret": "Mitch Miller",
+  "rok": 1957,
+  "balicek": "mel",
+  "obtiznost": 2,
+  "napoveda": "Zajatci stavějí v džungli a u toho si pískají."
+ },
+ {
+  "id": "auto_127",
+  "film": "Přátelé",
+  "taky": [
+   "Friends"
+  ],
+  "pisnicka": "I'll Be There for You",
+  "interpret": "The Rembrandts",
+  "rok": 1994,
+  "balicek": "ser",
+  "obtiznost": 1,
+  "napoveda": "Šest lidí, dva byty a jedna kavárna."
+ },
+ {
+  "id": "auto_128",
+  "film": "Hra o trůny",
+  "taky": [
+   "Game of Thrones"
+  ],
+  "pisnicka": "Game of Thrones – hlavní motiv",
+  "interpret": "Ramin Djawadi",
+  "rok": 2011,
+  "balicek": "ser",
+  "obtiznost": 1,
+  "napoveda": "Zima se blíží."
+ },
+ {
+  "id": "auto_129",
+  "film": "Teorie velkého třesku",
+  "taky": [
+   "The Big Bang Theory"
+  ],
+  "pisnicka": "Big Bang Theory Theme",
+  "interpret": "Barenaked Ladies",
+  "rok": 2007,
+  "balicek": "ser",
+  "obtiznost": 1,
+  "napoveda": "Fyzici a sousedka naproti přes chodbu."
+ },
+ {
+  "id": "auto_130",
+  "film": "Pobřežní hlídka",
+  "taky": [
+   "Baywatch"
+  ],
+  "pisnicka": "I'm Always Here",
+  "interpret": "Jimi Jamison",
+  "rok": 1989,
+  "balicek": "ser",
+  "obtiznost": 2,
+  "napoveda": "Červené plavky ve zpomaleném běhu."
+ },
+ {
+  "id": "auto_131",
+  "film": "Akta X",
+  "taky": [
+   "The X-Files"
+  ],
+  "pisnicka": "The X-Files Theme",
+  "interpret": "Mark Snow",
+  "rok": 1993,
+  "balicek": "ser",
+  "obtiznost": 1,
+  "napoveda": "Pravda je někde venku."
+ },
+ {
+  "id": "auto_132",
+  "film": "Simpsonovi",
+  "taky": [
+   "The Simpsons"
+  ],
+  "pisnicka": "The Simpsons Theme",
+  "interpret": "Danny Elfman",
+  "rok": 1989,
+  "balicek": "ser",
+  "obtiznost": 1,
+  "napoveda": "Žlutá rodina doběhne na gauč."
+ },
+ {
+  "id": "auto_133",
+  "film": "Papírový dům",
+  "taky": [
+   "La casa de papel",
+   "Money Heist"
+  ],
+  "pisnicka": "My Life Is Going On",
+  "interpret": "Cecilia Krull",
+  "rok": 2017,
+  "balicek": "ser",
+  "obtiznost": 2,
+  "napoveda": "Lupiči v červených kombinézách s maskou Dalího."
+ },
+ {
+  "id": "auto_134",
+  "film": "Stranger Things",
+  "taky": [],
+  "pisnicka": "Running Up That Hill",
+  "interpret": "Kate Bush",
+  "rok": 2016,
+  "balicek": "ser",
+  "obtiznost": 2,
+  "napoveda": "Děti na kolech a svět vzhůru nohama."
+ },
+ {
+  "id": "auto_135",
+  "film": "Wednesday",
+  "taky": [],
+  "pisnicka": "Goo Goo Muck",
+  "interpret": "The Cramps",
+  "rok": 2022,
+  "balicek": "ser",
+  "obtiznost": 2,
+  "napoveda": "Slavný tanec na školním plese. Tančí se bez mrknutí."
+ },
+ {
+  "id": "auto_136",
+  "film": "Miami Vice",
+  "taky": [],
+  "pisnicka": "Miami Vice Theme",
+  "interpret": "Jan Hammer",
+  "rok": 1984,
+  "balicek": "ser",
+  "obtiznost": 2,
+  "napoveda": "Dva policajti v pastelových sakách. Hudbu složil Čech."
+ },
+ {
+  "id": "auto_137",
+  "film": "Knight Rider",
+  "taky": [],
+  "pisnicka": "Knight Rider Theme",
+  "interpret": "Stu Phillips",
+  "rok": 1982,
+  "balicek": "ser",
+  "obtiznost": 2,
+  "napoveda": "Mluvící černé auto."
+ },
+ {
+  "id": "auto_138",
+  "film": "Kriminálka Las Vegas",
+  "taky": [
+   "CSI",
+   "Kriminálka"
+  ],
+  "pisnicka": "Who Are You",
+  "interpret": "The Who",
+  "rok": 2000,
+  "balicek": "ser",
+  "obtiznost": 2,
+  "napoveda": "Hledají stopy ve městě kasin."
+ },
+ {
+  "id": "auto_139",
+  "film": "Gangy z Birminghamu",
+  "taky": [
+   "Peaky Blinders"
+  ],
+  "pisnicka": "Red Right Hand",
+  "interpret": "Nick Cave and the Bad Seeds",
+  "rok": 2013,
+  "balicek": "ser",
+  "obtiznost": 2,
+  "napoveda": "Rodina Shelbyů a čepice se žiletkou."
+ },
+ {
+  "id": "auto_140",
+  "film": "Dr. House",
+  "taky": [
+   "House"
+  ],
+  "pisnicka": "Teardrop",
+  "interpret": "Massive Attack",
+  "rok": 2004,
+  "balicek": "ser",
+  "obtiznost": 2,
+  "napoveda": "Geniální doktor s hůlkou, který lidem nevěří."
+ },
+ {
+  "id": "auto_141",
+  "film": "Městečko Twin Peaks",
+  "taky": [
+   "Twin Peaks"
+  ],
+  "pisnicka": "Falling",
+  "interpret": "Julee Cruise",
+  "rok": 1990,
+  "balicek": "ser",
+  "obtiznost": 3,
+  "napoveda": "Kdo zabil Lauru Palmerovou?"
+ },
+ {
+  "id": "auto_142",
+  "film": "Včelka Mája",
+  "taky": [],
+  "pisnicka": "Včelka Mája",
+  "interpret": "Karel Gott",
+  "rok": 1975,
+  "balicek": "ser",
+  "obtiznost": 1,
+  "napoveda": "Má kamaráda Vilíka."
+ },
+ {
+  "id": "auto_143",
+  "film": "Arabela",
+  "taky": [],
+  "pisnicka": "Arabela – hlavní motiv",
+  "interpret": "Karel Svoboda",
+  "rok": 1980,
+  "balicek": "ser",
+  "obtiznost": 2,
+  "napoveda": "Princezna z říše pohádek, plášť a kouzelný prsten."
+ }
+]
