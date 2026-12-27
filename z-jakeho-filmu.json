@@ -41,7 +41,8 @@
   "rok": 1964,
   "balicek": "cz",
   "obtiznost": 2,
-  "napoveda": "Studenti na brigádě, první láska a tři kytaristi."
+  "napoveda": "Studenti na brigádě, první láska a tři kytaristi.",
+  "nahravkaInterpret": "Josef Zíma"
  },
  {
   "id": "auto_005",
@@ -98,7 +99,8 @@
   "rok": 1983,
   "balicek": "cz",
   "obtiznost": 1,
-  "napoveda": "Vysloužilí vojáci dostanou od skřítků kouzelné dárky."
+  "napoveda": "Vysloužilí vojáci dostanou od skřítků kouzelné dárky.",
+  "nahravkaInterpret": "Zdeněk Svěrák"
  },
  {
   "id": "auto_010",
@@ -109,7 +111,8 @@
   "rok": 1980,
   "balicek": "cz",
   "obtiznost": 2,
-  "napoveda": "Televizní pohádka, ve které se princové učí pracovat."
+  "napoveda": "Televizní pohádka, ve které se princové učí pracovat.",
+  "nahravkaInterpret": "Zdeněk Svěrák"
  },
  {
   "id": "auto_011",
@@ -153,7 +156,8 @@
   "rok": 1990,
   "balicek": "cz",
   "obtiznost": 3,
-  "napoveda": "Mladý inženýr nastoupí do zaprášené továrny. Hodně se tam zpívá."
+  "napoveda": "Mladý inženýr nastoupí do zaprášené továrny. Hodně se tam zpívá.",
+  "nahravkaInterpret": "Kouř"
  },
  {
   "id": "auto_015",
@@ -716,7 +720,8 @@
   "rok": 2013,
   "balicek": "ani",
   "obtiznost": 1,
-  "napoveda": "Dvě sestry, jedna zmrazí, na co sáhne."
+  "napoveda": "Dvě sestry, jedna zmrazí, na co sáhne.",
+  "nahravka": "Let It Go"
  },
  {
   "id": "auto_060",
@@ -729,7 +734,8 @@
   "rok": 1994,
   "balicek": "ani",
   "obtiznost": 1,
-  "napoveda": "Malý následník trůnu uteče k surikatě a praseti."
+  "napoveda": "Malý následník trůnu uteče k surikatě a praseti.",
+  "nahravkaInterpret": "Nathan Lane"
  },
  {
   "id": "auto_061",
@@ -841,7 +847,8 @@
   "rok": 2021,
   "balicek": "ani",
   "obtiznost": 2,
-  "napoveda": "Kouzelná rodina v Kolumbii, jen jedna dcera dar nedostala."
+  "napoveda": "Kouzelná rodina v Kolumbii, jen jedna dcera dar nedostala.",
+  "nahravkaInterpret": "Carolina Gaitán"
  },
  {
   "id": "auto_070",
@@ -905,7 +912,8 @@
   "rok": 1937,
   "balicek": "ani",
   "obtiznost": 1,
-  "napoveda": "Zpívá se cestou z dolu domů."
+  "napoveda": "Zpívá se cestou z dolu domů.",
+  "nahravkaInterpret": "The Dwarf Chorus"
  },
  {
   "id": "auto_075",
@@ -1164,7 +1172,8 @@
   "rok": 1975,
   "balicek": "muz",
   "obtiznost": 2,
-  "napoveda": "Snoubencům se v bouřce porouchá auto u podivného zámku."
+  "napoveda": "Snoubencům se v bouřce porouchá auto u podivného zámku.",
+  "nahravkaInterpret": "Richard O'Brien"
  },
  {
   "id": "auto_096",
@@ -1188,7 +1197,8 @@
   "rok": 1961,
   "balicek": "muz",
   "obtiznost": 2,
-  "napoveda": "Romeo a Julie mezi newyorskými gangy."
+  "napoveda": "Romeo a Julie mezi newyorskými gangy.",
+  "nahravkaInterpret": "George Chakiris"
  },
  {
   "id": "auto_098",
@@ -1240,7 +1250,8 @@
   "rok": 1977,
   "balicek": "mel",
   "obtiznost": 1,
-  "napoveda": "Předaleká galaxie, žluté písmo."
+  "napoveda": "Předaleká galaxie, žluté písmo.",
+  "nahravka": "Star Wars (Main Title)"
  },
  {
   "id": "auto_102",
@@ -1266,7 +1277,8 @@
   "rok": 1975,
   "balicek": "mel",
   "obtiznost": 1,
-  "napoveda": "Dva tóny a nikdo nechce do vody."
+  "napoveda": "Dva tóny a nikdo nechce do vody.",
+  "nahravka": "Main Title (Theme from Jaws)"
  },
  {
   "id": "auto_104",
@@ -1579,7 +1591,8 @@
   "rok": 2011,
   "balicek": "ser",
   "obtiznost": 1,
-  "napoveda": "Zima se blíží."
+  "napoveda": "Zima se blíží.",
+  "nahravka": "Main Title"
  },
  {
   "id": "auto_129",
@@ -1764,6 +1777,7 @@
   "rok": 1980,
   "balicek": "ser",
   "obtiznost": 2,
-  "napoveda": "Princezna z říše pohádek, plášť a kouzelný prsten."
+  "napoveda": "Princezna z říše pohádek, plášť a kouzelný prsten.",
+  "nahravka": "Arabela"
  }
 ]
